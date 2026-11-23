@@ -49,9 +49,10 @@
 .contact-form label {
   display: block;
   margin-bottom: 22px;
-  font-size: 12.5px;
+  /* 14 px je spodná hranica textu na mobile (PRODUCT.md), predtým 12,5 px */
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -137,6 +138,18 @@
 
 /* honeypot — mimo obrazovky, boti ho vyplnia, ľudia nie */
 .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Kontrola polí v prehliadači (forms.js, 23. 11. 2026). Nápoveda hovorí
+   pravidlo vopred, chyba stojí hneď pod poľom, ktorého sa týka. */
+.contact-form-kontakt { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ct-legend {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.field-hint { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.field-err { margin: -12px 0 20px; font-size: 15px; line-height: 1.5; color: #e8a0a0; }
+.field-err:empty { display: none; }
+.contact-form [aria-invalid="true"] { border-color: #e8a0a0; }
 
 .form-status { margin-top: 18px; font-size: 18px; color: var(--muted); min-height: 20px; }
 .form-status.err { color: #e8a0a0; }

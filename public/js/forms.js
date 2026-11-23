@@ -11,12 +11,67 @@
     (window.dataLayer = window.dataLayer || []).push(z);
   }
 
-  function bind(form, buildPayload, url, successHtml, udalost) {
+  /* Kontrola v prehliadači pred odoslaním (kontakt, 23. 11. 2026).
+     Chyba sa ukáže pri poli, pole dostane aria-invalid a fokus ide na
+     prvé zlé pole. Server kontroluje to isté, toto je len skorší signál. */
+  function chyba(form, pole, id, text) {
+    var p = document.getElementById(id);
+    if (p) p.textContent = text || '';
+    var polia = pole ? (pole.length !== undefined ? pole : [pole]) : [];
+    for (var i = 0; i < polia.length; i++) {
+      if (text) polia[i].setAttribute('aria-invalid', 'true');
+      else polia[i].removeAttribute('aria-invalid');
+    }
+    return text ? polia[0] : null;
+  }
+
+  function overKontakt(f) {
+    var el = f.elements, prve = null, x;
+    var tel = el.telefon.value.trim(), mail = el.email.value.trim();
+    x = chyba(f, el.meno, 'err-meno', el.meno.value.trim() ? '' : 'Zadajte prosím svoje meno.');
+    prve = prve || x;
+    /* telefón a e-mail sú jedna skupina: stačí jedno z nich */
+    chyba(f, [el.telefon, el.email], 'err-kontakt', '');
+    if (!tel && !mail) {
+      x = chyba(f, [el.telefon, el.email], 'err-kontakt', 'Zadajte prosím telefón alebo e-mail, aby sme sa vám vedeli ozvať.');
+      prve = prve || x;
+    } else if (mail && el.email.validity && el.email.validity.typeMismatch) {
+      x = chyba(f, el.email, 'err-kontakt', 'Skontrolujte prosím e-mail, napríklad meno@gmail.com.');
+      prve = prve || x;
+    }
+    x = chyba(f, el.sprava, 'err-sprava', el.sprava.value.trim() ? '' : 'Napíšte nám prosím pár slov.');
+    prve = prve || x;
+    x = chyba(f, el.suhlas, 'err-suhlas', el.suhlas.checked ? '' : 'Bez súhlasu vám nevieme odpovedať. Zaškrtnite ho prosím.');
+    prve = prve || x;
+    if (prve) prve.focus();
+    return !prve;
+  }
+
+  function bind(form, buildPayload, url, successHtml, udalost, over) {
     var btn = form.querySelector('button[type="submit"]');
     var status = form.querySelector('.form-status');
 
+    /* Po oprave poľa chybu hneď zhasneme, nečakáme na ďalšie odoslanie. */
+    if (over) {
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (!t || t.getAttribute('aria-invalid') !== 'true') return;
+        var spolu = (t.name === 'telefon' || t.name === 'email');
+        var id = spolu ? 'err-kontakt' : 'err-' + t.name;
+        var ok = spolu
+          ? (form.elements.telefon.value.trim() || form.elements.email.value.trim()) && !(form.elements.email.validity && form.elements.email.validity.typeMismatch)
+          : (t.type === 'checkbox' ? t.checked : t.value.trim());
+        if (ok) chyba(form, spolu ? [form.elements.telefon, form.elements.email] : t, id, '');
+      });
+      form.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t && t.type === 'checkbox' && t.checked) chyba(form, t, 'err-' + t.name, '');
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (over && !over(form)) return;
       /* Meta Lead len pri dopyte a len so súhlasom (pgMeta z Base.astro).
          Server pošle Lead do CAPI, prehliadač ten istý id cez fbq(). */
       var metaId = null, payload = buildPayload(form);
@@ -73,6 +128,6 @@
         sprava: f.elements.sprava.value,
         web: f.elements.web.value
       };
-    }, '/api/kontakt', '<p class="form-success">Ďakujeme, vaša správa je u nás. Ozveme sa vám čo najskôr. Ak je to súrne, volajte NON STOP linku 0903 596 364.</p>', 'dopyt_odoslany');
+    }, '/api/kontakt', '<p class="form-success">Ďakujeme, vaša správa je u nás. Ozveme sa vám čo najskôr. Ak je to súrne, volajte NON STOP linku 0903 596 364.</p>', 'dopyt_odoslany', overKontakt);
   }
 })();
