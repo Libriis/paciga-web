@@ -1,150 +1,288 @@
 ---
-version: 1.0
-name: Paciga-design-system
-description: "A near-black, monochrome scrollytelling canvas for a premium Slovak funeral & stonemasonry brand. Built on graphite #0c0d0f with warm off-white #f5f5f5 as the ONLY chromatic voice — no color accents anywhere. The historical accent was gold; it was deliberately replaced by white, but CSS variables keep the --gold naming. The system reads as quiet luxury: large Archivo variable type set wide (wdth 110–125), hairline-bordered charcoal panels, desaturated photography under dark gradients, and restrained cinematic motion (Lenis + GSAP ScrollTrigger). Tone is dignified and warm, never salesy — the audience is grieving families, often older, sometimes in crisis at 3 a.m. looking for a phone number."
-
+name: Paciga
+description: "Near-black monochrome web for a Slovak funeral and stonemasonry family business. Graphite canvas, warm off-white as the only voice, wide-set Archivo, real photography under dark scrims."
 colors:
-  canvas: "#0c0d0f"                       # --bg, page background
-  canvas-alt: "#111214"                   # --bg2, alternating sections (nonstop, branches)
-  surface-1: "#16181c"                    # --panel, cards
-  surface-2: "#191b1e"                    # --panel2, card hover
-  hairline: "rgba(255,255,255,0.08)"      # --line, all borders & separators
-  hairline-hover: "rgba(245,245,245,0.40)" # card border on hover (0.35–0.45 range)
-  ink: "#f5f5f5"                          # --text, primary text AND the accent
-  ink-muted: "rgba(245,245,245,0.55)"     # --muted, leads, paragraphs
-  ink-dim: "rgba(245,245,245,0.35)"       # --dim, micro-labels, dates
-  accent: "#f5f5f5"                       # --gold (name is legacy; value is white)
-  accent-soft: "rgba(245,245,245,0.55)"   # --gold-soft
-  accent-dim: "rgba(245,245,245,0.18)"    # --gold-dim, quote marks, ghosted marks
-  hover-bright: "#ffffff"                 # pure white only as hover state of accent
-  on-accent: "#0d0b07"                    # text on white buttons
-
+  canvas: "#0c0d0f"
+  canvas-alt: "#0f1013"
+  surface: "#16181c"
+  surface-raised: "#191b1e"
+  hairline: "rgba(245,245,245,0.08)"
+  ink: "#f5f5f5"
+  ink-strong: "#ffffff"
+  ink-muted: "rgba(245,245,245,0.68)"
+  ink-dim: "rgba(245,245,245,0.50)"
+  accent: "#f5f5f5"
+  accent-soft: "rgba(245,245,245,0.55)"
+  accent-ghost: "rgba(245,245,245,0.18)"
+  on-accent: "#0c0d0f"
+  light-canvas: "#f9f9f9"
+  light-parchment: "#f1f0ee"
 typography:
-  fontFamily: "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif"
-  # Archivo variable, self-hosted woff2 (weight 400–700, width 62.5%–125%).
-  # Headings always carry font-variation-settings 'wdth' 110 (--wide);
-  # oversized stat numbers use 'wdth' 125 (--xwide). Letter-spacing -0.01em on headings.
-  hero-h1:
-    fontSize: clamp(40px, 6.4vw, 88px)
+  display:
+    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(36.8px, 5.89vw, 81px)"
     fontWeight: 660
     lineHeight: 1.08
-    maxWidth: 13ch
-  h2:
-    fontSize: clamp(30px, 4.4vw, 54px)
+    letterSpacing: "0.018em"
+    fontVariation: "'wdth' 110"
+  headline:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(30px, 4.4vw, 54px)"
     fontWeight: 640
     lineHeight: 1.08
-  h3:
-    fontSize: 20-24px
+    letterSpacing: "0.018em"
+    fontVariation: "'wdth' 110"
+  title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "20px"
     fontWeight: 640
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 110"
   quote:
-    fontSize: clamp(24px, 3.2vw, 40px)
-    fontWeight: 560
-    lineHeight: 1.35
-  stat-number:
-    fontSize: clamp(54px, 7vw, 96px)
-    fontWeight: 680
-    fontVariation: "'wdth' 125"
-    lineHeight: 1
-  body:
-    fontSize: 16px
-    lineHeight: 1.6
-  lead:
-    fontSize: clamp(16px, 1.4vw, 19px)
-    color: ink-muted
-    maxWidth: 46-54ch
-  eyebrow:
-    fontSize: 12px
-    letterSpacing: 0.22em
-    textTransform: uppercase
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "clamp(30px, 3.9vw, 52px)"
+    fontWeight: 500
+    lineHeight: 1.28
+    letterSpacing: "0.002em"
+  stat:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3.2vw, 42px)"
     fontWeight: 600
-    color: accent
-  micro-label:
-    fontSize: 11px
-    letterSpacing: 0.2em
-    textTransform: uppercase
-    color: ink-dim
-
-layout:
-  container: "min(1240px, calc(100% - 48px)), centered"
-  section-padding-y: "clamp(100px, 14vh, 170px)  # hero/quote/CTA up to 190–200px"
-  grid-gap: 22px
-  card-padding: 26px
-  section-head-margin-bottom: 60px
-
-radii:
-  card: 18-20px
-  pill: 999px          # all buttons and badges are pills
-  circle: 50%          # memoriam portraits, pulsing dot
-  media-frame: 22px    # fleet video clip-path frame
-
+    lineHeight: 1
+    fontFeature: "tnum"
+    fontVariation: "'wdth' 110"
+  body:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "19.8px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    letterSpacing: "0.22em"
+  micro:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 600
+    letterSpacing: "0.2em"
+rounded:
+  field: "6px"
+  card: "18px"
+  card-lg: "20px"
+  media: "22px"
+  pill: "999px"
+  circle: "50%"
+spacing:
+  gutter: "24px"
+  grid-gap: "22px"
+  card-padding: "26px"
+  section-head: "60px"
+  section-y: "clamp(100px, 14vh, 170px)"
+  container: "1240px"
 components:
-  button-primary:      # .btn-gold
-    style: "white pill, color on-accent, weight 650, padding 16px 30px (lg: 20px 38px)"
-    hover: "translateY(-2px), background #ffffff, shadow 0 14px 40px rgba(245,245,245,0.25)"
-  link-underline:
-    style: "muted text, 1px underline grows left→right on hover via background-size, 0.4s"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    padding: "16px 30px"
+  button-primary-hover:
+    backgroundColor: "{colors.ink-strong}"
+    textColor: "{colors.on-accent}"
+  button-primary-lg:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    padding: "20px 38px"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "14px 26px"
+  nav-cta:
+    backgroundColor: "transparent"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.pill}"
+    padding: "9px 16px"
+  situ-chip:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    padding: "15px 26px"
   card:
-    style: "surface-1 bg, 1px hairline border, radius 18–20px"
-    hover: "border brightens to rgba(245,245,245,0.35–0.45), translateY(-5px to -6px), bg surface-2"
-  photo-card:          # .svc.has-photo
-    style: "cover photo at 0.35 opacity under linear-gradient(180deg, rgba(12,13,15,0.25), rgba(12,13,15,0.92) 78%)"
-    hover: "photo opacity 0.55, scale 1.05"
-  branch-photo:
-    style: "media desaturated: filter saturate(0.5) brightness(0.72); hover eases to saturate(0.85) brightness(0.85)"
-  section-header:
-    pattern: "eyebrow (uppercase tracked accent) + h2 + .gold-line: 72×2px rule fading right via gradient"
-  nav:
-    style: "transparent over hero; on scroll: rgba(12,13,15,0.82) + backdrop-blur(14px) + hairline bottom"
-  hero:
-    style: "100vh video, double gradient shade (90deg dark-left + 180deg fade-to-canvas bottom), left-aligned text block"
-  nonstop-dot:
-    style: "8px white dot, pulse keyframes (box-shadow ring 0→9px, 2.2s infinite) — the ONLY animated ornament, marks NON STOP availability"
-  memoriam-card:
-    style: "centered card, 84px circular portrait with hairline ring (initials on radial-gradient #22242a→#131418 when no photo), name h3 18.5px, tracked date in ink-dim"
-  quote-block:
-    style: "oversized ghost quote mark (130px, accent-dim), words reveal one-by-one on scroll (opacity 0.14 → 1)"
-  situ-chips:      # help-center "task-first" pattern (informacie-pre-pozostalych)
-    style: "band under hero with micro-label question + pill chips (panel bg, hairline border) anchor-jumping to the matching step; steps carry scroll-margin-top 90px"
-  callbar:         # Apple floating-sticky-bar grafted onto Paciga tokens
-    style: "fixed bottom bar, rgba(12,13,15,0.9) + blur(12px), hairline top; micro-label left, large wide-set phone right; slides in after ~500px scroll (progressive enhancement, hidden without JS); used on informacie-pre-pozostalych and pohrebne-sluzby"
-  first-card-photo:  # .first-card.has-photo — photo variant of the service grid card
-    style: "cover photo at 0.32 opacity under dark gradient, min-height 220px, content bottom-aligned; a.first-card variants get hover lift + reveal .fc-go arrow link"
-  news-tag:
-    style: "uppercase tracked pill chip (11px, hairline border, accent-soft) categorizing news items: Rada / Novinka / Spolupráca"
-  memoriam-extras:
-    style: "month group headers (.memoriam-month, tracked uppercase dim) and funeral info line on cards (.memoriam-rozlucka, 12.5px dim); parte pages carry schema.org Event JSON-LD, an .ics calendar data-URI link and a copy-link button"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-padding}"
+  card-hover:
+    backgroundColor: "{colors.surface-raised}"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "14px 16px"
+  memoriam-portrait:
+    textColor: "{colors.accent-soft}"
+    rounded: "{rounded.circle}"
+    size: "84px"
+  callpill:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.pill}"
+    padding: "13px 20px"
+---
 
-motion:
-  stack: "Lenis smooth scroll + GSAP ScrollTrigger; no video loops as decoration — movement comes from code over real photos/video (parallax, pins, reveals)"
-  easing: "cubic-bezier(0.2, 0.7, 0.2, 1) for transforms, plain ease for color/opacity"
-  duration: "0.3–0.45s micro, 0.5–0.6s media"
-  patterns:
-    - "hero h1 lines reveal through overflow-hidden line masks"
-    - "services: horizontal scroll pinned section with progress hairline (scaleX)"
-    - "fleet: video revealed by animating clip-path inset frame"
-    - "quote: word-by-word opacity on scroll"
-    - "exactly ONE marquee on the page (partners strip) — hard rule"
-  accessibility: "reduced-motion and mobile fallbacks drop backdrop-filter and heavy effects"
+# Design System: Paciga
 
-content-rules:
-  - "Slovak. The WEBSITE uses formal 'vy/vám' (vykanie) — dignified register for grieving families. Social content (IG captions, reels) uses informal 'ty/tvoj' (tykanie). Do not mix the two."
-  - "No emoji in copy; only functional 📍 before an address is allowed"
-  - "CTA phrase: 'Napíš nám. Radi ti poradíme.' — never 'bez záväzku' (client repeatedly deleted it)"
-  - "No aggressive or salesy CTAs, no prices in hero — visitors are grieving"
-  - "Phone numbers are first-class UI: large (22–42px, wide weight), always clickable"
-  - "Real photography only (limuzína, priestory, žula) — no stock, no icon illustrations"
+## Overview
 
-light-mode:  # sperky.html only — Apple-gallery patterns grafted onto Paciga tokens
-  scope: "body.page-light; Archivo type and monochrome rule still apply — actions are dark ink pills (.btn-ink), never a hue"
-  canvas: "#f9f9f9 — deliberately equals the studio-photo background so product images blend seamlessly (plus a soft radial mask on .tile-media img)"
-  parchment: "#f1f0ee — warm alternate tile"
-  dark-tiles: "reuse surface-1 (#16181c) for story/CTA tiles; global nav and footer stay dark on light pages"
-  pattern: "edge-to-edge .tile sections, zero gap — the surface-color change IS the divider (Apple rhythm)"
+**Creative North Star: "Tichá sieň" (The Quiet Hall)**
 
-hard-rules:
-  - "Monochrome only: if a design element needs emphasis, use white, size, or space — never a hue"
-  - "Pure #ffffff appears only as a hover state; resting accent is #f5f5f5"
-  - "Pure #000000 never appears; darkest value is #0c0d0f"
-  - "All borders are 1px hairlines from the rgba(255,255,255,x) family"
-  - "Buttons and badges are always pills (999px)"
-  - "Audience skews older: keep body ≥16px, contrast high, navigation shallow"
+The site is a dark, still room with one soft light in it. Order is shown, never announced. A visitor in grief should feel that someone competent has already tidied the space before they arrived. Nothing moves for its own sake, nothing is colored for emphasis, and every surface is a slightly different shade of the same graphite.
+
+The canvas is graphite (#0c0d0f), never black. Warm off-white (#f5f5f5) is the only voice: text, accent, buttons and rules all use it at different strengths. Depth comes from one fixed field of soft light behind all sections (`.pagelight`), from hairline borders, and from real photography sunk under dark scrims. Type is Archivo set wide (width axis 110) at large sizes, with Playfair Display reserved for pull quotes only.
+
+Density is low on public pages. Sections breathe with 100 to 170 px of vertical padding. The phone number is treated as primary UI, never as footer text. The historical accent was gold; it was deliberately replaced by white, and the CSS variables keep the `--gold` naming as legacy.
+
+**Key Characteristics:**
+- Monochrome graphite and off-white, no hue anywhere.
+- One continuous light field instead of per-section backgrounds.
+- Wide-set Archivo headings, pills for every action.
+- Real photos under dark gradients, desaturated at rest.
+- Slow, restrained motion; one pulsing dot marks NON STOP.
+
+## Colors
+
+A single-voice monochrome: one graphite family for surfaces and one off-white channel (`--fg-rgb: 245 245 245`) from which every text tint and hairline is derived.
+
+### Primary
+- **Candle White** (#f5f5f5): the accent. Primary buttons, eyebrows, the 72 px header rule, focus borders, situation chips, the call pill. Also the main text color. Pure white (#ffffff) appears only as the hover state of this color.
+
+### Neutral
+- **Hall Graphite** (#0c0d0f): page canvas, scrims over photos, text on white buttons.
+- **Hall Graphite Alt** (#0f1013): legacy alternate tone; alternating sections now use a 1.3 % white wash (`rgb(245 245 245 / 0.013)`) over the light field instead of an opaque fill.
+- **Stone Panel** (#16181c): cards, inputs, popovers.
+- **Stone Panel Raised** (#191b1e): card hover.
+- **Hairline** (8 % white): every border and divider.
+- **Muted Ink** (68 % white): leads and paragraphs.
+- **Dim Ink** (50 % white): dates, addresses, hours, micro-labels.
+- **Ghost** (18 % white): ghosted quote marks and decorative marks.
+
+### Named Rules
+**The Contrast Floor Rule.** Muted and dim ink stay at 0.68 and 0.50. They were raised from 0.55 and 0.35 on 22. 8. 2026 because dim text measured 3.0:1 against panels; 0.50 gives 4.6:1 on the lightest panel. Never lower them.
+
+**The Re-declare Rule.** Sections on photography (`.subhero`, `.album-band`, `.fleetband`) re-declare every derived token locally. Any new derived token added to `:root` must be added there too.
+
+**The No Hue Rule.** If something needs emphasis, use white, size or space. Never a color. Pure #000000 never appears.
+
+## Typography
+
+**Display Font:** Archivo variable (with system-ui, -apple-system, Segoe UI), self-hosted, Central European subset, width axis 62.5 to 125.
+**Quote Font:** Playfair Display (with Georgia), self-hosted, weights 400 to 500, pull quotes only.
+
+**Character:** Archivo set wide reads calm and architectural, like lettering cut in stone. Playfair appears only where a human voice is quoted, as the one editorial contrast.
+
+### Hierarchy
+- **Display** (660, clamp(36.8px, 5.89vw, 81px), 1.08, max 13ch): homepage hero headline, revealed line by line through masks. Sub-page heroes use 680 at clamp(35px, 5.15vw, 69.9px), line height 1.05.
+- **Headline** (640, clamp(30px, 4.4vw, 54px), 1.08): section headings.
+- **Title** (640, 20 to 24px): card and step headings.
+- **Quote** (Playfair 500, clamp(30px, 3.9vw, 52px), 1.28): quote sections; words reveal one by one on scroll.
+- **Stat** (600, clamp(28px, 3.2vw, 42px), tabular numerals): counters on About and homepage.
+- **Body** (400, 19.8px, 1.6): base text size for an older audience. Leads run 46 to 54ch in muted ink.
+- **Label** (600, 12px, 0.22em, uppercase): eyebrows above headings, in accent.
+- **Micro** (600, 11px, 0.2em, uppercase): dim captions, month headers, callbar label.
+
+### Named Rules
+**The Wide Heading Rule.** Every h1, h2 and h3 carries width 110. Width 125 is for oversized single numbers only.
+
+**The One Serif Rule.** Playfair Display is for quotes. Never headings, never UI.
+
+## Layout
+
+A centered container of min(1240px, 100% − 48px). Grids use a 22 px gap; cards pad 26 px. Section headers (eyebrow, headline, rule) sit 60 px above content. Vertical section padding is clamp(100px, 14vh, 170px); hero, quote and CTA bands go up to 190 to 200 px.
+
+Main breakpoints are 900 px (navigation and grid collapse) and 560 px (single column, tighter type). Touch targets are at least 44 px; mobile text never drops below 14 px.
+
+Where a photo band meets the next section, the band fades to full scrim and the next section carries `data-seam`, a gradient the height of its top padding, so no hard edge appears.
+
+## Elevation & Depth
+
+Flat by default, lit from behind. Depth comes from tonal steps of graphite, hairline borders and one fixed light field (two large, soft radial gradients at 3 to 6 % white) that shows through transparent sections. Shadows appear only as response: a white glow under a hovered primary button, a dark drop under floating elements.
+
+### Shadow Vocabulary
+- **Accent glow** (`0 14px 40px rgb(245 245 245 / 0.25)`): primary button hover.
+- **Float** (`0 8px 28px rgba(0,0,0,0.45)`): the floating call pill.
+- **Focus ring** (`0 0 0 3px rgb(245 245 245 / 0.22)`): text fields on focus, with an accent border.
+- **Nav edge** (`0 1px 0 var(--line)`): the bottom edge of the solid navigation.
+
+### Named Rules
+**The One Light Rule.** There is one fixed light field for the whole page. Sections never paint their own glow or texture; film grain was removed for degrading everything beneath it.
+
+## Shapes
+
+Soft, generous corners on containers and full pills on every action. Cards are 18 px (20 px on larger panels), media frames 22 px, text fields 6 px. Buttons, chips, badges and the call pill are always 999 px pills. Memoriam portraits and status dots are circles. All borders are 1 px hairlines from the white-alpha family.
+
+## Components
+
+### Buttons
+- **Shape:** full pill (999px).
+- **Primary:** off-white fill, graphite text, weight 650, 15 px, padding 16px 30px; large variant 17 px, 20px 38px.
+- **Hover:** lifts 2 px, fill turns pure white, accent glow appears. Transform eases on cubic-bezier(0.2, 0.7, 0.2, 1) over 0.35 s.
+- **Line (secondary):** transparent with a 28 % white border, off-white text, weight 600, padding 14px 26px.
+- **Text link:** muted text whose 1 px underline grows left to right on hover over 0.4 s.
+
+### Chips
+- **Situation chips** (help-center pattern on Information for the bereaved): off-white pills, 15.5 px weight 650, under a micro-label question; each jumps to its step (steps keep 90 px scroll margin).
+- **News tags:** small uppercase tracked pills categorizing articles (Rada, Novinka, Spolupráca).
+
+### Cards / Containers
+- **Corner Style:** 18 px.
+- **Background:** Stone Panel; Stone Panel Raised on hover.
+- **Shadow Strategy:** none at rest (see Elevation).
+- **Border:** hairline; brightens to 35 to 45 % white on hover while the card lifts 5 to 6 px.
+- **Photo variant:** cover photo at 0.32 to 0.35 opacity under a dark top-to-bottom gradient; on hover the photo rises to 0.55 and scales 1.05.
+- **Internal Padding:** 26 px.
+
+### Inputs / Fields
+- **Style:** Stone Panel fill, hairline border, 6 px radius, 16 px text, padding 14px 16px.
+- **Focus:** border turns accent with a 3 px soft white ring.
+
+### Navigation
+- **Style:** fixed, solid graphite bar with a hairline bottom edge on every page. Pohrebné služby opens a mega menu of all 15 services. The phone sits as an outlined pill (nav CTA, 13 px weight 650).
+- **Mobile:** a full-viewport drawer. Never put backdrop-filter, transform or filter on the nav; it turns the bar into the drawer's containing block and clips the menu.
+
+### Call bar and call pill (signature)
+The phone follows the visitor. On long help pages a fixed bottom bar slides in after about 500 px of scroll: dark glass (90 % graphite, 12 px blur), micro-label on the left, large wide-set number on the right. Elsewhere a floating off-white pill with a pulsing dot sits bottom right, hidden from tab order until shown.
+
+### Memoriam card (signature)
+Centered card with an 84 px circular portrait ringed by a hairline, or initials on a dark radial gradient when no photo exists. Name in title size, dates tracked in dim ink, funeral line at 12.5 px. Cards group under tracked month headers.
+
+### NON STOP dot (signature)
+An 8 px white dot with a pulsing ring (2.2 s loop). It is the only looping ornament and marks round-the-clock availability.
+
+### Light pages (Šperky)
+The jewelry page runs light: canvas #f9f9f9, equal to the studio photo background so product shots blend in; alternate tiles in parchment #f1f0ee; story and CTA tiles in Stone Panel. Tiles run edge to edge with zero gap, so the surface change is the divider. Navigation and footer stay dark. Actions remain monochrome pills in graphite.
+
+### Admin
+The admin (/admin) shares these tokens through Tailwind theme aliases and shadcn components scoped to `[data-ui21]`. It is denser and functional: same graphite surfaces, hairlines and off-white primary, without hero type, light field or scroll motion.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep emphasis in white, size and space; graphite #0c0d0f is the darkest value.
+- **Do** keep body text at 19.8 px and muted/dim ink at 0.68/0.50 for contrast.
+- **Do** make phone numbers large (22 to 42 px, wide weight) and always clickable.
+- **Do** put text on photos only over the dark scrim gradient; desaturate branch photos at rest (saturate 0.5, brightness 0.72).
+- **Do** use cubic-bezier(0.2, 0.7, 0.2, 1) for transforms, 0.3 to 0.45 s for micro states, 0.5 to 0.6 s for media.
+- **Do** drop backdrop-filter and heavy effects under reduced motion and on mobile.
+- **Do** use the real logo file, never a drawn or described one.
+
+### Don't:
+- **Don't** introduce any hue, including gold, in accents, states or highlighted words.
+- **Don't** use pure #000000, or pure #ffffff at rest.
+- **Don't** use more than one marquee per page (the partner strip).
+- **Don't** add looping video or decorative animation; movement comes from code over real photos.
+- **Don't** use stock photos, icon illustrations or staged ceremony scenes.
+- **Don't** use emoji; only a functional 📍 before an address.
+- **Don't** put prices in a hero or use aggressive, sales-styled calls to action.
