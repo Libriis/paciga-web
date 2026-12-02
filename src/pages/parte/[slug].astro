@@ -65,7 +65,7 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
 ---
 <Base title={title} description={description} active="opustili-nas" mainId="parte-main"
   ogTitle={`${p.meno} | Smútočné oznámenie`} ogDescription={ogDescription}
-  ogImage={p.foto_url ?? undefined}>
+  ogImage={p.foto_url ?? '/og/parte-bez-fotky.jpg'}>
 
   <Fragment slot="head">
     {jsonld && <script type="application/ld+json" set:html={jsonld}></script>}
