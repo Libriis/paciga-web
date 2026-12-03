@@ -17,6 +17,7 @@ import { Plus, RefreshCw } from 'lucide-react';
 import {
   Bunka, HlavaStranky, Nacitavam, Prazdno, Ramec, Stitok, Tlacidlo, OdkazTlacidlo,
 } from './ui';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   getClient, fmtD, fmtDT, vytvorZakazku, noveCisloZakazky, uuid, inicialky,
   mojProfil, maPristup,
@@ -108,6 +109,18 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
   const prepniZverejnenie = async (p: Riadok) => {
     await getClient().from('parte').update({ published: !p.published }).eq('id', p.id);
     nacitajParte();
+  };
+
+  /** Značka „publikované na Facebooku" (od 3. 12. 2026). Zmena sa ukáže
+      hneď; keď zápis zlyhá (napr. chýba stĺpec), vráti sa späť. */
+  const prepniFacebook = async (p: Riadok, zapnute: boolean) => {
+    const zmena = { fb_publikovane: zapnute, fb_publikovane_at: zapnute ? new Date().toISOString() : null };
+    setParte((zoznam) => zoznam?.map((r) => (r.id === p.id ? { ...r, ...zmena } : r)) ?? zoznam);
+    const { error } = await getClient().from('parte').update(zmena).eq('id', p.id);
+    if (error) {
+      alert('Značku Facebooku sa nepodarilo uložiť. ' + error.message);
+      nacitajParte();
+    }
   };
 
   const vymazParte = async (p: Riadok) => {
@@ -209,6 +222,16 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
                         <span>{sviec(p.sviecky || 0)}</span>
                       </p>
                     </div>
+                    <label
+                      className="flex cursor-pointer items-center gap-2 text-[13px] text-muted-foreground"
+                      title={p.fb_publikovane_at ? `Označené ${fmtDT(p.fb_publikovane_at)}` : undefined}
+                    >
+                      <Checkbox
+                        checked={!!p.fb_publikovane}
+                        onCheckedChange={(v) => prepniFacebook(p, v === true)}
+                      />
+                      Publikované na Facebooku
+                    </label>
                     <div className="flex flex-wrap gap-2">
                       <OdkazTlacidlo maly href={`/parte/${p.slug}`} target="_blank" rel="noopener">Zobraziť</OdkazTlacidlo>
                       <OdkazTlacidlo maly href={`${FORMULAR_PARTE}?id=${p.id}`}>Upraviť</OdkazTlacidlo>
