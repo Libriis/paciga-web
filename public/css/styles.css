@@ -1953,6 +1953,17 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .parte-kond-list h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 650; font-variation-settings: var(--wide); margin-bottom: 28px; }
 .pcond-note { margin-top: 22px; color: var(--dim); font-size: 15px; max-width: 56ch; }
 
+/* SEO audit 4. 12. 2026, krok 2: podpis s odkazom na pobočku pod parte
+   a pás pomoci v hlavičke /opustili-nas. */
+.parte-pobocka { margin-top: 28px; color: var(--muted); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+.parte-pobocka a { display: inline-block; padding: 12px 0; }
+.parte-pobocka-tel { color: var(--dim); }
+.parte-pomoc { margin-top: 18px; padding: 14px 16px; border: 1px solid rgb(var(--fg-rgb) / 0.14); border-radius: 12px; max-width: 40ch; }
+.parte-pomoc p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.parte-pomoc-tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.parte-pomoc-pobocky { margin-top: 2px !important; font-size: 14px !important; display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+.parte-pomoc-pobocky a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: var(--fg-strong, var(--text)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--fg-rgb) / 0.35); }
+
 /* ---- miesta rozlúčky vedľa seba (1. 9. 2026) ----
    Vzor: efferd/grid-feature-cards z 21st.dev, prepísaný do vlastného CSS
    (klient vybral prepis, nie inštaláciu — React na verejné parte nejde).
@@ -1977,7 +1988,7 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .rz-miesto > svg { width: 24px; height: 24px; color: rgb(var(--fg-rgb) / 0.75); }
 .rz-typ { display: block; margin-top: 40px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .rz-nazov { display: block; margin-top: 8px; font-size: 17.5px; line-height: 1.45; }
-.rz-mapa { position: relative; display: inline-block; margin-top: 10px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s ease; }
+.rz-mapa { position: relative; display: inline-block; margin-top: 0; padding: 11px 0; margin-bottom: -11px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s ease; }
 .rz-mapa:hover { color: var(--text); }
 @media (max-width: 640px) {
   .rz-miesta { grid-template-columns: 1fr; }
@@ -2015,9 +2026,11 @@ body:has(#parte-main) #site-nav { background: var(--nav-bg); box-shadow: 0 1px 0
   .zd-na-fotke h2 { font-size: 20px; }
   .zd-na-fotke .zd-sub { margin-left: 0; margin-right: 0; font-size: 14.5px; }
   .zd-na-fotke .zd-row { justify-content: flex-start; }
-  .zd-na-fotke .zd-btn { background: none; backdrop-filter: none; }
+  /* dotyková plocha aspoň 44 px (PRODUCT.md, mobilný štandard) */
+  .zd-na-fotke .zd-btn { background: none; backdrop-filter: none; min-height: 44px; }
   .zd-na-fotke .zd-primary { background: var(--gold); color: var(--on-accent); }
-  .parte-back { top: 92px; }
+  /* padding zväčší dotykovú plochu na 44 px, text ostáva na tom istom mieste */
+  .parte-back { top: 81px; padding: 11px 0; }
   .parte-content { margin-left: 0; max-width: none; padding-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2063,7 +2076,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 /* ---- Opustili nás: mesiace + rozlúčka na karte ---- */
 .memoriam-month { margin: 56px 0 26px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .memoriam-month:first-child { margin-top: 0; }
-.memoriam-rozlucka { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--dim); }/* ---- Aktuality: tagy a odkazy ---- */
+.memoriam-rozlucka { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--dim); }/* ---- Aktuality: tagy a odkazy ---- */
 .news-go { display: inline-block; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--gold); transition: color 0.3s ease; }
 .news-go:hover { color: var(--fg-strong); }
 
