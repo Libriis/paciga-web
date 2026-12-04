@@ -69,6 +69,9 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
   /* Synchronizáciu z MP ponúkame len tomu, kto má právo 'moderne'
      (prideľuje hlavný správca v Používateľoch). Predvolene false. */
   const [mozeSync, setMozeSync] = useState(false);
+  /* Značku „publikované na Facebooku" vidí a mení len hlavný admin
+     (od 4. 12. 2026). Databázu stráži trigger parte_fb_len_hlavny. */
+  const [jeHlavny, setJeHlavny] = useState(false);
 
   const nacitajParte = async () => {
     const { data, error } = await getClient().from('parte').select('*')
@@ -92,8 +95,8 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
     if (zobraz === 'parte') {
       nacitajParte().catch(() => setParte([]));
       mojProfil()
-        .then((p: any) => setMozeSync(maPristup(p, 'moderne')))
-        .catch(() => setMozeSync(false));
+        .then((p: any) => { setMozeSync(maPristup(p, 'moderne')); setJeHlavny(!!p?.hlavny); })
+        .catch(() => { setMozeSync(false); setJeHlavny(false); });
     }
     if (zobraz === 'kondolencie') nacitajKondolencie().catch(() => setKondolencie([]));
     if (zobraz === 'dopyty') {
@@ -222,16 +225,18 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
                         <span>{sviec(p.sviecky || 0)}</span>
                       </p>
                     </div>
-                    <label
-                      className="flex cursor-pointer items-center gap-2 text-[13px] text-muted-foreground"
-                      title={p.fb_publikovane_at ? `Označené ${fmtDT(p.fb_publikovane_at)}` : undefined}
-                    >
-                      <Checkbox
-                        checked={!!p.fb_publikovane}
-                        onCheckedChange={(v) => prepniFacebook(p, v === true)}
-                      />
-                      Publikované na Facebooku
-                    </label>
+                    {jeHlavny && (
+                      <label
+                        className="flex cursor-pointer items-center gap-2 text-[13px] text-muted-foreground"
+                        title={p.fb_publikovane_at ? `Označené ${fmtDT(p.fb_publikovane_at)}` : undefined}
+                      >
+                        <Checkbox
+                          checked={!!p.fb_publikovane}
+                          onCheckedChange={(v) => prepniFacebook(p, v === true)}
+                        />
+                        Publikované na Facebooku
+                      </label>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       <OdkazTlacidlo maly href={`/parte/${p.slug}`} target="_blank" rel="noopener">Zobraziť</OdkazTlacidlo>
                       <OdkazTlacidlo maly href={`${FORMULAR_PARTE}?id=${p.id}`}>Upraviť</OdkazTlacidlo>
