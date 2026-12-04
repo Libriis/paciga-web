@@ -1866,6 +1866,12 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 
 /* ---- podstránky: opustili nás ---- */
 .memorial-note { margin-top: 44px; color: var(--dim); font-size: 17.4px; max-width: 62ch; }
+/* 4. 12. 2026: poznámka pod tlačidlom „Zobraziť ďalšie parte“ v strede ako
+   tlačidlo. Karty v rade majú sviečku a odkazy na rovnakej výške:
+   karta je stĺpec a sviečka sa tlačí na spodok (rozlúčka kartu predĺži). */
+.memorial-note { margin-inline: auto; text-align: center; text-wrap: balance; }
+.memoriam-card { display: flex; flex-direction: column; }
+.memoriam-card > .memoriam-link { flex: 1 0 auto; }
 /* Klikateľná je celá karta: odkaz sa cez ::after roztiahne na jej plochu
    (stretched-link pattern). Tlačidlo sviečky a druhý odkaz sedia nad ním
    vďaka z-index na .memoriam-links, takže ostávajú funkčné. */
