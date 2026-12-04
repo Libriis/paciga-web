@@ -46,13 +46,16 @@
   function stopReveals() {
     if (revealsOff) return;
     revealsOff = true;
-    if (!window.gsap) return;
+    /* Od 4. 12. 2026 karty na Opustili nás reveal nemajú. Bez neho tu niet
+       čo čistiť a prechod cez stovky kariet by zbytočne brzdil prvé písmeno. */
+    var sReveal = cards.filter(function (c) { return c.hasAttribute('data-reveal'); });
+    if (!sReveal.length || !window.gsap) return;
     if (window.ScrollTrigger) {
       window.ScrollTrigger.getAll().forEach(function (st) {
-        if (cards.indexOf(st.trigger) !== -1) st.kill();
+        if (sReveal.indexOf(st.trigger) !== -1) st.kill();
       });
     }
-    window.gsap.set(cards, { clearProps: 'opacity,transform' });
+    window.gsap.set(sReveal, { clearProps: 'opacity,transform' });
   }
 
   function apply() {
