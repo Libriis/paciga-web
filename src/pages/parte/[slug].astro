@@ -171,6 +171,12 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
       </section>
     )}
 
+    {/* Mobil: zdieľanie až za menom, dátumami a rozlúčkou (audit 4. 12. 2026).
+        Na počítači ostáva na fotke vľavo, tu je skryté. */}
+    <div class="zd-mobil">
+      <Zdielanie url={new URL(`/parte/${p.slug}`, Astro.site ?? Astro.url).href} titulok={p.meno} typ="parte" />
+    </div>
+
     {kondolencie.length > 0 && (
       <div class="parte-kond-list">
         <h2 data-reveal>Kondolencie</h2>

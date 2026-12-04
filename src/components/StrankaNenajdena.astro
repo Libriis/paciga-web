@@ -28,18 +28,28 @@ const { eyebrow, nadpis, text, odkaz } = Astro.props;
           <a href={odkaz.href} class="btn-gold">{odkaz.text}</a>
           <a href="/" class="btn-line">Domovská stránka</a>
         </div>
-        <p class="sluzba-uvod nenajdene-pomoc">
+      </div>
+      {/* Pomoc pod hlavičkou cez celú šírku (audit 4. 12. 2026): v pravom
+          stĺpci natiahla hlavičku, nadpis ostal osamote dole. */}
+      <p class="nenajdene-pomoc">
           Potrebujete pomoc hneď? Zavolajte NON STOP na&#32;<a class="gold-link" href="tel:0903596364">0903 596 364</a>.
           Pobočky:&#32;<a class="gold-link" href="/poprad">Pohrebné služby Poprad</a>,&#32;
           <a class="gold-link" href="/spisska-bela">Pohrebné služby Spišská Belá</a> a&#32;
           <a class="gold-link" href="/liptovsky-mikulas">Pohrebné služby Liptovský Mikuláš</a>.
-        </p>
-      </div>
+      </p>
     </div>
   </section>
 </Base>
 
 <style>
   .nenajdene-akcie { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .nenajdene-pomoc { margin-top: 28px; margin-bottom: 0; }
+  .nenajdene-pomoc {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 22px;
+    border-top: 1px solid rgb(var(--fg-rgb) / 0.1);
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
 </style>

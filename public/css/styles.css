@@ -293,6 +293,12 @@ body {
 
 .container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
 
+/* Audit 4. 12. 2026: na konci nadpisov a odsekov ostávalo jedno slovo na
+   riadku (desiatky miest na webe). Nadpisy vyvážené, text bez sirôt.
+   Prehliadač bez podpory zalomí po starom. */
+h1, h2, h3, h4, blockquote { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+
 ::selection { background: var(--gold); color: var(--on-accent); }
 
 /* text reveal po slovách (data-textreveal, main.js) */
@@ -1555,8 +1561,16 @@ section > .container, .services-pin > .container, .services-track, .services-pro
 .fleetband-content h2 { font-size: clamp(28px, 3.6vw, 48px); max-width: 14ch; }
 .fleetband-content p { margin-top: 16px; color: rgb(var(--fg-rgb) / 0.8); max-width: 46ch; font-size: 19.2px; }
 
+/* Audit 4. 12. 2026: mriežka bez prázdneho stĺpca. Tri karty idú na tri
+   stĺpce (doklady na /informacie-pre-pozostalych), štyri karty v mriežke
+   služieb na štyri namiesto 3 + 1 (kremácia, Rozsah). */
+.firsts-grid:not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 901px) {
+  .svcgrid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+}
 @media (max-width: 900px) {
   .firsts-grid { grid-template-columns: repeat(2, 1fr); }
+  .firsts-grid:not(:has(> :nth-child(4))) { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .firsts-grid { grid-template-columns: 1fr; }
@@ -1699,9 +1713,11 @@ section > .container, .services-pin > .container, .services-track, .services-pro
     color: var(--on-accent);
   }
   .cp-main:hover { color: var(--on-accent); background: var(--fg-strong); }
+  /* Audit 4. 12. 2026: popisky nad a pod tlačidlom vľavo ako nadpis, úvod
+     a e-mail. Stred v strede ľavého bloku miešal tri zarovnania. */
   .ct-call .cp-label,
   .ct-call-note,
-  .ct-call-alt { text-align: center; }
+  .ct-call-alt { text-align: left; }
 }
 
 .ct-form-panel {
@@ -1861,6 +1877,12 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .clanok-dalsie h2 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 650; font-variation-settings: var(--wide); margin-bottom: 26px; }
 .clanok-dalsie .news-card h3 a { color: inherit; }
 .clanok-dalsie .news-card:hover h3 a { color: var(--fg-strong); }
+/* Audit 4. 12. 2026: pod článkom sú 3 karty, v mriežke na 4 stĺpce ostala
+   vpravo diera. Mriežka má toľko stĺpcov, koľko je kariet. */
+@media (min-width: 1101px) {
+  .clanok-dalsie .news-grid { grid-template-columns: repeat(3, 1fr); }
+  .clanok-dalsie .news-grid:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+}
 @media (max-width: 1100px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .news-hero-inner { grid-template-columns: 1fr; } .news-hero-lead { padding-bottom: 0; } }
 
@@ -1908,6 +1930,11 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
   linear-gradient(0deg, rgb(var(--scrim-rgb) / 0.94) 0%, rgb(var(--scrim-rgb) / 0.82) 22%, rgb(var(--scrim-rgb) / 0.45) 42%, rgb(var(--scrim-rgb) / 0) 62%); }
 .parte-back { position: absolute; z-index: 3; top: 104px; left: clamp(24px, 4vw, 64px); font-size: 13.5px; letter-spacing: 0.06em; color: var(--dim); transition: color 0.3s ease; }
 .parte-back:hover { color: var(--gold); }
+/* Audit 4. 12. 2026: odkaz ležal na svetlej časti fotky a nedal sa prečítať.
+   Tmavé podložie ako tlačidlá zdieľania na fotke. */
+.parte-back { padding: 9px 16px; margin-left: -4px; border-radius: 999px; color: var(--text); background: rgb(var(--scrim-rgb) / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.zd-mobil { display: none; }
+.zd-mobil .zdielanie { margin-top: 36px; }
 
 /* tichá svieca (V2 z výberu 29. 7. 2026). Od 30. 7. sedí tesne nad blokom
    zdieľania: --zd-top je vzdialenosť vrchu bloku od spodku panela, počíta
@@ -2086,7 +2113,10 @@ body:has(#parte-main) #site-nav { background: var(--nav-bg); box-shadow: 0 1px 0
   .zd-na-fotke .zd-btn { background: none; backdrop-filter: none; min-height: 44px; }
   .zd-na-fotke .zd-primary { background: var(--gold); color: var(--on-accent); }
   /* padding zväčší dotykovú plochu na 44 px, text ostáva na tom istom mieste */
-  .parte-back { top: 81px; padding: 11px 0; }
+  .parte-back { top: 81px; margin-top: 10px; padding: 12px 16px; }
+  /* zdieľanie na mobile až za menom a rozlúčkou, nie pred nimi */
+  .phero .zd-na-fotke { display: none; }
+  .zd-mobil { display: block; }
   .parte-content { margin-left: 0; max-width: none; padding-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2934,6 +2964,10 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
   /* Samotná adresa je text, odkazy pod ňou (pobočka, mapa) si výšku 44 px
      berú z pravidla .footer-col a vyššie v tomto bloku. */
   .footer-col.addresses span { padding-bottom: 4px; }
+  /* Audit 4. 12. 2026: „Navigovať na pobočku“ bol bližšie k ďalšej adrese
+     než k svojej. Pobočky oddelí čiara a väčšia medzera. */
+  .footer-col.addresses span { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .footer-col.addresses span:last-of-type { border-bottom: 0; margin-bottom: 0; }
 
   /* ---- odkazy pri parte a spomienkach ---- */
   .gold-link,
