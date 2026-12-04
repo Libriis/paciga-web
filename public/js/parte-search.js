@@ -15,9 +15,14 @@
   var empty = document.getElementById('parte-empty');
   if (!input) return;
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.memoriam-card'));
-  var months = Array.prototype.slice.call(grid.querySelectorAll('.memoriam-month'));
-  if (!cards.length) return;
+  var cards, months;
+  function zozbieraj() {
+    cards = Array.prototype.slice.call(grid.querySelectorAll('.memoriam-card'));
+    months = Array.prototype.slice.call(grid.querySelectorAll('.memoriam-month'));
+    cards.forEach(function (c) {
+      if (!c.hasAttribute('data-key')) c.setAttribute('data-key', norm(c.getAttribute('data-meno')));
+    });
+  }
 
   function norm(s) {
     return (s || '')
@@ -28,8 +33,16 @@
       .trim();
   }
 
-  cards.forEach(function (c) {
-    c.setAttribute('data-key', norm(c.getAttribute('data-meno')));
+  zozbieraj();
+  if (!cards.length) return;
+
+  /* Od 4. 12. 2026 str\u00e1nka na\u010d\u00edta len posledn\u00fd mesiac (parte-viac.js).
+     Pri prvom h\u013eadan\u00ed si do\u010d\u00edtame v\u0161etky parte, aby sa dalo n\u00e1js\u0165 ka\u017ed\u00e9 meno. */
+  var vsetkoNacitane = !(window.pgParteViac && window.pgParteViac.jeDalsie());
+  var nacitavam = false;
+  document.addEventListener('parte:pridane', function () {
+    zozbieraj();
+    if (input.value) apply();
   });
 
   function plural(n) {
@@ -81,14 +94,27 @@
       g.hidden = !any;
     });
 
-    if (empty) empty.hidden = shown !== 0;
-    if (count) count.textContent = q ? plural(shown) : '';
+    if (empty) empty.hidden = shown !== 0 || nacitavam;
+    if (count) count.textContent = q ? (nacitavam && !shown ? 'Hľadám…' : plural(shown)) : '';
+    /* „Zobraziť ďalšie parte“ počas hľadania skryjeme */
+    var viac = document.querySelector('.parte-viac-wrap');
+    if (viac) viac.hidden = !!q;
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  function dociatajVsetko() {
+    if (vsetkoNacitane || nacitavam) return;
+    nacitavam = true;
+    window.pgParteViac.vsetko()
+      .then(function () { vsetkoNacitane = true; })
+      .catch(function () {})
+      .then(function () { nacitavam = false; zozbieraj(); apply(); });
   }
 
   var timer;
   input.addEventListener('input', function () {
     stopReveals();
+    dociatajVsetko();
     clearTimeout(timer);
     timer = setTimeout(apply, 120);
   });

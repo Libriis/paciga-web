@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import { obecZMiesta } from '../lib/obce';
-import { getParteList, inicialky, fmtKratky, fmtDenMesiac, mesiacLabel, dnesnyDatum, denLabel, maNadchadzajucuRozlucku } from '../lib/parte';
-import type { Parte } from '../lib/parte';
+import ParteKarta from '../components/ParteKarta.astro';
+import { getParteList, inicialky, fmtDenMesiac, dnesnyDatum, denLabel, maNadchadzajucuRozlucku, parteMesiace, parteDoKroku, maDalsieParte } from '../lib/parte';
 
 export const prerender = false;
 
@@ -16,14 +15,14 @@ const nadchadzajuce = parteList
   .filter((p) => maNadchadzajucuRozlucku(p, dnes))
   .sort((a, b) => (a.rozlucka_datum! + a.rozlucka_cas!).localeCompare(b.rozlucka_datum! + b.rozlucka_cas!));
 
-// zoskupenie podľa mesiaca úmrtia (zoznam je už zoradený od najnovších)
-const skupiny: { label: string; items: Parte[] }[] = [];
-for (const p of parteList) {
-  const label = mesiacLabel(p.datum_umrtia);
-  const last = skupiny[skupiny.length - 1];
-  if (last && last.label === label) last.items.push(p);
-  else skupiny.push({ label, items: [p] });
-}
+// zoskupenie podľa mesiaca úmrtia (zoznam je už zoradený od najnovších).
+// Naraz sa vykreslí len najnovší mesiac a prvé 4 parte z predošlého,
+// zvyšok cez „Zobraziť ďalšie parte“ (4. 12. 2026). ?do=N = stav po N klikoch.
+const mesiace = parteMesiace(parteList);
+const doParam = Number.parseInt(Astro.url.searchParams.get('do') ?? '0', 10);
+const krok = Number.isFinite(doParam) ? Math.min(Math.max(doParam, 0), Math.max(mesiace.length - 1, 0)) : 0;
+const viditelne = parteDoKroku(mesiace, krok);
+const jeDalsie = maDalsieParte(mesiace, krok);
 
 const title = 'Opustili nás | Paciga, pohrebné a kamenárske služby';
 const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomienkou a úctou na tých, ktorých sme vyprevadili na poslednej ceste.';
@@ -40,6 +39,13 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
       </div>
       <div data-reveal>
         <p class="news-hero-lead">Spomíname na tých, ktorých sme vyprevadili na poslednej ceste. Zapáľte im sviečku, plamienok zostane svietiť pri ich mene.</p>
+        {/* Pomoc hneď hore (SEO audit 4. 12. 2026, krok 2): stránka je hlavný
+            vstup z Googlu aj pri „pohrebné služby poprad“, číslo bolo až pod
+            všetkými parte a na pobočky neviedol žiadny odkaz. */}
+        <div class="parte-pomoc">
+          <p>Potrebujete pohrebnú službu? <a class="parte-pomoc-tel" href="tel:0903596364">NON STOP · 0903 596 364</a></p>
+          <p class="parte-pomoc-pobocky"><span>Pobočky:</span> <a href="/poprad">Poprad</a> <a href="/spisska-bela">Spišská Belá</a> <a href="/liptovsky-mikulas">Liptovský Mikuláš</a></p>
+        </div>
         <!-- vyhľadávanie: bez JS ostáva skryté a zoznam je kompletný -->
         <div class="parte-search" id="parte-search" hidden>
           <div class="parte-search-field">
@@ -82,29 +88,23 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
     <div class="container">
 
       <div id="parte-list">
-      {skupiny.map((skupina) => (
+      {viditelne.map((skupina) => (
         <Fragment>
           <div class="memoriam-month" data-reveal>{skupina.label}</div>
-          <div class="memoriam-grid">
-            {skupina.items.map((p) => (
-              <div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-slug={p.slug} data-meno={p.meno}>
-                <a class="memoriam-link" href={`/parte/${p.slug}`}>
-                  <div class="memoriam-photo" aria-hidden="true">{p.foto_url
-                    ? <Foto src={p.foto_url} widths={[220, 440]} sizes="(max-width: 560px) 92vw, 260px" />
-                    : <span>{inicialky(p.meno)}</span>}</div>
-                  <h3>{p.meno}</h3>
-                  <div class="memoriam-date">† {fmtKratky(p.datum_umrtia)}{obecZMiesta(p.rozlucka_miesto) && ` · ${obecZMiesta(p.rozlucka_miesto)!.obec}`}</div>
-                  {maNadchadzajucuRozlucku(p, dnes) && (
-                    <div class="memoriam-rozlucka">Rozlúčka {fmtDenMesiac(p.rozlucka_datum)} o {p.rozlucka_cas}<br>{p.rozlucka_miesto}</div>
-                  )}
-                </a>
-                <div class="memoriam-candle" aria-hidden="true"><span class="spark"></span><span class="spark"></span><span class="spark"></span><i class="flame"></i></div><div class="memoriam-links"><button type="button" class="gold-link candle-btn">Zapáliť sviečku<span class="candle-count">{p.sviecky > 0 ? ` · ${p.sviecky}` : ''}</span></button><a href={`/parte/${p.slug}`} class="soft-link">Zobraziť parte</a></div>
-              </div>
-            ))}
+          <div class="memoriam-grid" data-mesiac={skupina.kluc}>
+            {skupina.items.map((p) => <ParteKarta p={p} dnes={dnes} />)}
           </div>
         </Fragment>
       ))}
       </div>
+
+      {/* Ďalšie parte: bez JS bežný odkaz (?do=N), s JS sa dočítajú na mieste
+          (public/js/parte-viac.js). */}
+      {jeDalsie && (
+        <div class="parte-viac-wrap">
+          <a class="btn-line parte-viac" id="parte-viac" href={`/opustili-nas?do=${krok + 1}`} data-krok={krok + 1} rel="nofollow">Zobraziť ďalšie parte</a>
+        </div>
+      )}
 
       <p class="parte-empty" id="parte-empty" hidden>
         Podľa zadaného mena sme v zverejnených oznámeniach nič nenašli. Skúste zadať len priezvisko.
@@ -126,6 +126,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
 
 <Fragment slot="scripts">
 <script is:inline src="/js/candles.js"></script>
+<script is:inline src="/js/parte-viac.js"></script>
 <script is:inline src="/js/parte-search.js"></script>
 </Fragment>
 </Base>

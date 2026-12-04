@@ -2351,6 +2351,10 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 .memoriam-month[hidden],
 .memoriam-grid[hidden],
 .memoriam-card[hidden] { display: none; }
+/* Opustili nás: „Zobraziť ďalšie parte“ pod zoznamom (4. 12. 2026) */
+.parte-viac-wrap { display: flex; justify-content: center; margin-top: 48px; }
+.parte-viac-wrap[hidden] { display: none; }
+.parte-viac[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
 /* Opustili nás: karty mimo obrazovky prehliadač nevykresľuje a ich sviečky
    stoja. Stránka má stovky kariet, bez toho bol mobil pomalý (INP, 4. 12. 2026). */
 #parte-list .memoriam-card { content-visibility: auto; contain-intrinsic-size: auto 380px; }

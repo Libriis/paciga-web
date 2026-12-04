@@ -1,0 +1,38 @@
+---
+/* Dočítanie ďalších parte pre Opustili nás (4. 12. 2026).
+   Vracia len kúsok HTML (partial), nie celú stránku. Volá ho
+   public/js/parte-viac.js po kliku na „Zobraziť ďalšie parte“.
+   ?krok=N    zvyšok mesiaca N + prvé 4 parte z mesiaca N + 1
+   &vsetko=1  zvyšok mesiaca N + všetky staršie (pre vyhľadávanie) */
+import ParteKarta from '../components/ParteKarta.astro';
+import { getParteList, dnesnyDatum, parteMesiace, parteKrok, maDalsieParte } from '../lib/parte';
+
+export const prerender = false;
+export const partial = true;
+
+const mesiace = parteMesiace(await getParteList());
+const krokParam = Number.parseInt(Astro.url.searchParams.get('krok') ?? '1', 10);
+const krok = Number.isFinite(krokParam) ? Math.min(Math.max(krokParam, 1), Math.max(mesiace.length, 1)) : 1;
+const vsetko = Astro.url.searchParams.get('vsetko') === '1';
+const { pokracovanie, nove } = parteKrok(mesiace, krok, vsetko);
+const dalsiKrok = !vsetko && maDalsieParte(mesiace, krok) ? krok + 1 : 0;
+const dnes = dnesnyDatum();
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=86400');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+<div data-dalsi-krok={dalsiKrok}>
+  {pokracovanie && (
+    <div class="memoriam-grid" data-pokracovanie={pokracovanie.kluc}>
+      {pokracovanie.items.map((p) => <ParteKarta p={p} dnes={dnes} />)}
+    </div>
+  )}
+  {nove.map((skupina) => (
+    <Fragment>
+      <div class="memoriam-month">{skupina.label}</div>
+      <div class="memoriam-grid" data-mesiac={skupina.kluc}>
+        {skupina.items.map((p) => <ParteKarta p={p} dnes={dnes} />)}
+      </div>
+    </Fragment>
+  ))}
+</div>

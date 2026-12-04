@@ -33,8 +33,12 @@
       .catch(function () {});
   }
 
-  /* karty v Opustili nás (homepage + zoznam) */
-  document.querySelectorAll('.memoriam-card[data-slug]').forEach(function (card) {
+  /* karty v Opustili nás (homepage + zoznam). Dočítané karty
+     (parte-viac.js) sa napoja cez window.pgSviecky(koreň). */
+  function napoj(root) {
+  (root || document).querySelectorAll('.memoriam-card[data-slug]').forEach(function (card) {
+    if (card.hasAttribute('data-sviecka')) return;
+    card.setAttribute('data-sviecka', '');
     var slug = card.getAttribute('data-slug');
     if (lit.indexOf(slug) !== -1) card.classList.add('lit');
     var btn = card.querySelector('.candle-btn');
@@ -52,6 +56,9 @@
       });
     });
   });
+  }
+  napoj(document);
+  window.pgSviecky = napoj;
 
   /* veľká sviečka na parte */
   var phero = document.querySelector('.phero[data-slug]');

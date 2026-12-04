@@ -43,6 +43,52 @@ export async function getParteList(): Promise<Parte[]> {
   return SEED;
 }
 
+/* ---------- Opustili nás: postupné načítanie po mesiacoch (4. 12. 2026) ----------
+   Stránka nenačíta všetky parte naraz. Krok 0 = najnovší mesiac celý a prvé
+   4 parte z mesiaca pred ním. Každé „Zobraziť ďalšie parte“ (krok n) pridá
+   zvyšok mesiaca n a prvé 4 parte z mesiaca n + 1. Mesiac = mesiac úmrtia,
+   ráta sa len mesiac, v ktorom nejaké parte je. */
+
+export const NAHLAD_MESIACA = 4;
+
+export type ParteMesiac = { kluc: string; label: string; items: Parte[] };
+
+/** Zoznam (zoradený od najnovších) rozdelený na mesiace úmrtia. */
+export function parteMesiace(list: Parte[]): ParteMesiac[] {
+  const out: ParteMesiac[] = [];
+  for (const p of list) {
+    const kluc = p.datum_umrtia.slice(0, 7);
+    const last = out[out.length - 1];
+    if (last && last.kluc === kluc) last.items.push(p);
+    else out.push({ kluc, label: mesiacLabel(p.datum_umrtia), items: [p] });
+  }
+  return out;
+}
+
+/** Je po kroku `n` ešte čo zobraziť? */
+export function maDalsieParte(mesiace: ParteMesiac[], n: number): boolean {
+  const nasl = mesiace[n + 1];
+  return (!!nasl && nasl.items.length > NAHLAD_MESIACA) || mesiace.length > n + 2;
+}
+
+/** Mesiace viditeľné po kroku `n`: mesiace 0..n celé, mesiac n + 1 len prvé 4. */
+export function parteDoKroku(mesiace: ParteMesiac[], n: number): ParteMesiac[] {
+  const out = mesiace.slice(0, n + 1);
+  const nasl = mesiace[n + 1];
+  if (nasl) out.push({ ...nasl, items: nasl.items.slice(0, NAHLAD_MESIACA) });
+  return out;
+}
+
+/** Čo pribudne krokom `n` (n ≥ 1). Pri `vsetko` pribudne všetko od kroku n do konca.
+    `pokracovanie` = zvyšok mesiaca n, ktorého prvé 4 parte už na stránke sú. */
+export function parteKrok(mesiace: ParteMesiac[], n: number, vsetko = false): { pokracovanie: ParteMesiac | null; nove: ParteMesiac[] } {
+  const m = mesiace[n];
+  const zvysok = m ? m.items.slice(NAHLAD_MESIACA) : [];
+  const pokracovanie = m && zvysok.length ? { ...m, items: zvysok } : null;
+  const nove = vsetko ? mesiace.slice(n + 1) : parteDoKroku(mesiace, n).slice(n + 1);
+  return { pokracovanie, nove };
+}
+
 /** Parte podľa adresy. null = parte nie je. Pri chybe databázy vyhodí výnimku,
     aby stránka vrátila 503 a nie „parte už nie je“ (SEO fáza 3, 11/2026). */
 export async function getParteBySlug(slug: string): Promise<Parte | null> {

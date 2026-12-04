@@ -1,0 +1,25 @@
+---
+/* Karta parte v zozname Opustili nás. Zdieľa ju stránka aj dočítanie
+   ďalších mesiacov (/parte-dalsie), aby karty vyzerali rovnako. */
+import Foto from './Foto.astro';
+import { obecZMiesta } from '../lib/obce';
+import { inicialky, fmtKratky, fmtDenMesiac, maNadchadzajucuRozlucku } from '../lib/parte';
+import type { Parte } from '../lib/parte';
+
+interface Props { p: Parte; dnes: string }
+const { p, dnes } = Astro.props;
+const obec = obecZMiesta(p.rozlucka_miesto);
+---
+<div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-slug={p.slug} data-meno={p.meno}>
+  <a class="memoriam-link" href={`/parte/${p.slug}`}>
+    <div class="memoriam-photo" aria-hidden="true">{p.foto_url
+      ? <Foto src={p.foto_url} widths={[220, 440]} sizes="(max-width: 560px) 92vw, 260px" />
+      : <span>{inicialky(p.meno)}</span>}</div>
+    <h3>{p.meno}</h3>
+    <div class="memoriam-date">† {fmtKratky(p.datum_umrtia)}{obec && ` · ${obec.obec}`}</div>
+    {maNadchadzajucuRozlucku(p, dnes) && (
+      <div class="memoriam-rozlucka">Rozlúčka {fmtDenMesiac(p.rozlucka_datum)} o {p.rozlucka_cas}<br>{p.rozlucka_miesto}</div>
+    )}
+  </a>
+  <div class="memoriam-candle" aria-hidden="true"><span class="spark"></span><span class="spark"></span><span class="spark"></span><i class="flame"></i></div><div class="memoriam-links"><button type="button" class="gold-link candle-btn">Zapáliť sviečku<span class="candle-count">{p.sviecky > 0 ? ` · ${p.sviecky}` : ''}</span></button><a href={`/parte/${p.slug}`} class="soft-link">Zobraziť parte</a></div>
+</div>
