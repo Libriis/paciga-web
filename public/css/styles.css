@@ -1992,6 +1992,27 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .pk-riadok:hover .pk-sipka { transform: translateX(3px); color: var(--text); }
 .pk-tel .pk-ikona { background: var(--gold); color: var(--on-accent); }
 .pk-tel .pk-label { color: var(--gold); font-size: 17px; letter-spacing: 0.02em; }
+/* Karta je tretí prvok mriežky hlavičky. Na počítači vodorovný pás cez celú
+   šírku pod nadpisom (v pravom stĺpci natiahla hlavičku a nadpis ostal
+   osamote dole, 4. 12. 2026). Na mobile riadky pod sebou. */
+.news-hero-inner > .pomoc-karta { grid-column: 1 / -1; margin-top: 0; }
+@media (min-width: 761px) {
+  .news-hero-inner > .pomoc-karta {
+    margin-top: 0;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    align-items: center;
+    padding: 10px 8px;
+  }
+  .news-hero-inner > .pomoc-karta .pk-nadpis { margin: 0 12px; font-size: 14.5px; line-height: 1.45; }
+  .news-hero-inner > .pomoc-karta .pk-riadok { border-top: 0; border-left: 1px solid rgb(var(--fg-rgb) / 0.08); padding: 8px 12px; min-height: 60px; height: 100%; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .news-hero-inner > .pomoc-karta { grid-template-columns: repeat(2, 1fr); }
+  .news-hero-inner > .pomoc-karta .pk-nadpis { grid-column: 1 / -1; margin: 6px 12px 8px; }
+  .news-hero-inner > .pomoc-karta .pk-riadok { border-left: 0; border-top: 1px solid rgb(var(--fg-rgb) / 0.08); }
+}
 
 /* ---- miesta rozlúčky vedľa seba (1. 9. 2026) ----
    Vzor: efferd/grid-feature-cards z 21st.dev, prepísaný do vlastného CSS
