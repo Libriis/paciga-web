@@ -3408,6 +3408,26 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 #cookie-nie { background: transparent; color: var(--text); border: 1px solid rgb(var(--fg-rgb) / 0.35); }
 #cookie-nie:hover { color: var(--fg-strong); border-color: var(--fg-strong); }
 
+/* Mobil (SEO audit 4. 12. 2026, krok 1): plná karta mala 256 px (32 %
+   obrazovky 375 × 812) a pri prvej návšteve zakrývala zlaté tlačidlo
+   NON STOP v úvode. Na mobile je z nej nízky pás pri spodnom okraji:
+   nadpis skrytý (aria-labelledby ho číta aj skrytý), menší text, menšie
+   odsadenie. Tlačidlá ostávajú rovnako veľké a majú 44 px na dotyk. */
+@media (max-width: 700px) {
+  #cookie-lista {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  #cookie-lista h2 { display: none; }
+  #cookie-lista p { margin-top: 0; font-size: 12.5px; line-height: 1.4; }
+  .cookie-akcie { margin-top: 8px; gap: 8px; }
+  .cookie-akcie button { padding: 8px 12px; font-size: 13.5px; }
+}
+
 /* Nastavenia cookies v pätičke: tlačidlo v šate odkazu, aby sedelo
    medzi susedné odkazy. Na mobile drží 44 px dotykovú výšku ako ony. */
 .footer-legal button {
