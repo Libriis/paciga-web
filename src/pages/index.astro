@@ -30,15 +30,18 @@ const parteList = (await getParteList()).slice(0, 4);
 /* rail recenzií — nekonečná slučka (štýl 21st.dev infinite-moving-cards);
    výňatky podľa pravidiel v data/recenzie.ts, nič vymyslené */
 const RECENZIE_RAIL = [
+  { t: VYBER.mulikovaTim, m: RECENZIE.mulikova.meno },
   { t: VYBER.harbinRozlucka, m: RECENZIE.harbin.meno },
+  { t: VYBER.lizakovaDostojne, m: RECENZIE.lizakova.meno },
   { t: VYBER.branislavKratky, m: RECENZIE.branislav.meno },
-  { t: RECENZIE.gardosova.text, m: RECENZIE.gardosova.meno },
+  { t: VYBER.kanckovaUroven, m: RECENZIE.kanckova.meno },
   { t: VYBER.fontaniVdaka, m: RECENZIE.fontani.meno },
+  { t: VYBER.oleksakovaPristup, m: RECENZIE.oleksakova.meno },
   { t: VYBER.gallikovaUroven, m: RECENZIE.gallikova.meno },
-  { t: RECENZIE.hegli.text, m: RECENZIE.hegli.meno },
+  { t: RECENZIE.gardosova.text, m: RECENZIE.gardosova.meno },
 ];
-/* tri stĺpce po dvoch recenziách; každý sa posúva iným tempom */
-const REV_COLS = [RECENZIE_RAIL.slice(0, 2), RECENZIE_RAIL.slice(2, 4), RECENZIE_RAIL.slice(4, 6)];
+/* tri stĺpce po troch recenziách; každý sa posúva iným tempom */
+const REV_COLS = [RECENZIE_RAIL.slice(0, 3), RECENZIE_RAIL.slice(3, 6), RECENZIE_RAIL.slice(6, 9)];
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
 
 /* Partneri pre logo cloud — serializovateľné props do React ostrova.

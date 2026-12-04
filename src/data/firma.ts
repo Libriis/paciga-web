@@ -13,7 +13,7 @@
  * miesta — karty majú okrem údajov aj vlastný text („Sídlo firmy“,
  * „NON STOP aj prevádzka“), ktorý sa z týchto dát vygenerovať nedá.
  *
- * Zámerne tu NIE JE aggregateRating. Hodnotenie 5,0 v data/recenzie.ts sa
+ * Zámerne tu NIE JE aggregateRating. Hodnotenie 4,9 v data/recenzie.ts sa
  * drží ručne a počet recenzií klient zatiaľ nepotvrdil. Hviezdičky
  * v schema bez overeného počtu sú presne to, za čo Google dáva ručný
  * postih, takže radšej nič než odhad.
