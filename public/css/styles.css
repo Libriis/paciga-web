@@ -2409,8 +2409,10 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
    a zoznam ostáva kompletný.
    ============================================================ */
 .parte-search[hidden] { display: none; }
-/* pole žije v newsroom bande pod leadom, zoznam parte začína hneď pod hlavičkou */
-.parte-search { margin: 22px 0 0; }
+/* pole žije v newsroom bande vpravo od titulku (lead zrušený 4. 12. 2026),
+   zoznam parte začína hneď pod hlavičkou */
+.parte-search { margin: 0; }
+@media (min-width: 761px) { .news-hero-inner .parte-search { width: 360px; } }
 .parte-search-field { position: relative; max-width: 520px; }
 .parte-search input[type="search"] {
   width: 100%;
