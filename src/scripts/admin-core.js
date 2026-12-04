@@ -191,6 +191,9 @@ export const SEKCIE = [
   // Od 8. 10. 2026. Klient chce sám určiť, kto smie naťahovať parte z MP.
   // Kontroluje ho aj server (/api/admin/moderne), nielen tlačidlo.
   { key: 'moderne', label: 'Synchronizácia z MP', popis: 'Natiahnuť parte z Moderného pohrebníctva. Potrebuje aj Parte.', menu: false },
+  // Od 4. 12. 2026. Tomáš chce určiť, kto vidí a mení značku
+  // „Publikované na Facebooku". Databázu stráži trigger parte_fb_len_hlavny.
+  { key: 'facebook', label: 'Značka Facebooku', popis: 'Vidieť a meniť „Publikované na Facebooku" pri parte. Potrebuje aj Parte.', menu: false },
   { key: 'clanky', label: 'Aktuality', popis: 'Články na webe' },
   { key: 'navstevnost', label: 'Návštevnosť', popis: 'Kto chodí na web a odkiaľ' },
   { key: 'vitals', label: 'Rýchlosť webu', popis: 'Merania z terénu' },
