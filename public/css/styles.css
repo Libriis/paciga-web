@@ -1958,11 +1958,40 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .parte-pobocka { margin-top: 28px; color: var(--muted); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
 .parte-pobocka a { display: inline-block; padding: 12px 0; }
 .parte-pobocka-tel { color: var(--dim); }
-.parte-pomoc { margin-top: 18px; padding: 14px 16px; border: 1px solid rgb(var(--fg-rgb) / 0.14); border-radius: 12px; max-width: 40ch; }
-.parte-pomoc p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-.parte-pomoc-tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-.parte-pomoc-pobocky { margin-top: 2px !important; font-size: 14px !important; display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
-.parte-pomoc-pobocky a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: var(--fg-strong, var(--text)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--fg-rgb) / 0.35); }
+/* Karta pomoci na /opustili-nas. Vzhľad podľa 21st.dev Contact Card
+   (Efferd): riadky s ikonou v štvorčeku a krížiky v rohoch karty. */
+.pomoc-karta {
+  position: relative;
+  margin-top: 22px;
+  max-width: 420px;
+  padding: 16px 14px 10px;
+  background: rgb(var(--fg-rgb) / 0.03);
+  border: 1px solid rgb(var(--fg-rgb) / 0.14);
+  border-radius: 4px;
+}
+.pk-plus { position: absolute; width: 18px; height: 18px; fill: none; stroke: rgb(var(--fg-rgb) / 0.45); stroke-width: 1.5; stroke-linecap: round; }
+.pk-tl { top: -9px; left: -9px; } .pk-tr { top: -9px; right: -9px; }
+.pk-bl { bottom: -9px; left: -9px; } .pk-br { bottom: -9px; right: -9px; }
+.pk-nadpis { margin: 0 4px 6px; color: var(--muted); font-size: 14px; letter-spacing: 0.01em; }
+.pk-riadok {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 6px 4px;
+  color: var(--text); text-decoration: none;
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.08);
+  transition: background 0.25s ease;
+}
+.pk-nadpis + .pk-riadok { border-top: 0; }
+.pk-riadok:hover { background: rgb(var(--fg-rgb) / 0.04); }
+.pk-riadok:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pk-ikona { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: rgb(var(--fg-rgb) / 0.06); }
+.pk-ikona svg, .pk-sipka { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.pk-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pk-label { font-weight: 640; font-size: 15px; line-height: 1.3; color: var(--fg-strong, var(--text)); }
+.pk-value { font-size: 12.5px; line-height: 1.35; color: var(--dim); }
+.pk-sipka { flex: none; color: var(--dim); transition: transform 0.25s ease, color 0.25s ease; }
+.pk-riadok:hover .pk-sipka { transform: translateX(3px); color: var(--text); }
+.pk-tel .pk-ikona { background: var(--gold); color: var(--on-accent); }
+.pk-tel .pk-label { color: var(--gold); font-size: 17px; letter-spacing: 0.02em; }
 
 /* ---- miesta rozlúčky vedľa seba (1. 9. 2026) ----
    Vzor: efferd/grid-feature-cards z 21st.dev, prepísaný do vlastného CSS

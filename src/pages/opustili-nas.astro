@@ -42,9 +42,30 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
         {/* Pomoc hneď hore (SEO audit 4. 12. 2026, krok 2): stránka je hlavný
             vstup z Googlu aj pri „pohrebné služby poprad“, číslo bolo až pod
             všetkými parte a na pobočky neviedol žiadny odkaz. */}
-        <div class="parte-pomoc">
-          <p>Potrebujete pohrebnú službu? <a class="parte-pomoc-tel" href="tel:0903596364">NON STOP · 0903 596 364</a></p>
-          <p class="parte-pomoc-pobocky"><span>Pobočky:</span> <a href="/poprad">Poprad</a> <a href="/spisska-bela">Spišská Belá</a> <a href="/liptovsky-mikulas">Liptovský Mikuláš</a></p>
+        {/* Vzhľad podľa 21st.dev Contact Card (Efferd, @shaban), prepísaný
+            do čistého HTML a CSS: riadky s ikonou v štvorčeku, krížiky v rohoch.
+            Ikony: Lucide (ISC). */}
+        <div class="pomoc-karta">
+          <svg class="pk-plus pk-tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="pk-plus pk-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="pk-plus pk-bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="pk-plus pk-br" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <p class="pk-nadpis">Potrebujete pohrebnú službu?</p>
+          <a class="pk-riadok pk-tel" href="tel:0903596364">
+            <span class="pk-ikona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span class="pk-text"><span class="pk-label">0903 596 364</span><span class="pk-value">NON STOP linka · 24/7</span></span>
+          </a>
+          {[
+            { href: '/poprad', mesto: 'Poprad', adresa: 'Francisciho 3288/35' },
+            { href: '/spisska-bela', mesto: 'Spišská Belá', adresa: 'Letná 17' },
+            { href: '/liptovsky-mikulas', mesto: 'Liptovský Mikuláš', adresa: 'Ester Šimerovej Martinčekovej 4506/4' },
+          ].map((b) => (
+            <a class="pk-riadok" href={b.href}>
+              <span class="pk-ikona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="pk-text"><span class="pk-label">{b.mesto}</span><span class="pk-value">{b.adresa}</span></span>
+              <svg class="pk-sipka" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          ))}
         </div>
         <!-- vyhľadávanie: bez JS ostáva skryté a zoznam je kompletný -->
         <div class="parte-search" id="parte-search" hidden>
