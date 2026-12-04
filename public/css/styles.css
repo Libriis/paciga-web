@@ -2335,7 +2335,11 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 .parte-empty strong { color: var(--text); font-weight: 620; }
 .memoriam-month[hidden],
 .memoriam-grid[hidden],
-.memoriam-card[hidden] { display: none; }/* ============================================================
+.memoriam-card[hidden] { display: none; }
+/* Opustili nás: karty mimo obrazovky prehliadač nevykresľuje a ich sviečky
+   stoja. Stránka má stovky kariet, bez toho bol mobil pomalý (INP, 4. 12. 2026). */
+#parte-list .memoriam-card { content-visibility: auto; contain-intrinsic-size: auto 380px; }
+/* ============================================================
    O nás — album prestavba
    Fotografia nesie stránku: celoplošné pásy s popisom,
    kronika rokov na zvislej osi, prvenstvá ako hairline zoznam.

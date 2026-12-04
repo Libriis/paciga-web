@@ -87,7 +87,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
           <div class="memoriam-month" data-reveal>{skupina.label}</div>
           <div class="memoriam-grid">
             {skupina.items.map((p) => (
-              <div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-reveal data-slug={p.slug} data-meno={p.meno}>
+              <div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-slug={p.slug} data-meno={p.meno}>
                 <a class="memoriam-link" href={`/parte/${p.slug}`}>
                   <div class="memoriam-photo" aria-hidden="true">{p.foto_url
                     ? <Foto src={p.foto_url} widths={[220, 440]} sizes="(max-width: 560px) 92vw, 260px" />
