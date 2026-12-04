@@ -105,6 +105,28 @@ export async function getParteBySlug(slug: string): Promise<Parte | null> {
   return SEED.find((p) => p.slug === slug) ?? null;
 }
 
+/** Má zverejnené parte s rovnakým menom ešte iného človeka? (SEO audit
+    4. 12. 2026, krok 4: rovnaké title rozlíši dátum úmrtia.) Chyba = false,
+    title sa len nerozlíši. */
+export async function maMenovca(p: Parte): Promise<boolean> {
+  if (supabase) {
+    const { count, error } = await supabase
+      .from('parte')
+      .select('id', { count: 'exact', head: true })
+      .eq('meno', p.meno)
+      .eq('published', true)
+      .neq('id', p.id);
+    return !error && (count ?? 0) > 0;
+  }
+  return SEED.some((x) => x.meno === p.meno && x.id !== p.id);
+}
+
+/** „12. 8. 2025" (krátky dátum bez núl, do title) */
+export function fmtBezNul(iso: string): string {
+  const [y, m, d] = parts(iso);
+  return `${d}. ${m}. ${y}`;
+}
+
 export async function getKondolencie(parteId: string): Promise<Kondolencia[]> {
   if (!supabase) return [];
   const { data } = await supabase

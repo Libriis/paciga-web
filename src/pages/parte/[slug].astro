@@ -4,7 +4,7 @@ import Foto from '../../components/Foto.astro';
 import Zdielanie from '../../components/Zdielanie.astro';
 import { obecZMiesta } from '../../lib/obce';
 import { drobcekyLd } from '../../data/firma';
-import { getParteBySlug, getKondolencie, inicialky, fmtDlhy, fmtKratky, svieckyText, mapUrl, icsDataUrl, dnesnyDatum, posunBratislava } from '../../lib/parte';
+import { getParteBySlug, getKondolencie, maMenovca, fmtBezNul, inicialky, fmtDlhy, fmtKratky, svieckyText, mapUrl, icsDataUrl, dnesnyDatum, posunBratislava } from '../../lib/parte';
 
 export const prerender = false;
 
@@ -23,7 +23,7 @@ try {
 }
 if (!p) return Astro.rewrite('/parte-nenajdene');
 
-const kondolencie = await getKondolencie(p.id);
+const [kondolencie, menovec] = await Promise.all([getKondolencie(p.id), maMenovca(p)]);
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=3600');
 
 const zena = p.pohlavie === 'zena';
@@ -51,7 +51,10 @@ const obec = obecInfo?.obec;
    Parte nesie väčšinu návštev z Googlu, stránky pobočiek takmer žiadne. */
 const POBOCKY = { 'poprad': 'Poprad', 'spisska-bela': 'Spišská Belá', 'liptovsky-mikulas': 'Liptovský Mikuláš' } as const;
 const pobocka = obecInfo ? { href: `/${obecInfo.pobocka}`, nazov: POBOCKY[obecInfo.pobocka] } : null;
-const title = obec ? `Parte ${p.meno}, ${obec} | Paciga` : `Parte ${p.meno} | Paciga`;
+/* Rovnaké meno, iný človek (Ján Lizák, Jozef Gallik): title rozlíši dátum úmrtia.
+   SEO audit 4. 12. 2026, krok 4. Nepresmerovávať, sú to rôzni ľudia. */
+const menoTitle = menovec ? `${p.meno}, † ${fmtBezNul(p.datum_umrtia)}` : p.meno;
+const title = obec ? `Parte ${menoTitle}, ${obec} | Paciga` : `Parte ${menoTitle} | Paciga`;
 const rozluckaPopis = rozluckaKompletna
   ? rozluckaPrebehla
     ? `Posledná rozlúčka sa konala ${fmtDlhy(p.rozlucka_datum)}, ${p.rozlucka_miesto}.`
