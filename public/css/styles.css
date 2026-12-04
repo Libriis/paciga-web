@@ -2029,6 +2029,12 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
    šírku pod nadpisom (v pravom stĺpci natiahla hlavičku a nadpis ostal
    osamote dole, 4. 12. 2026). Na mobile riadky pod sebou. */
 .news-hero-inner > .pomoc-karta { grid-column: 1 / -1; margin-top: 0; }
+/* Mobil: karta končila 40 px nad zaobleným spodkom hlavičky a krížiky sa ho
+   takmer dotýkali. Pod kartou toľko miesta ako nad ňou (4. 12. 2026). */
+@media (max-width: 760px) {
+  /* !important kvôli mobilnému pravidlu main > section.news-hero nižšie */
+  main > section.news-hero:has(.pomoc-karta) { padding-bottom: 72px !important; }
+}
 @media (min-width: 761px) {
   .news-hero-inner > .pomoc-karta {
     margin-top: 0;
