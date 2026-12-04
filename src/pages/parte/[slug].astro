@@ -45,7 +45,12 @@ const rozluckaVeta = rozluckaKompletna
 
 /* Názov a popis s obcou (SEO, oprava Parte, 10. 11. 2026). Ľudia hľadajú
    „parte“ a meno s obcou. Popis nesie miesto rozlúčky aj po pohrebe. */
-const obec = obecZMiesta(p.rozlucka_miesto)?.obec;
+const obecInfo = obecZMiesta(p.rozlucka_miesto);
+const obec = obecInfo?.obec;
+/* Odkaz na pobočku podľa obce rozlúčky (SEO audit 4. 12. 2026, krok 2).
+   Parte nesie väčšinu návštev z Googlu, stránky pobočiek takmer žiadne. */
+const POBOCKY = { 'poprad': 'Poprad', 'spisska-bela': 'Spišská Belá', 'liptovsky-mikulas': 'Liptovský Mikuláš' } as const;
+const pobocka = obecInfo ? { href: `/${obecInfo.pobocka}`, nazov: POBOCKY[obecInfo.pobocka] } : null;
 const title = obec ? `Parte ${p.meno}, ${obec} | Paciga` : `Parte ${p.meno} | Paciga`;
 const rozluckaPopis = rozluckaKompletna
   ? rozluckaPrebehla
@@ -199,6 +204,13 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
       </form>
       <p class="pcond-note">Vence a kvetinovú výzdobu doručíme priamo na obrad. Kvety na rozlúčku · <a class="link-underline gold" href="tel:0903596364">0903 596 364</a></p>
     </section>
+
+    <p class="parte-pobocka" data-reveal>
+      <span>S úctou, {pobocka
+        ? <a class="link-underline gold" href={pobocka.href}>Pohrebné služby Paciga {pobocka.nazov}</a>
+        : <a class="link-underline gold" href="/pohrebne-sluzby">Pohrebné služby Paciga</a>}</span>
+      <span class="parte-pobocka-tel">NON STOP <a class="link-underline gold" href="tel:0903596364">0903 596 364</a></span>
+    </p>
   </section>
 
 <Fragment slot="scripts">
