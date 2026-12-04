@@ -1558,6 +1558,37 @@ section > .container, .services-pin > .container, .services-track, .services-pro
     linear-gradient(90deg, rgb(var(--scrim-rgb) / 0.78), rgb(var(--scrim-rgb) / 0.2) 65%);
 }
 .fleetband-content { position: relative; z-index: 1; }
+/* Návrh 4. 12. 2026: text ležal na bielom aute (scrim vľavo len 0.78 -> 0.2).
+   Pod textom teraz plný tmavý pás, ktorý doznieva až za polovicou fotky,
+   fotka je jemne stlmená ako albumové pásy. Autá ostávajú viditeľné vpravo. */
+.fleetband-media img { filter: saturate(0.7) brightness(0.86); }
+.fleetband-shade {
+  background:
+    linear-gradient(180deg,
+      rgb(var(--scrim-rgb) / 0) 64%,
+      rgb(var(--scrim-rgb) / 0.5) 85%,
+      rgb(var(--scrim-rgb) / 0.85) 95%,
+      rgb(var(--scrim-rgb)) 100%),
+    linear-gradient(90deg,
+      rgb(var(--scrim-rgb) / 0.94) 0%,
+      rgb(var(--scrim-rgb) / 0.86) 32%,
+      rgb(var(--scrim-rgb) / 0.5) 52%,
+      rgb(var(--scrim-rgb) / 0.12) 72%);
+}
+.fleetband-content { text-shadow: 0 1px 3px rgba(12, 13, 15, 0.6), 0 6px 24px rgba(12, 13, 15, 0.6); }
+/* Mobil: text ide cez celú šírku, preto tmavý pás pod celým textom
+   a autá sa posunú doprava. */
+@media (max-width: 760px) {
+  .fleetband-media img { object-position: 72% center; }
+  .fleetband-shade {
+    background:
+      linear-gradient(180deg,
+        rgb(var(--scrim-rgb) / 0.55) 0%,
+        rgb(var(--scrim-rgb) / 0.8) 30%,
+        rgb(var(--scrim-rgb) / 0.82) 70%,
+        rgb(var(--scrim-rgb)) 100%);
+  }
+}
 .fleetband-content h2 { font-size: clamp(28px, 3.6vw, 48px); max-width: 14ch; }
 .fleetband-content p { margin-top: 16px; color: rgb(var(--fg-rgb) / 0.8); max-width: 46ch; font-size: 19.2px; }
 
@@ -2490,6 +2521,17 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
   text-shadow: 0 1px 3px rgba(12, 13, 15, 0.65), 0 6px 28px rgba(12, 13, 15, 0.75);
 }
 .album-caption h2 { font-size: clamp(26px, 3.4vw, 44px); max-width: 16ch; }
+/* Návrh 4. 12. 2026: na pásoch s autami (o-nas „Ľudia“) siahal popis do
+   svetlej karosérie. Tmavá rampa začína vyššie, aby bol pod celým popisom. */
+.album-band:has(.album-caption p) .album-shade {
+  background: linear-gradient(180deg,
+    rgb(var(--scrim-rgb) / 0.4),
+    rgb(var(--scrim-rgb) / 0) 26%,
+    rgb(var(--scrim-rgb) / 0.55) 48%,
+    rgb(var(--scrim-rgb) / 0.86) 66%,
+    rgb(var(--scrim-rgb) / 0.95) 84%,
+    rgb(var(--scrim-rgb)) 100%);
+}
 .album-caption p:not(.album-line) { margin-top: 14px; color: rgb(var(--fg-rgb) / 0.85); max-width: 54ch; font-size: 19.2px; line-height: 1.65; }
 .album-caption .micro-label { display: block; margin-bottom: 14px; color: var(--gold-soft); }
 
