@@ -74,6 +74,9 @@ const otazky: FaqItem[] = [
     q: `Musím ísť práve do pobočky v ${p.mestoV}?`,
     a: 'Nie. Všetky tri pobočky vybavia pohreb kompletne a navzájom si pomáhajú. Vyberte si tú, ktorá je vám bližšie, alebo zavolajte a prídeme za vami.',
   },
+  /* Otázky navyše má len pobočka, ktorá na ne vie odpovedať vlastnými údajmi
+     (7. 12. 2026 zatiaľ Poprad). Zdroj je v data/firma.ts. */
+  ...(p.otazkyNavyse ?? []),
 ];
 
 /* Táto pobočka ako samostatný záznam pre vyhľadávače. @id je to isté,
@@ -143,6 +146,33 @@ const drobceky = {
       </div>
     </div>
   </section>
+
+  <!-- ============ PRVÉ KROKY (SEO, 7. 12. 2026) ============
+       Len pobočka, ktorá má v data/firma.ts pole kroky. Krátko, celý postup
+       ostáva na /informacie-pre-pozostalych, aby sa obsah nezdvojil. -->
+  {p.kroky && p.kroky.length > 0 && (
+    <section class="sluzba-blok">
+      <div class="container">
+        <div class="svcgroup-head">
+          <div class="eyebrow" data-reveal>Prvé kroky</div>
+          <h2 data-reveal>Úmrtie v {p.mestoV}: čo urobiť ako prvé</h2>
+          <div class="gold-line" data-line aria-hidden="true"></div>
+        </div>
+        <div class="svcgrid">
+          {p.kroky.map((k) => (
+            <article class="first-card" data-reveal>
+              <h3>{k.nadpis}</h3>
+              <p>{k.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="sluzba-uvod" data-reveal>
+          Celý postup podľa situácie, doklady a príspevok na pohreb nájdete na stránke&#32;
+          <a class="gold-link" href="/informacie-pre-pozostalych">Čo robiť, keď zomrie blízky človek</a>.
+        </p>
+      </div>
+    </section>
+  )}
 
   <!-- ============ KONTAKT ============ -->
   <section class="sluzba-blok is-alt" id="kontakt">
@@ -214,6 +244,25 @@ const drobceky = {
       </p>
     </div>
   </section>
+
+  <!-- ============ KDE PRIPRAVUJEME ROZLÚČKY (SEO, 7. 12. 2026) ============
+       Obce sú z miest rozlúčok vo zverejnených parte za rok 2026. -->
+  {p.miesta && (
+    <section class="sluzba-blok is-alt">
+      <div class="container">
+        <div class="svcgroup-head">
+          <div class="eyebrow" data-reveal>{p.mesto} a okolie</div>
+          <h2 data-reveal>Pohreby a rozlúčky v {p.mestoV} a okolí</h2>
+          <div class="gold-line" data-line aria-hidden="true"></div>
+        </div>
+        <p class="sluzba-uvod" data-reveal>{p.miesta.uvod}</p>
+        <p class="sluzba-uvod" data-reveal>
+          V roku {p.miesta.rok} sme rozlúčky pripravili aj na týchto miestach v okolí: {p.miesta.obce.join(', ')}.
+          Ak svoju obec v zozname nevidíte, zavolajte. Dohodneme sa.
+        </p>
+      </div>
+    </section>
+  )}
 
   <!-- ============ PARTE Z OKOLIA (SEO, 10. 11. 2026) ============
        Server island: stránka je predgenerovaná, zoznam parte sa načíta aktuálny.

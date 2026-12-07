@@ -86,6 +86,19 @@ export interface Pobocka {
   /** titulok stránky a popis pre vyhľadávače */
   title: string;
   description: string;
+  /* ---- rozšírený obsah (SEO, 7. 12. 2026) ----
+     Nepovinné a zatiaľ len pre Poprad. Stránka /poprad sa pri hľadaní
+     „pohrebné služby poprad“ takmer neukazovala (Google dával domovskú
+     stránku alebo /opustili-nas), lebo mala tri vety vlastného textu.
+     Ostatné pobočky tieto polia NEDOSTANÚ kopírovaním s vymeneným mestom,
+     bol by to doorway pattern. Každá si ich musí zaslúžiť vlastnými údajmi. */
+  /** prvé kroky po úmrtí, krátko; celý postup je na /informacie-pre-pozostalych */
+  kroky?: { nadpis: string; text: string }[];
+  /** kde firma pripravuje rozlúčky. Zdroj: miesta rozlúčok zo zverejnených
+      parte za rok 2026 (tabuľka parte), nič sa nedomýšľa. */
+  miesta?: { uvod: string; rok: string; obce: string[] };
+  /** otázky navyše k trom spoločným, z reálnych hľadaní v Search Console */
+  otazkyNavyse?: { q: string; a: string }[];
 }
 
 export const POBOCKY: Pobocka[] = [
@@ -117,6 +130,36 @@ export const POBOCKY: Pobocka[] = [
     description:
       'Pohrebná a kamenárska služba Paciga v Poprade, Francisciho 3288/35. ' +
       'Showroom s rakvami, urnami a vzorkami žuly. NON STOP prevoz zosnulých 0903 596 364.',
+    kroky: [
+      { nadpis: 'Úmrtie doma', text: 'Zavolajte 112. Operátor vyšle lekára na prehliadku. Po prehliadke zavolajte nám.' },
+      { nadpis: 'Úmrtie v nemocnici', text: 'Ozve sa vám poverený zamestnanec nemocnice. Pohrebnú službu si vyberáte vy.' },
+      { nadpis: 'Prevoz zosnulého', text: 'Zabezpečíme ho v ktorúkoľvek hodinu, aj v noci a cez víkend. Volajte 0903 596 364.' },
+      { nadpis: 'Stretnutie na pobočke', text: 'Na Francisciho ulici prejdeme všetko pri jednom stole. Prineste občiansky preukaz zosnulého a svoj.' },
+    ],
+    miesta: {
+      uvod:
+        'Poslednú rozlúčku v Poprade pripravujeme najčastejšie v Dome smútku v Poprade-Veľkej. ' +
+        'Cirkevné obrady pripravujeme aj v kostoloch v Spišskej Sobote a v Matejovciach.',
+      rok: '2026',
+      obce: [
+        'Svit', 'Batizovce', 'Nový Smokovec', 'Tatranská Lomnica', 'Hozelec', 'Švábovce', 'Hôrka',
+        'Spišský Štiavnik', 'Vikartovce', 'Spišské Bystré', 'Hranovnica', 'Liptovská Teplička', 'Vyšná Šuňava',
+      ],
+    },
+    otazkyNavyse: [
+      {
+        q: 'Kde v Poprade býva posledná rozlúčka?',
+        a: 'Rozlúčky, ktoré pripravujeme, bývajú najčastejšie v Dome smútku v Poprade-Veľkej. Cirkevný obrad býva v kostole. Miesto a termín dohodneme spolu s vami.',
+      },
+      {
+        q: 'Zabezpečujete pohreby aj v okolí Popradu?',
+        a: 'Áno. V roku 2026 sme pripravili rozlúčky napríklad vo Svite, v Batizovciach, v Novom Smokovci, v Tatranskej Lomnici a v Spišskom Bystrom. Zosnulého prevezieme v ktorúkoľvek hodinu.',
+      },
+      {
+        q: 'Dá sa v Poprade vybrať aj pomník?',
+        a: 'Áno. V showroome na Francisciho ulici sú vzorky žuly. Pred výrobou dostanete 3D návrh pomníka, aby ste videli, ako bude vyzerať.',
+      },
+    ],
   },
   {
     slug: 'spisska-bela',
