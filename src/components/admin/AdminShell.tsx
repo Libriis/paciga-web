@@ -23,9 +23,10 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   LayoutGrid, FolderKanban, Users, ChartColumn, Newspaper, FileText,
   MessageSquare, Inbox, PencilRuler, Gauge, ShieldCheck, History, Plus,
-  ExternalLink, LogOut, Phone, Bell, TrendingUp,
+  ExternalLink, LogOut, Phone, Bell, TrendingUp, Printer,
 } from 'lucide-react';
 import { getClient, mojProfil, maPristup, DEMO, ODKAZY } from '@/scripts/admin-core.js';
+import { zahodKoncepty } from '@/scripts/parte-tlac.js';
 
 type Profil = { meno: string | null; email: string | null; pristupy: string[]; hlavny: boolean };
 
@@ -42,6 +43,7 @@ const SKUPINY: { nadpis: string; polozky: Polozka[] }[] = [
     polozky: [
       { key: 'dashboard', label: 'Prehľad', href: ODKAZY.dashboard, ikona: LayoutGrid },
       { key: 'zakazky', label: 'Zákazky', href: ODKAZY.zakazky, ikona: FolderKanban },
+      { key: 'tlac', label: 'Parte na tlač', href: ODKAZY.tlac, ikona: Printer },
       { key: 'kontakty', label: 'Kontakty', href: ODKAZY.kontakty, ikona: Users },
       { key: 'statistiky', label: 'Štatistiky', href: ODKAZY.statistiky, ikona: ChartColumn },
     ],
@@ -98,6 +100,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
   }, []);
 
   const odhlasit = async () => {
+    zahodKoncepty(); // rozrobené parte nesie údaje rodiny
     await getClient().auth.signOut();
     location.href = '/admin/login';
   };

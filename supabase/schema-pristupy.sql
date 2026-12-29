@@ -145,7 +145,7 @@ create policy web_vitals_admin_read on public.web_vitals
 drop policy if exists "buckety vidi admin" on storage.buckets;
 create policy "buckety vidi admin" on storage.buckets
   for select to authenticated using (
-    public.ma_pristup('web') or public.ma_pristup('clanky') or public.ma_pristup('zakazky')
+    public.ma_pristup('web') or public.ma_pristup('clanky') or public.ma_pristup('zakazky') or public.ma_pristup('tlac')
   );
 
 drop policy if exists "parte-foto admin citanie" on storage.objects;

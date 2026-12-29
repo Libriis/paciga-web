@@ -84,6 +84,9 @@ export default defineConfig({
       // motion/react si inak vie potiahnut vlastnu instanciu Reactu (useContext null)
       dedupe: ['react', 'react-dom'],
     },
+    // HarfBuzz (PDF parte na tlač) si hľadá .wasm vedľa seba; predbalenie by ho
+    // v dev serveri presunulo inam.
+    optimizeDeps: { exclude: ['harfbuzzjs'], include: ['pdf-lib'] },
     server: {
       watch: {
         // Build output nesledovať. Watcher inak drží handle na každom súbore

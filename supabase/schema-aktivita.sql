@@ -81,6 +81,7 @@ begin
     r := to_jsonb(case when tg_op = 'DELETE' then old else new end);
     v_popis := case tg_table_name
       when 'parte'       then r->>'meno'
+      when 'parte_tlac'  then r->>'meno'
       when 'clanky'      then r->>'titulok'
       when 'kondolencie' then r->>'meno'
       when 'dopyty'      then r->>'meno'

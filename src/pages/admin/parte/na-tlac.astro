@@ -1,0 +1,12 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import ParteTlac from '../../../components/admin/ParteTlac.tsx';
+---
+<AdminLayout title="Parte na tlač" sekcia="tlac" nove>
+  <ParteTlac client:load />
+
+<script>
+import { requireAuth } from '../../../scripts/admin-core.js';
+await requireAuth('tlac');
+</script>
+</AdminLayout>

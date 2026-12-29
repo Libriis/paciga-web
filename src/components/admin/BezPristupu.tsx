@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { Bunka, HlavaStranky, Ramec, Tlacidlo, OdkazTlacidlo } from './ui';
 import { getClient, mojProfil, maPristup, SEKCIE } from '@/scripts/admin-core.js';
+import { zahodKoncepty } from '@/scripts/parte-tlac.js';
 
 export function BezPristupu() {
   const [kto, setKto] = useState('—');
@@ -21,6 +22,7 @@ export function BezPristupu() {
   }, []);
 
   const odhlasit = async () => {
+    zahodKoncepty(); // rozrobené parte nesie údaje rodiny
     await getClient().auth.signOut();
     location.href = '/admin/login';
   };

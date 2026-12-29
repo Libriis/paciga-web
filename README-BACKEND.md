@@ -58,10 +58,13 @@ Bez nastavených env premenných web funguje ďalej — parte sa berú zo
    `supabase/schema-clanky.sql` (aktuality; potrebuje `je_admin()` zo štvorky),
    `supabase/schema-pristupy.sql` (právomoci používateľov — prepisuje
    politiky všetkých predchádzajúcich),
-   `supabase/schema-anon-zapisy.sql` (**posledná** — pritvrdí anonymné
+   `supabase/schema-anon-zapisy.sql` (pritvrdí anonymné
    zápisy: obmedzenia na dopyty a web_vitals, kondolencie len
    k publikovanému parte, anon stráca právo určovať `id` a `created_at`
-   a stráca update/delete/truncate).
+   a stráca update/delete/truncate),
+   `supabase/schema-aktivita.sql` (denník zmien v admine),
+   `supabase/schema-parte-tlac.sql` (parte na tlač: tabuľka, súkromné
+   úložisko a právo `tlac`; potrebuje denník zmien).
 3. **Authentication → Users → Add user** → e-mail + heslo pre klienta.
    Adresa sa musí zhodovať s riadkom v tabuľke `admini`, inak sa prihlásenie
    podarí, ale admin neuvidí nič. Predvyplnená je `paciga@paciga.sk`.

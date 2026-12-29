@@ -3,6 +3,7 @@
    rieši prihlásenie a poskytuje helpery + číselníky CRM. */
 import { createClient } from '@supabase/supabase-js';
 import parteSeed from '../data/parte-seed.json';
+import { zahodKoncepty } from './parte-tlac.js';
 
 const URL_ = import.meta.env.PUBLIC_SUPABASE_URL;
 const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -170,6 +171,7 @@ export const ODKAZY = {
   // podľa neho hľadá requireAuth() náhradnú stránku pri chýbajúcom práve.
   web: '/admin/parte',
   parte: '/admin/parte',
+  tlac: '/admin/parte/na-tlac',
   kondolencie: '/admin/kondolencie',
   dopyty: '/admin/dopyty',
   clanky: '/admin/clanky',
@@ -188,6 +190,9 @@ export const SEKCIE = [
   { key: 'kontakty', label: 'Kontakty', popis: 'Pozostalí a objednávatelia' },
   { key: 'statistiky', label: 'Štatistiky', popis: 'Grafy a porovnanie pobočiek' },
   { key: 'web', label: 'Parte', popis: 'Parte, kondolencie a dopyty' },
+  // Od 29. 12. 2026. Vlastné právo: zamestnanec pobočky robí parte na tlač
+  // a k webu ani zákazkám sa nedostane. Stráži ho RLS (schema-parte-tlac.sql).
+  { key: 'tlac', label: 'Parte na tlač', popis: 'Vytvoriť parte s rodinou, uložiť ho a vytlačiť PDF' },
   // Od 8. 10. 2026. Klient chce sám určiť, kto smie naťahovať parte z MP.
   // Kontroluje ho aj server (/api/admin/moderne), nielen tlačidlo.
   { key: 'moderne', label: 'Synchronizácia z MP', popis: 'Natiahnuť parte z Moderného pohrebníctva. Potrebuje aj Parte.', menu: false },
@@ -270,7 +275,7 @@ export async function requireAuth(sekcia) {
   // Účty mimo firemnej domény necháme celé, nech je jasné, kto je prihlásený.
   if (who) who.textContent = String(session.user.email ?? '').replace(/@paciga\.sk$/, '');
   const out = document.getElementById('adm-logout');
-  if (out) out.addEventListener('click', async () => { await sb.auth.signOut(); location.href = '/admin/login'; });
+  if (out) out.addEventListener('click', async () => { zahodKoncepty(); await sb.auth.signOut(); location.href = '/admin/login'; });
   if (DEMO) document.getElementById('demo-banner')?.classList.remove('hidden');
   return session;
 }
@@ -531,25 +536,35 @@ function demoClient() {
   let db;
   try { db = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
   if (!db || !db.zakazky) db = demoData();
-  const uloz = () => { try { localStorage.setItem(LS, JSON.stringify(db)); } catch (e) {} };
+  db.parte_tlac ||= [];
+  let odlozene = false; // plné úložisko: dáta žijú len v pamäti tejto stránky
+  const uloz = () => { try { localStorage.setItem(LS, JSON.stringify(db)); odlozene = true; } catch (e) { odlozene = false; } };
   uloz();
+  // Iná karta mohla medzitým niečo zmeniť, ako v ostrej databáze.
+  const obnov = () => { if (odlozene) try { db = JSON.parse(localStorage.getItem(LS)) || db; } catch (e) {} };
 
   function tabulka(nazov) {
     const st = { op: 'select', sel: '*', filtre: [], radenia: [], limitN: null, payload: null };
     const vysledok = () => {
+      obnov();
       const sedi = (r) => st.filtre.every(([c, v]) => r[c] === v);
       if (st.op === 'insert') {
         const rows = Array.isArray(st.payload) ? st.payload : [st.payload];
-        rows.forEach((row) => db[nazov].push({ id: uuid(), created_at: new Date().toISOString(), sviecky: 0, ...row }));
+        if (rows.some((row) => row.id && db[nazov].some((r) => r.id === row.id))) return { data: null, error: new Error('duplicate key') };
+        const teraz = new Date().toISOString();
+        const pridane = rows.map((row) => ({ id: uuid(), created_at: teraz, updated_at: teraz, sviecky: 0, ...row }));
+        db[nazov].push(...pridane);
         uloz();
-        return { data: null, error: null };
+        return { data: st.vratRiadky ? pridane : null, error: null };
       }
       if (st.op === 'update') {
-        db[nazov].filter(sedi).forEach((r) => Object.assign(r, st.payload, { updated_at: new Date().toISOString() }));
+        const zmenene = db[nazov].filter(sedi);
+        zmenene.forEach((r) => Object.assign(r, st.payload, { updated_at: new Date().toISOString() }));
         uloz();
-        return { data: null, error: null };
+        return { data: st.vratRiadky ? zmenene : null, error: null };
       }
       if (st.op === 'delete') {
+        const zmazane = db[nazov].filter(sedi);
         db[nazov] = db[nazov].filter((r) => !sedi(r));
         if (nazov === 'parte') db.kondolencie = db.kondolencie.filter((k) => db.parte.some((p) => p.id === k.parte_id));
         if (nazov === 'zakazky') {
@@ -557,7 +572,7 @@ function demoClient() {
           db.dokumenty = db.dokumenty.filter((d) => db.zakazky.some((z) => z.id === d.zakazka_id));
         }
         uloz();
-        return { data: null, error: null };
+        return { data: st.vratRiadky ? zmazane : null, error: null };
       }
       let out = db[nazov].filter(sedi).map((r) => ({ ...r }));
       for (const [col, asc] of [...st.radenia].reverse()) {
@@ -571,7 +586,7 @@ function demoClient() {
       return { data: out, error: null };
     };
     const api = {
-      select(sel) { st.sel = sel || '*'; return api; },
+      select(sel) { st.sel = sel || '*'; st.vratRiadky = st.op !== 'select'; return api; },
       order(col, opts) { st.radenia.push([col, !opts || opts.ascending !== false]); return api; },
       limit(n) { st.limitN = n; return api; },
       eq(col, val) { st.filtre.push([col, val]); return api; },
@@ -598,7 +613,18 @@ function demoClient() {
     },
     from: tabulka,
     storage: {
-      from() {
+      from(kos) {
+        // PDF sa do localStorage nezmestí, parte na tlač drží Cache API.
+        if (kos === 'parte-tlac') {
+          const sklad = () => caches.open('paciga-demo-parte-tlac');
+          const najdi = async (c) => (await (await sklad()).match('/' + c))?.blob();
+          return {
+            async upload(cesta, blob) { await (await sklad()).put('/' + cesta, new Response(blob)); return { error: null }; },
+            async download(cesta) { const b = await najdi(cesta); return b ? { data: b, error: null } : { data: null, error: new Error('chýba') }; },
+            async createSignedUrl(cesta) { const b = await najdi(cesta); return b ? { data: { signedUrl: URL.createObjectURL(b) }, error: null } : { data: null, error: new Error('chýba') }; },
+            async remove(cesty) { const s = await sklad(); for (const c of cesty) await s.delete('/' + c); return { error: null }; },
+          };
+        }
         return {
           upload(cesta, blob) {
             return new Promise((resolve) => {

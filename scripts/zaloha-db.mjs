@@ -37,10 +37,11 @@ const TABULKY = [
   // stránok. rate_limit sa zámerne nezálohuje — sú to okná, ktoré expirujú.
   { nazov: 'clanky', kluc: 'slug' },
   { nazov: 'obsah', kluc: 'kluc' },
+  { nazov: 'parte_tlac', kluc: 'id' },
 ];
 // dokumenty a obsah-foto sú dnes prázdne, ale nech tu sú — inak si ich nikto
 // nevšimne, keď sa naplnia. clanky-foto drží fotky aktualít.
-const BUCKETY = ['parte-foto', 'clanky-foto', 'obsah-foto', 'dokumenty'];
+const BUCKETY = ['parte-foto', 'clanky-foto', 'obsah-foto', 'dokumenty', 'parte-tlac'];
 
 const args = process.argv.slice(2);
 const chceVitals = args.includes('--vitals');
@@ -103,20 +104,35 @@ async function stiahniTabulku(base, kluc, nazov) {
   return riadky;
 }
 
+// Všetky súbory v buckete aj s podpriečinkami. Priečinok má v zozname id null.
+async function zoznamSuborov(base, kluc, bucket, prefix = '') {
+  const subory = [];
+  const KROK = 1000;
+  for (let offset = 0; ; offset += KROK) {
+    const r = await fetch(`${base}/storage/v1/object/list/${bucket}`, {
+      method: 'POST',
+      headers: { apikey: kluc, Authorization: `Bearer ${kluc}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefix, limit: KROK, offset, sortBy: { column: 'name', order: 'asc' } }),
+    });
+    if (!r.ok) throw new Error(`bucket ${bucket}: HTTP ${r.status}`);
+    const d = await r.json();
+    for (const s of d) {
+      const name = prefix ? `${prefix}/${s.name}` : s.name;
+      if (s.id) subory.push({ name });
+      else subory.push(...await zoznamSuborov(base, kluc, bucket, name));
+    }
+    if (d.length < KROK) return subory;
+  }
+}
+
 async function stiahniBucket(base, kluc, bucket, kam) {
-  const r = await fetch(`${base}/storage/v1/object/list/${bucket}`, {
-    method: 'POST',
-    headers: { apikey: kluc, Authorization: `Bearer ${kluc}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prefix: '', limit: 1000, sortBy: { column: 'name', order: 'asc' } }),
-  });
-  if (!r.ok) throw new Error(`bucket ${bucket}: HTTP ${r.status}`);
-  const subory = (await r.json()).filter((s) => s.id);
+  const subory = await zoznamSuborov(base, kluc, bucket);
   if (!subory.length) return 0;
 
   const ciel = join(kam, 'storage', bucket);
   mkdirSync(ciel, { recursive: true });
   for (const s of subory) {
-    const d = await fetch(`${base}/storage/v1/object/${bucket}/${encodeURIComponent(s.name)}`, {
+    const d = await fetch(`${base}/storage/v1/object/${bucket}/${s.name.split('/').map(encodeURIComponent).join('/')}`, {
       headers: { apikey: kluc, Authorization: `Bearer ${kluc}` },
     });
     if (!d.ok) {
@@ -224,6 +240,8 @@ const SCHEMY = [
   'schema-ratelimit.sql',
   'schema-pristupy.sql',
   'schema-anon-zapisy.sql',
+  'schema-aktivita.sql',
+  'schema-parte-tlac.sql',
 ];
 SCHEMY.forEach((s, i) => {
   const poradie = String(i + 1).padStart(2, "0");

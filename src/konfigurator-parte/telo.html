@@ -1,0 +1,107 @@
+<!-- Generovane: skripty/parte-digital/build-konf-studio.py zo sablony konf-studio-template.html. Neupravovat rucne. -->
+<header class="top">
+  <img src="/assets/logo-260.webp" alt="Paciga, pohrebné a kamenárske služby" width="107" height="38">
+
+  <h1>Parte na tlač</h1>
+  <a href="/admin/parte/na-tlac">Zoznam parte</a>
+</header>
+<p class="sr" id="live" role="status"></p>
+<main class="studio">
+  <section class="stage" id="stage" aria-label="Náhľad parte">
+    <div class="sheet" id="sheet">
+      <img class="bg" id="bg" alt="">
+      <div class="zone" id="zone" style="left:21%;top:33.5%;width:58%;height:45.5%"><div class="block" id="block">
+        <div class="p-foto" id="pFoto"></div>
+        <div class="p-text">
+          <div class="p-sym" id="pSym">†</div><div class="p-vers" id="pVers"></div><div class="p-intro" id="pIntro"></div>
+          <div class="p-meno patkove" id="pMeno"></div><div class="p-data" id="pData"></div><div class="p-rozl" id="pRozl"></div><div class="p-rod" id="pRod"></div>
+        </div>
+      </div></div>
+    </div>
+    <button type="button" class="zoom" id="zoom" aria-label="Zväčšiť parte"><span>Zväčšiť</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2h5v5M7 16H2v-5M16 2l-6 6M2 16l6-6"/></svg></button>
+  </section>
+
+  <section class="panel" aria-label="Nastavenie parte">
+    <div class="fitwarn p-hide" id="fitWarn"><span id="fitTxt"></span> <button type="button" class="linkbtn p-hide" id="naA4">Zmeniť na formát A4</button></div>
+    <div class="scroll" id="scroll">
+      <p class="warn p-hide" id="wUloz" style="margin:0 0 16px">Návrh sa v tomto prehliadači nedá uložiť. Nezatvárajte, prosím, stránku, kým parte neuložíte.</p>
+      <div class="step is-on" data-step="1">
+        <h2 tabindex="-1">Vyberte motív</h2>
+        <div class="group"><div class="seg" id="segOrient" role="group" aria-label="Orientácia"></div><p class="note p-hide" id="orNote"></p></div>
+        <div class="fan"><div class="grid" id="grid" role="group" aria-label="Motívy"></div>
+          <div class="fanbar"><button type="button" id="fanP" aria-label="Predchádzajúci motív"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><p id="fanT" aria-live="polite"></p><button type="button" id="fanN" aria-label="Ďalší motív"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button></div></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2 tabindex="-1">Vzhľad parte</h2>
+        <div class="group" id="gVar"><span class="label" id="l1">Farba motívu</span><div class="sw" role="group" aria-labelledby="l1" id="swVar"></div></div>
+        <div class="group"><span class="label" id="l2">Farba písma</span><div class="sw" role="group" aria-labelledby="l2" id="swInk"></div></div>
+        <div class="group"><span class="label" id="l3">Písmo mena</span><div class="seg" role="group" aria-labelledby="l3" id="segFont"></div></div>
+        <div class="group"><span class="label" id="l4">Symbol nad textom</span><div class="seg" role="group" aria-labelledby="l4" id="segSym"></div></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h2 tabindex="-1" id="hUdaje">Údaje o zosnulom</h2>
+        <div class="fields">
+          <div class="field full"><label for="fMeno">Meno a priezvisko</label><input id="fMeno" autocomplete="off" autocapitalize="words"></div>
+          <div class="full"><span class="label" id="lPohl">Parte je pre</span><div class="seg" id="segPohl" role="group" aria-labelledby="lPohl"></div><p class="warn p-hide" id="wPohl"></p></div>
+          <div class="field"><label for="fNar">Dátum narodenia</label><input id="fNar" inputmode="decimal" autocomplete="off" aria-describedby="eNar heNar"><p class="err" id="eNar"></p><p class="hint" id="heNar">Napríklad 12. 3. 1941</p></div>
+          <div class="field"><label for="fUmr">Dátum úmrtia</label><input id="fUmr" inputmode="decimal" autocomplete="off" aria-describedby="eUmr heUmr"><p class="err" id="eUmr"></p><p class="hint" id="heUmr">Napríklad 9. 10. 2026</p></div>
+          <div class="field full"><span class="label" id="l5">Fotografia</span><div class="seg" role="group" aria-labelledby="l5" id="segFoto"></div>
+            <div class="file" id="wFoto"><input id="fFoto" type="file" accept="image/*" hidden><button type="button" class="btn line" id="fotoBtn">Nahrať fotografiu</button><span class="hint" id="fotoInfo">Zatiaľ bez fotografie.</span></div>
+          </div>
+          <div class="field full"><label for="fRod">Smútiaca rodina</label><textarea id="fRod" rows="2"></textarea><p class="hint">Stačí „Smútiaca rodina“ alebo vypíšte mená.</p></div>
+          <div class="field full"><label for="fIntro">Úvodný text</label><textarea id="fIntro" rows="4"></textarea><p class="warn p-hide" id="wIntro"></p><button type="button" class="linkbtn p-hide" id="introReset">Vrátiť navrhnutý text</button></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h2 tabindex="-1">Posledná rozlúčka</h2>
+        <p class="lead">Ak termín ešte nepoznáte, nechajte polia prázdne.</p>
+        <div class="fields">
+          <div class="field"><label for="fRDat">Dátum rozlúčky</label><input id="fRDat" inputmode="decimal" autocomplete="off" aria-describedby="eRDat heRDat"><p class="err" id="eRDat"></p><p class="hint" id="heRDat">Napríklad 15. 10. 2026</p></div>
+          <div class="field"><label for="fRCas">Čas</label><input id="fRCas" inputmode="decimal" autocomplete="off" aria-describedby="eRCas heRCas"><p class="err" id="eRCas"></p><p class="hint" id="heRCas">Napríklad 14.00</p></div>
+          <div class="field full"><label for="fRMiesto">Miesto rozlúčky</label><input id="fRMiesto" autocomplete="off" aria-describedby="hMiesto"><p class="hint" id="hMiesto">Napríklad: v Dome smútku v Poprade</p></div>
+        </div>
+        <p class="warn p-hide" id="wRozl"></p>
+      </div>
+
+      <div class="step" data-step="5">
+        <h2 tabindex="-1">Vyberte text</h2>
+        <div class="group"><div class="seg" id="segKat" role="group" aria-label="Skupina textov"></div></div>
+        <p class="note" id="katNote"></p>
+        <p class="note p-hide" id="txWarn"></p>
+        <div class="tx-list" id="txList" role="group" aria-label="Texty na parte"></div>
+        <button type="button" class="btn line more p-hide" id="viac"></button>
+        <div class="field group p-hide" id="wVlastny"><label for="fVlastny">Vlastný text</label><textarea id="fVlastny" rows="6"></textarea><p class="hint">Riadky sa na parte zalomia tak, ako ich napíšete.</p><p class="warn p-hide" id="wVlast"></p><button type="button" class="linkbtn p-hide" id="vlastnySpat">Vrátiť môj predošlý text</button></div>
+      </div>
+
+      <div class="step" data-step="6">
+        <h2 tabindex="-1">Skontrolujte a uložte</h2>
+        <p class="lead">Prečítajte parte spolu s rodinou. Potom z neho vznikne PDF na tlač.</p>
+        <button type="button" class="linkbtn" id="kSuhrnu">Prečítajte si, čo bude na parte</button>
+        <div class="problems p-hide" id="problemy" tabindex="-1"></div>
+        <div class="fields">
+          <div class="full"><span class="label" id="l7">Pobočka</span><div class="seg" role="group" aria-labelledby="l7" id="segPob"></div></div>
+          <div class="full"><span class="label" id="l6">Formát</span><div class="seg" role="group" aria-labelledby="l6" id="segFormat"></div></div>
+          <div class="full"><span class="label" id="l8">Počet kusov</span><div class="seg" role="group" aria-labelledby="l8" id="segKs"></div></div>
+        </div>
+        <h3 class="sub" id="hSuhrn" tabindex="-1">Čo bude na parte</h3>
+        <dl class="summary" id="summary"></dl>
+        <div class="zlyhalo" id="zlyhalo" tabindex="-1" role="alert" hidden><p id="zlyhaloTxt"></p></div>
+        <div class="done p-hide" id="done"><h3 tabindex="-1">Parte je uložené</h3><p id="doneTxt"></p>
+          <div class="done-akcie"><a class="btn" id="pdfOtvor" target="_blank" rel="noopener">Otvoriť PDF</a><a class="btn line" id="pdfStiahni">Stiahnuť PDF</a><button type="button" class="linkbtn" id="noveParte">Vytvoriť ďalšie parte</button></div></div>
+      </div>
+    </div>
+    <div class="foot"><button type="button" class="btn" id="next">Ďalej: Vzhľad</button></div>
+  </section>
+</main>
+<nav class="dock" id="dock" aria-label="Časti parte">
+  <button type="button" data-go="1"><i class="bar" aria-hidden="true"></i>Motív<small id="v1"></small></button>
+  <button type="button" data-go="2"><i class="bar" aria-hidden="true"></i>Vzhľad<small id="v2"></small></button>
+  <button type="button" data-go="3"><i class="bar" aria-hidden="true"></i>Údaje<small id="v3"></small></button>
+  <button type="button" data-go="4"><i class="bar" aria-hidden="true"></i>Rozlúčka<small id="v4"></small></button>
+  <button type="button" data-go="5"><i class="bar" aria-hidden="true"></i>Text<small id="v5"></small></button>
+  <button type="button" data-go="6"><i class="bar" aria-hidden="true"></i>Uložiť<small id="v6"></small></button>
+</nav>
+<dialog class="big" id="big" aria-label="Zväčšené parte"><div class="bar"><p class="swipe">Posúvajte prstom</p><button type="button" class="btn" id="bigX">Zavrieť</button></div><div id="bigIn"></div></dialog>

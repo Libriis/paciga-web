@@ -19,6 +19,7 @@ type Riadok = Record<string, any>;
 /* Popisy do vety „Marcel upravil parte Ján Halčin". */
 const CO: Record<string, string> = {
   parte: 'parte',
+  parte_tlac: 'parte na tlač',
   clanky: 'článok',
   kondolencie: 'kondolenciu',
   dopyty: 'dopyt',

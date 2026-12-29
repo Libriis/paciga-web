@@ -1,0 +1,50 @@
+---
+// Konfigurátor parte pre zamestnancov. Celá obrazovka bez bočného menu:
+// parte a panel majú stáť v strede okna. Vzhľad aj ovládanie sa generujú
+// zo spoločnej šablóny (skripty/parte-digital/build-konf-studio.py).
+import telo from '../../../konfigurator-parte/telo.html?raw';
+import css from '../../../konfigurator-parte/studio.css?raw';
+
+// Rovnaká brána pred vykreslením ako v AdminLayout.astro.
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const ref = supabaseUrl ? new URL(supabaseUrl).hostname.split('.')[0] : '';
+const klucSession = ref ? `sb-${ref}-auth-token` : '';
+---
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vytvoriť parte | Paciga admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="preload" href="/assets/archivo-sk.woff2" as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={css}></style>
+<style is:inline>
+  #studio-stav { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; text-align: center; }
+  #studio-stav a { color: var(--text); }
+</style>
+<script is:inline define:vars={{ klucSession }}>
+  try {
+    if (klucSession && !localStorage.getItem(klucSession)) {
+      location.replace('/admin/login?next=' + encodeURIComponent(location.pathname + location.search));
+    }
+  } catch (e) { /* rozhodne requireAuth() */ }
+</script>
+</head>
+<body>
+<div id="studio-stav" role="status"><p id="studio-stav-text">Načítavam…</p><a href="/admin/parte/na-tlac">Zoznam parte na tlač</a></div>
+<div id="studio-telo" hidden><Fragment set:html={telo} /></div>
+<dialog class="rozrobene" id="rozrobene" aria-labelledby="rozrobeneH">
+  <form method="dialog">
+    <h2 id="rozrobeneH">Chcete pokračovať?</h2>
+    <p id="rozrobeneMeno"></p>
+    <button class="btn" value="pokracovat">Pokračovať v ňom</button>
+    <button class="btn line" value="nove">Zahodiť a začať nové</button>
+  </form>
+</dialog>
+<script>
+  import '../../../konfigurator-parte/vytvorit.js';
+</script>
+</body>
+</html>
