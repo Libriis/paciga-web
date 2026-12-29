@@ -45,8 +45,8 @@
         <div class="fields">
           <div class="field full"><label for="fMeno">Meno a priezvisko</label><input id="fMeno" autocomplete="off" autocapitalize="words"></div>
           <div class="full"><span class="label" id="lPohl">Parte je pre</span><div class="seg" id="segPohl" role="group" aria-labelledby="lPohl"></div><p class="warn p-hide" id="wPohl"></p></div>
-          <div class="field"><label for="fNar">Dátum narodenia</label><input id="fNar" inputmode="decimal" autocomplete="off" aria-describedby="eNar heNar"><p class="err" id="eNar"></p><p class="hint" id="heNar">Napríklad 12. 3. 1941</p></div>
-          <div class="field"><label for="fUmr">Dátum úmrtia</label><input id="fUmr" inputmode="decimal" autocomplete="off" aria-describedby="eUmr heUmr"><p class="err" id="eUmr"></p><p class="hint" id="heUmr">Napríklad 9. 10. 2026</p></div>
+          <div class="field"><label for="fNar">Dátum narodenia</label><div class="dat"><input id="fNar" inputmode="decimal" autocomplete="off" aria-describedby="eNar heNar"><button type="button" class="dat-b" aria-label="Vybrať dátum narodenia z kalendára" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg></button></div><p class="err" id="eNar"></p><p class="hint" id="heNar">Napríklad 12. 3. 1941</p></div>
+          <div class="field"><label for="fUmr">Dátum úmrtia</label><div class="dat"><input id="fUmr" inputmode="decimal" autocomplete="off" aria-describedby="eUmr heUmr"><button type="button" class="dat-b" aria-label="Vybrať dátum úmrtia z kalendára" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg></button></div><p class="err" id="eUmr"></p><p class="hint" id="heUmr">Napríklad 9. 10. 2026</p></div>
           <div class="field full"><span class="label" id="l5">Fotografia</span><div class="seg" role="group" aria-labelledby="l5" id="segFoto"></div>
             <div class="file" id="wFoto"><input id="fFoto" type="file" accept="image/*" hidden><button type="button" class="btn line" id="fotoBtn">Nahrať fotografiu</button><span class="hint" id="fotoInfo">Zatiaľ bez fotografie.</span></div>
           </div>
@@ -59,7 +59,7 @@
         <h2 tabindex="-1">Posledná rozlúčka</h2>
         <p class="lead">Ak termín ešte nepoznáte, nechajte polia prázdne.</p>
         <div class="fields">
-          <div class="field"><label for="fRDat">Dátum rozlúčky</label><input id="fRDat" inputmode="decimal" autocomplete="off" aria-describedby="eRDat heRDat"><p class="err" id="eRDat"></p><p class="hint" id="heRDat">Napríklad 15. 10. 2026</p></div>
+          <div class="field"><label for="fRDat">Dátum rozlúčky</label><div class="dat"><input id="fRDat" inputmode="decimal" autocomplete="off" aria-describedby="eRDat heRDat"><button type="button" class="dat-b" aria-label="Vybrať dátum rozlúčky z kalendára" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg></button></div><p class="err" id="eRDat"></p><p class="hint" id="heRDat">Napríklad 15. 10. 2026</p></div>
           <div class="field"><label for="fRCas">Čas</label><input id="fRCas" inputmode="decimal" autocomplete="off" aria-describedby="eRCas heRCas"><p class="err" id="eRCas"></p><p class="hint" id="heRCas">Napríklad 14.00</p></div>
           <div class="field full"><label for="fRMiesto">Miesto rozlúčky</label><input id="fRMiesto" autocomplete="off" aria-describedby="hMiesto"><p class="hint" id="hMiesto">Napríklad: v Dome smútku v Poprade</p></div>
         </div>
@@ -84,7 +84,7 @@
         <div class="fields">
           <div class="full"><span class="label" id="l7">Pobočka</span><div class="seg" role="group" aria-labelledby="l7" id="segPob"></div></div>
           <div class="full"><span class="label" id="l6">Formát</span><div class="seg" role="group" aria-labelledby="l6" id="segFormat"></div></div>
-          <div class="full"><span class="label" id="l8">Počet kusov</span><div class="seg" role="group" aria-labelledby="l8" id="segKs"></div></div>
+          <div class="full"><label class="label" for="fKsN">Počet kusov</label><div class="kusy"><div class="kusy-os"><input type="range" id="fKs" min="1" max="100" step="1" aria-label="Počet kusov, posuvník"><div class="kusy-m" aria-hidden="true"><span style="--p:0">1</span><span style="--p:24">25</span><span style="--p:49">50</span><span style="--p:74">75</span><span style="--p:99">100</span></div></div><input id="fKsN" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="hKs"></div><p class="hint" id="hKs">Od 1 do 100 kusov.</p></div>
         </div>
         <h3 class="sub" id="hSuhrn" tabindex="-1">Čo bude na parte</h3>
         <dl class="summary" id="summary"></dl>
@@ -93,7 +93,7 @@
           <div class="done-akcie"><a class="btn" id="pdfOtvor" target="_blank" rel="noopener">Otvoriť PDF</a><a class="btn line" id="pdfStiahni">Stiahnuť PDF</a><button type="button" class="linkbtn" id="noveParte">Vytvoriť ďalšie parte</button></div></div>
       </div>
     </div>
-    <div class="foot"><button type="button" class="btn" id="next">Ďalej: Vzhľad</button></div>
+    <div class="foot"><button type="button" class="btn line p-hide" id="back">Späť</button><button type="button" class="btn" id="next">Ďalej: Vzhľad</button></div>
   </section>
 </main>
 <nav class="dock" id="dock" aria-label="Časti parte">
@@ -104,4 +104,5 @@
   <button type="button" data-go="5"><i class="bar" aria-hidden="true"></i>Text<small id="v5"></small></button>
   <button type="button" data-go="6"><i class="bar" aria-hidden="true"></i>Uložiť<small id="v6"></small></button>
 </nav>
+<div class="kal" id="kal" popover="manual" role="dialog"></div>
 <dialog class="big" id="big" aria-label="Zväčšené parte"><div class="bar"><p class="swipe">Posúvajte prstom</p><button type="button" class="btn" id="bigX">Zavrieť</button></div><div id="bigIn"></div></dialog>

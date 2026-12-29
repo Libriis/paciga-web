@@ -39,7 +39,6 @@ const SYMBOLY = [['kriz', 'Kríž'], ['ziadny', 'Bez symbolu']];
 const FOTKY = [['ziadna', 'Bez fotky'], ['oval', 'Ovál'], ['obdlznik', 'Obdĺžnik']];
 const PISMA = [['patkove', 'Klasické'], ['pisane', 'Písané'], ['moderne', 'Moderné']];
 const POBOCKY = ['Poprad', 'Spišská Belá', 'Liptovský Mikuláš'];
-const KUSY = ['20', '30', '50', '100'];
 /* the office's numbered catalogue of parte texts (parte/text-parte/texty-parte.json):
    n, kat, t, src, g ('m' / 'z' = wording fits only a man / a woman), par (twin text for the other gender),
    tm / tz (wording per gender), {krstne} = first name of the deceased */
@@ -512,7 +511,7 @@ const $ = (id) => document.getElementById(id);
   const smie = {
     orient: (v) => 'PL'.includes(v) && v.length === 1, motiv: (v) => MOTIVY.some((m) => m.id === v), farba: (v) => /^\d$/.test(v), poslP: (v) => /^([\w-]+\|\d)?$/.test(v), poslL: (v) => /^([\w-]+\|\d)?$/.test(v),
     ink: (v) => prve(INKY).includes(v), format: (v) => prve(FORMATY).includes(v), sym: (v) => prve(SYMBOLY).includes(v), foto: (v) => prve(FOTKY).includes(v),
-    pismo: (v) => prve(PISMA).includes(v), pohl: (v) => v === 'm' || v === 'z', pob: (v) => POBOCKY.includes(v), ks: (v) => KUSY.includes(v),
+    pismo: (v) => prve(PISMA).includes(v), pohl: (v) => v === 'm' || v === 'z', pob: (v) => POBOCKY.includes(v), ks: (v) => /^([1-9]\d?|100)$/.test(v),
     txt: (v) => v === 'ziaden' || v === 'vlastny' || TEXTY.some((t) => String(t.n) === v), kat: (v) => v in KATEGORIE,
     nar: datum, umr: datum, rDat: datum, rCas: (v) => /^(\d\d:\d\d)?$/.test(v), krok: (v) => Number.isInteger(v) && v > 0 && v < 7,
     fotoData: (v) => /^(data:image\/[a-z]+;base64,[\w+/=]+)?$/.test(v),
@@ -816,7 +815,20 @@ seg($('segFoto'), FOTKY, 'foto', () => $('wFoto').classList.toggle('p-hide', S.f
 seg($('segPohl'), [['m', 'Zosnulého'], ['z', 'Zosnulú']], 'pohl', onPohlavie);
 seg($('segFont'), PISMA, 'pismo');
 seg($('segPob'), POBOCKY.map((p) => [p, p]), 'pob');
-seg($('segKs'), KUSY.map((k) => [k, k + ' ks']), 'ks');
+/* the slider and the field show the same number; a wrong number in the field is put right when the field is left */
+{
+  const os = $('fKs'), pole = $('fKsN');
+  const daj = (n, pis = true) => { S.ks = String(n); os.value = S.ks; os.style.setProperty('--v', (n - 1) / 99); os.setAttribute('aria-valuetext', n + ' ks'); if (pis) pole.value = S.ks; };
+  daj(Number(S.ks));
+  os.addEventListener('input', () => { daj(Number(os.value)); render(); });
+  pole.addEventListener('focus', () => pole.select());
+  pole.addEventListener('input', () => {
+    pole.value = pole.value.replace(/\D/g, '');
+    const n = Number(pole.value);
+    if (n >= 1 && n <= 100) { daj(n, false); render(); }
+  });
+  pole.addEventListener('change', () => { daj(pole.value === '' ? Number(S.ks) : Math.max(1, Math.min(100, Number(pole.value)))); render(); });
+}
 $('wFoto').classList.toggle('p-hide', S.foto === 'ziadna');
 
 /* ---------- text catalogue ---------- */
@@ -942,6 +954,113 @@ const DAT = 'Napíšte deň, mesiac a rok, napríklad 12. 3. 1941.';
 bindTyped('fNar', 'nar', citajDatum, sk, DAT, syncIntro);
 bindTyped('fUmr', 'umr', citajDatum, sk, DAT, syncIntro);
 bindTyped('fRDat', 'rDat', citajDatum, sk, 'Napíšte deň, mesiac a rok, napríklad 15. 10. 2026.');
+/* date picker: typing stays, a click on the field or on the icon opens the calendar */
+{
+  const kal = $('kal'), dotyk = matchMedia('(pointer: coarse)');
+  const MES = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+  const DNI = [['Po', 'pondelok'], ['Ut', 'utorok'], ['St', 'streda'], ['Št', 'štvrtok'], ['Pi', 'piatok'], ['So', 'sobota'], ['Ne', 'nedeľa']];
+  const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const rok = () => +dnes().slice(0, 4);
+  const sipka = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  /* only dates that make sense can be picked: birth <= death <= today, farewell >= death */
+  const POLIA = {
+    fNar: { key: 'nar', nazov: 'Dátum narodenia', od: () => '1900-01-01', po: () => S.umr && S.umr < dnes() ? S.umr : dnes() },
+    fUmr: { key: 'umr', nazov: 'Dátum úmrtia', od: () => [S.nar, iso(rok() - 10, 1, 1)].sort().pop(), po: dnes, rychle: [['Dnes', 0], ['Včera', -1]] },
+    fRDat: { key: 'rDat', nazov: 'Dátum rozlúčky', od: () => S.umr || iso(rok() - 1, 1, 1), po: () => iso(rok() + 1, 12, 31) },
+  };
+  let pole = null, y = 0, m = 0; // 0 = not chosen yet: a year of birth is never guessed
+  const P = () => POLIA[pole.id];
+  const tlac = () => pole.parentElement.querySelector('.dat-b');
+
+  function umiestni() {
+    const b = pole.getBoundingClientRect(), w = kal.offsetWidth, h = kal.offsetHeight;
+    const dole = b.bottom + 6 + h <= innerHeight - 8, hore = b.top - 6 - h >= 8;
+    kal.style.left = Math.max(8, Math.min(b.left, innerWidth - w - 8)) + 'px';
+    kal.style.top = (dole ? b.bottom + 6 : hore ? b.top - 6 - h : Math.max(8, innerHeight - h - 8)) + 'px';
+  }
+  function kresli(naDen) {
+    const od = P().od(), po = P().po(), val = S[P().key];
+    const roky = []; for (let r = +po.slice(0, 4); r >= +od.slice(0, 4); r--) roky.push(r);
+    if (y && !roky.includes(y)) roky.push(y);
+    const vol = (v, lab, je) => `<option value="${v}"${je ? ' selected' : ''}>${lab}</option>`;
+    let telo = `<p class="kal-n">${y ? 'Vyberte mesiac.' : m ? 'Vyberte rok.' : 'Vyberte rok a mesiac.'}</p>`;
+    if (y && m) {
+      const pocetDni = new Date(Date.UTC(y, m, 0)).getUTCDate(), prvy = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+      let bunky = '<td></td>'.repeat(prvy), riadky = '';
+      const mozne = []; for (let d = 1; d <= pocetDni; d++) { const i = iso(y, m, d); if (i >= od && i <= po) mozne.push(i); }
+      const tab = [naDen, val, dnes()].find((i) => mozne.includes(i)) || mozne[0];
+      for (let d = 1; d <= pocetDni; d++) {
+        const i = iso(y, m, d);
+        bunky += `<td><button type="button" data-d="${i}" class="${i === val ? 'is-on' : ''}${i === dnes() ? ' je-dnes' : ''}" tabindex="${i === tab ? 0 : -1}" aria-label="${d}. ${m}. ${y}, ${DNI[(prvy + d - 1) % 7][1]}"${i === val ? ' aria-pressed="true"' : ''}${mozne.includes(i) ? '' : ' disabled'}>${d}</button></td>`;
+        if ((prvy + d) % 7 === 0 || d === pocetDni) { riadky += `<tr>${bunky}</tr>`; bunky = ''; }
+      }
+      telo = `<table><thead><tr>${DNI.map(([a, b]) => `<th scope="col" abbr="${b}">${a}</th>`).join('')}</tr></thead><tbody>${riadky}</tbody></table>`;
+    }
+    const uplny = y && m, k = uplny ? iso(y, m, 1).slice(0, 7) : '';
+    kal.setAttribute('aria-label', P().nazov);
+    kal.innerHTML = `<div class="kal-h"><button type="button" data-k="-1" aria-label="Predošlý mesiac"${uplny && k > od.slice(0, 7) ? '' : ' disabled'}>${sipka('m15 5-7 7 7 7')}</button>
+      <select id="kalM" aria-label="Mesiac">${m ? '' : vol('', 'Mesiac', 1)}${MES.map((n, i) => vol(i + 1, n, i + 1 === m)).join('')}</select>
+      <select id="kalR" aria-label="Rok">${y ? '' : vol('', 'Rok', 1)}${roky.map((r) => vol(r, r, r === y)).join('')}</select>
+      <button type="button" data-k="1" aria-label="Ďalší mesiac"${uplny && k < po.slice(0, 7) ? '' : ' disabled'}>${sipka('m9 5 7 7-7 7')}</button></div>${telo}<div class="kal-f">${
+      (P().rychle || []).filter(([, n]) => denOd(n) >= od).map(([lab, n]) => `<button type="button" class="linkbtn" data-d="${denOd(n)}">${lab}</button>`).join('')}${val ? '<button type="button" class="linkbtn" data-d="">Vymazať</button>' : ''}<button type="button" class="linkbtn kal-x">Zavrieť</button></div>`;
+    umiestni();
+  }
+  const naDatum = (i) => { [y, m] = i.split('-').map(Number); };
+  function otvor(el, dnu) {
+    if (pole && pole !== el) zavri();
+    pole = el;
+    if (S[P().key]) naDatum(S[P().key]); else if (el.id === 'fNar') y = m = 0; else naDatum(el.id === 'fRDat' && S.umr > dnes() ? S.umr : dnes());
+    kal.showPopover(); tlac().setAttribute('aria-expanded', 'true');
+    kresli();
+    if (dnu) (kal.querySelector('td button[tabindex="0"]') || $('kalR')).focus({ preventScroll: true });
+  }
+  function zavri(spat) {
+    if (!pole) return;
+    const el = pole, b = tlac(); pole = null;
+    b.setAttribute('aria-expanded', 'false'); kal.hidePopover();
+    if (spat) (dotyk.matches ? b : el).focus({ preventScroll: true }); // on a phone the field would bring up the keyboard
+  }
+  function vyber(i) {
+    const el = pole; el.value = sk(i);
+    el.dispatchEvent(new Event('change')); // the same way as a typed date
+    zavri(true);
+  }
+  Object.keys(POLIA).forEach((id) => {
+    const el = $(id), b = el.parentElement.querySelector('.dat-b');
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') e.preventDefault(); });
+    el.addEventListener('click', () => { if (dotyk.matches) el.blur(); if (pole !== el) otvor(el, dotyk.matches); });
+    el.addEventListener('input', () => { if (pole === el) { const v = citajDatum(el.value); if (v) naDatum(v); kresli(); } });
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); otvor(el, true); } else if (e.key === 'Enter') zavri(); });
+    b.addEventListener('click', () => { if (pole === el) zavri(true); else otvor(el, true); });
+  });
+  kal.addEventListener('change', (e) => {
+    if (e.target.id === 'kalM') m = +e.target.value; else y = +e.target.value;
+    const f = e.target.id; kresli(); $(f).focus({ preventScroll: true });
+  });
+  kal.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('d' in b.dataset) return vyber(b.dataset.d);
+    if (b.matches('.kal-x')) return zavri(true);
+    const n = y * 12 + m - 1 + +b.dataset.k; y = Math.floor(n / 12); m = n % 12 + 1;
+    kresli();
+    const z = kal.querySelector(`[data-k="${b.dataset.k}"]`); (z.disabled ? $('kalM') : z).focus({ preventScroll: true });
+  });
+  kal.addEventListener('keydown', (e) => {
+    const krok = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], teraz = e.target.dataset.d;
+    if (!krok || !teraz || !e.target.closest('td')) return;
+    e.preventDefault();
+    const t = new Date(teraz + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + krok);
+    const i = t.toISOString().slice(0, 10);
+    if (i < P().od() || i > P().po()) return;
+    naDatum(i); kresli(i); kal.querySelector(`td [data-d="${i}"]`).focus({ preventScroll: true });
+  });
+  const mimo = (x) => pole && x && !kal.contains(x) && !pole.parentElement.contains(x);
+  document.addEventListener('pointerdown', (e) => { if (mimo(e.target)) zavri(); });
+  document.addEventListener('focusin', (e) => { if (mimo(e.target)) zavri(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pole) { e.preventDefault(); zavri(true); } });
+  addEventListener('scroll', () => { if (pole) umiestni(); }, true);
+  addEventListener('resize', () => { if (pole) umiestni(); });
+}
 bindTyped('fRCas', 'rCas', citajCas, (t) => t.replace(':', '.'), 'Napíšte hodinu a minúty, napríklad 14.00.');
 bindInput('fRMiesto', 'rMiesto');
 bindInput('fRod', 'rod');
@@ -1018,6 +1137,7 @@ function go(n, user = true) {
     if (on) { b.setAttribute('aria-current', 'step'); $('dock').scrollLeft = b.offsetLeft - ($('dock').clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current');
   });
   $('next').textContent = S.krok === KROKOV ? (ADMIN ? 'Uložiť a vytvoriť PDF' : 'Odoslať návrh') : S.krok === KROKOV - 1 ? 'Ďalej: Kontrola' : 'Ďalej: ' + NAZVY[S.krok];
+  $('back').classList.toggle('p-hide', S.krok === 1);
   if (S.krok === KROKOV) summary();
   $('done').classList.add('p-hide');
   if (S.krok === 5) { vsetky = false; buildTexts(); }
@@ -1036,6 +1156,7 @@ $('problemy').onclick = (e) => { const b = e.target.closest('button'); if (!b) r
 };
 $('kSuhrnu').onclick = () => { $('hSuhrn').focus({ preventScroll: true }); $('hSuhrn').scrollIntoView({ block: 'start' }); };
 $('dock').onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.go); };
+$('back').onclick = () => go(S.krok - 1);
 $('next').onclick = () => {
   if (S.krok < KROKOV) return go(S.krok + 1);
   skusil = true;

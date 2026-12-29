@@ -56,8 +56,8 @@ h2:focus, #done h3:focus { outline: 0; }
 .zoom svg { display: none; }
 .panel { align-self: start; display: flex; flex-direction: column; max-height: calc(var(--sh) - 6px); margin-top: 6px; background: rgb(22 24 28 / 0.94); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 26px 16px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
-.foot { padding: 14px 26px; border-top: 1px solid var(--line); }
-.foot .btn { width: 100%; }
+.foot { display: flex; gap: 10px; padding: 14px 26px; border-top: 1px solid var(--line); }
+.foot .btn { flex: 1 1 auto; padding: 0 14px; } .foot #back { flex: none; padding: 0 22px; }
 
 .dock { position: fixed; z-index: 20; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(1010px, calc(100vw - 40px)); display: flex; gap: 18px; }
 .dock button { flex: 1 1 0; min-width: 0; min-height: 58px; border-radius: 6px; text-align: left; line-height: 1.25; font-weight: 600; color: var(--muted); transition: color 0.3s; }
@@ -132,6 +132,22 @@ h2:focus, #done h3:focus { outline: 0; }
 .seg button { flex: 1 1 auto; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap; transition: color 0.3s, background 0.3s; }
 @media (hover: hover) { .seg button:hover { color: var(--text); } }
 .seg button.is-on { background: var(--text); color: var(--on); }
+/* number of copies: a slider with a scale and a field for the exact number (after 21st.dev Slider, @originui) */
+.kusy { display: flex; align-items: flex-start; gap: 16px; }
+.kusy-os { flex: 1 1 0; min-width: 0; }
+.kusy input[type=range] { --t: 24px; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; outline: 0; touch-action: pan-y; }
+.kusy input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--text) calc(var(--t) / 2 + (100% - var(--t)) * var(--v, 0)), var(--ctl) 0); }
+.kusy input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--ctl); }
+.kusy input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--text); }
+.kusy input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--t); height: var(--t); margin-top: -9px; border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--raised); }
+.kusy input[type=range]::-moz-range-thumb { width: var(--t); height: var(--t); border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--raised); }
+.kusy input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--raised), 0 0 0 5px var(--text); }
+.kusy input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--raised), 0 0 0 5px var(--text); }
+.kusy-m { position: relative; height: 20px; margin: -4px 12px 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.kusy-m span { position: absolute; left: calc(100% * var(--p) / 99); transform: translateX(-50%); }
+#fKsN { flex: none; width: 76px; height: 48px; padding: 0 8px; text-align: center; background: rgb(245 245 245 / 0.05); border: 1px solid var(--ctl); border-radius: 6px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; outline: 0; }
+#fKsN:focus { border-color: var(--text); box-shadow: var(--ring); }
+#hKs { margin-top: 6px; }
 .or-ic { display: inline-block; border: 1.6px solid currentColor; border-radius: 2px; margin-right: 9px; vertical-align: -2px; }
 .or-ic.P { width: 11px; height: 15px; } .or-ic.L { width: 15px; height: 11px; vertical-align: 0; }
 
@@ -163,6 +179,27 @@ h2:focus, #done h3:focus { outline: 0; }
 .field input, .field textarea { display: block; width: 100%; min-height: 50px; padding: 12px 15px; background: rgb(245 245 245 / 0.05); border: 1px solid var(--ctl); border-radius: 6px; font-size: 17px; line-height: 1.45; outline: 0; transition: border-color 0.25s, background 0.25s; }
 .field textarea { resize: vertical; min-height: 78px; }
 .field input:focus, .field textarea:focus { border-color: var(--text); box-shadow: var(--ring); background: rgb(245 245 245 / 0.09); }
+/* date picker: 21st.dev @cnippet-dev/v-calendar-12 (month and year select over the days), in our colours */
+.dat { position: relative; }
+.dat input { padding-right: 50px; }
+.dat-b { position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 5px; color: var(--muted); }
+.dat-b[aria-expanded='true'] { color: var(--text); }
+.kal { position: fixed; inset: auto; margin: 0; width: 334px; max-width: calc(100vw - 16px); padding: 12px; border: 1px solid var(--line2); border-radius: 16px; background: var(--raised); color: var(--text); box-shadow: 0 18px 50px rgb(0 0 0 / 0.6); }
+.kal-h { display: flex; align-items: center; gap: 6px; }
+.kal-h select { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; border: 1px solid var(--ctl); border-radius: 6px; background: var(--raised); color: var(--text); font: 600 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.kal-h select + select { flex-grow: 0.8; }
+.kal-h button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.kal-h button:disabled { opacity: 0.3; cursor: default; }
+.kal table { width: 100%; margin-top: 6px; border-collapse: collapse; table-layout: fixed; }
+.kal th { height: 30px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.kal td { padding: 0; text-align: center; }
+.kal td button { width: 100%; height: 44px; border-radius: 10px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.kal td button:disabled { color: var(--text); opacity: 0.32; cursor: default; }
+.kal td .je-dnes { box-shadow: inset 0 0 0 1px var(--ctl); }
+.kal td .is-on { background: var(--text); color: var(--on); font-weight: 700; }
+@media (hover: hover) { .dat-b:hover { color: var(--text); } .kal td button:not(:disabled, .is-on):hover, .kal-h button:not(:disabled):hover { background: rgb(245 245 245 / 0.12); } }
+.kal-n { padding: 26px 10px; text-align: center; color: var(--muted); font-size: 15px; }
+.kal-f { display: flex; justify-content: space-between; gap: 8px; padding: 0 8px; } .kal-x { margin-left: auto; }
 .field [aria-invalid='true'] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 ::placeholder { color: var(--dim); }
 .linkbtn { min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
@@ -205,7 +242,7 @@ dialog::backdrop { background: rgb(12 13 15 / 0.93); }
 .big[open] { display: flex; flex-direction: column; }
 #bigIn { min-height: 0; overflow: auto; }
 .big.wide { width: min(calc(100vw - 24px), 1100px); }
-.big .bar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 6px 6px 12px; }
+.big .bar { flex: none; display: flex; height: auto; margin: 0; border-radius: 0; background: none; align-items: center; justify-content: flex-end; gap: 16px; padding: 6px 6px 12px; }
 .big .bar .btn { min-height: 48px; }
 .big .sheet, .big .sheet.land { width: 100%; box-shadow: none; }
 /* the parte as a thick card in the light: at rest it faces the viewer straight on, the mouse sets --rx/--ry, --ex/--ey are the visible edge; the enlarged copy in .big stays flat */

@@ -119,7 +119,7 @@ async function uloz(S, podklad) {
   if (uklada) return;
   uklada = true;
   const tl = $('next'), napis = tl.textContent;
-  const zamok = [document.querySelector('.top'), ...['stage', 'fitWarn', 'scroll', 'dock'].map($)];
+  const zamok = [document.querySelector('.top'), ...['stage', 'fitWarn', 'scroll', 'dock', 'back'].map($)];
   tl.setAttribute('aria-busy', 'true'); tl.textContent = 'Vytváram PDF…';
   zamok.forEach((x) => { x.inert = true; }); // kým sa ukladá, nič sa nemení ani neprepína
   $('done').classList.add('p-hide'); $('zlyhalo').hidden = true;
