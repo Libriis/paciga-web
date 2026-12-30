@@ -267,11 +267,15 @@
       if (telIo) telIo.disconnect();
       telIo = new IntersectionObserver(telZmena, { threshold: 0.4, rootMargin: okraje });
       document.querySelectorAll('a[href^="tel:"]:not([href="tel:112"])').forEach(function (a) {
-        if (a === callPill || (nav && nav.contains(a))) return;
+        if (a === callPill || (nav && nav.contains(a)) || a.closest('.callbar')) return;
         telIo.observe(a);
       });
     }
     sledujTel();
+    /* Spodný pás s číslom lišta nikdy nezakryje (zdvihne sa alebo ide vedľa),
+       preto sa sleduje bez okrajov. Inak by na tablete boli čísla dve. */
+    var pasIo = new IntersectionObserver(telZmena, { threshold: 0.4 });
+    document.querySelectorAll('.callbar a[href^="tel:"]').forEach(function (a) { pasIo.observe(a); });
     new MutationObserver(sledujTel).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
     window.addEventListener('resize', sledujTel);
     var znacka = document.createElement('div');
