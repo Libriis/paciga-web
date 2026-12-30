@@ -28,6 +28,7 @@ import ParteZPobocky from '../components/ParteZPobocky.astro';
 const MESTO_Z: Record<string, string> = { poprad: 'z Popradu', 'spisska-bela': 'zo Spišskej Belej', 'liptovsky-mikulas': 'z Liptovského Mikuláša' };
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { telOdkazy } from '../lib/telefon';
 import Faq from '../components/Faq.astro';
 import type { FaqItem } from '../components/Faq.astro';
 import { SIRKY_HERO, KVALITA_POZADIE } from '../lib/images';
@@ -160,7 +161,7 @@ const drobceky = {
           {p.kroky.map((k) => (
             <article class="first-card" data-reveal>
               <h3>{k.nadpis}</h3>
-              <p>{k.text}</p>
+              <p set:html={telOdkazy(k.text)} />
             </article>
           ))}
         </div>
@@ -312,7 +313,7 @@ const drobceky = {
   <section class="sluzba-blok">
     <div class="container" style="text-align:center">
       <h2 data-reveal>Sme pri vás, keď to najviac potrebujete</h2>
-      <p class="sluzba-uvod" data-reveal>Zavolajte kedykoľvek. Radi vám poradíme.</p>
+      <p class="sluzba-uvod na-stred" data-reveal>Zavolajte kedykoľvek. Radi vám poradíme.</p>
       <a href={telHref(FIRMA.telefon)} class="btn-gold btn-lg" data-reveal>NON STOP · {telText(FIRMA.telefon)}</a>
     </div>
   </section>

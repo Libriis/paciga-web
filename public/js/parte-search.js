@@ -13,6 +13,8 @@
   var clearBtn = wrap.querySelector('.ps-clear');
   var count = document.getElementById('parte-count');
   var empty = document.getElementById('parte-empty');
+  var chyba = document.getElementById('parte-chyba');
+  var znova = document.getElementById('parte-znova');
   if (!input) return;
 
   var cards, months;
@@ -40,6 +42,7 @@
      Pri prvom h\u013eadan\u00ed si do\u010d\u00edtame v\u0161etky parte, aby sa dalo n\u00e1js\u0165 ka\u017ed\u00e9 meno. */
   var vsetkoNacitane = !(window.pgParteViac && window.pgParteViac.jeDalsie());
   var nacitavam = false;
+  var zlyhalo = false;
   document.addEventListener('parte:pridane', function () {
     zozbieraj();
     if (input.value) apply();
@@ -74,6 +77,9 @@
   function apply() {
     var q = norm(input.value);
     wrap.classList.toggle('has-query', q.length > 0);
+    /* Kritika 30. 12. 2026: karta pomoci a najbližšie rozlúčky tlačili
+       výsledky pod okraj obrazovky. Počas hľadania sú skryté. */
+    document.documentElement.classList.toggle('parte-hlada', q.length > 0);
 
     var shown = 0;
     cards.forEach(function (c) {
@@ -94,8 +100,9 @@
       g.hidden = !any;
     });
 
-    if (empty) empty.hidden = shown !== 0 || nacitavam;
-    if (count) count.textContent = q ? (nacitavam && !shown ? 'Hľadám…' : plural(shown)) : '';
+    if (empty) empty.hidden = shown !== 0 || nacitavam || zlyhalo;
+    if (chyba) chyba.hidden = !(q && zlyhalo);
+    if (count) count.textContent = !q ? '' : nacitavam && !shown ? 'Hľadám…' : zlyhalo && !shown ? '' : plural(shown);
     /* „Zobraziť ďalšie parte“ počas hľadania skryjeme */
     var viac = document.querySelector('.parte-viac-wrap');
     if (viac) viac.hidden = !!q;
@@ -103,11 +110,11 @@
   }
 
   function dociatajVsetko() {
-    if (vsetkoNacitane || nacitavam) return;
+    if (vsetkoNacitane || nacitavam || zlyhalo) return;
     nacitavam = true;
     window.pgParteViac.vsetko()
       .then(function () { vsetkoNacitane = true; })
-      .catch(function () {})
+      .catch(function () { zlyhalo = true; })
       .then(function () { nacitavam = false; zozbieraj(); apply(); });
   }
 
@@ -126,6 +133,15 @@
       apply();
     }
   });
+
+  if (znova) {
+    znova.addEventListener('click', function () {
+      zlyhalo = false;
+      dociatajVsetko();
+      apply();
+      input.focus({ preventScroll: true });
+    });
+  }
 
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {

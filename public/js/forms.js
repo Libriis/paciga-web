@@ -47,6 +47,15 @@
     return !prve;
   }
 
+  /* Po výpadku dostane človek vždy číslo, na ktoré sa dá ťuknúť. */
+  var TEL = '<a class="tel-text" href="tel:0903596364">0903\u00a0596\u00a0364</a>';
+  function ukazChybu(status, text, sCislom) {
+    if (!status) return;
+    status.textContent = text;
+    if (sCislom) status.insertAdjacentHTML('beforeend', ' Zavolajte nám: ' + TEL + '.');
+    status.classList.add('err');
+  }
+
   function bind(form, buildPayload, url, successHtml, udalost, over) {
     var btn = form.querySelector('button[type="submit"]');
     var status = form.querySelector('.form-status');
@@ -88,7 +97,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, stav: r.status, d: d }; }); })
         .then(function (res) {
           if (res.ok) {
             form.innerHTML = successHtml;
@@ -98,12 +107,15 @@
             hlas(udalost, { slug: form.getAttribute('data-slug') });
             if (metaId) window.pgMeta.pixel('Lead', metaId);
           } else {
-            if (status) { status.textContent = (res.d && res.d.error) || 'Nepodarilo sa odoslať. Skúste to prosím neskôr.'; status.classList.add('err'); }
+            /* 400 = treba opraviť pole, inak je chyba u nás */
+            var dopyt = udalost === 'dopyt_odoslany', nasa = res.stav >= 500;
+            ukazChybu(status, dopyt && nasa ? 'Správu sa nepodarilo odoslať.' : (res.d && res.d.error) || 'Nepodarilo sa odoslať. Skúste to prosím neskôr.', dopyt && res.stav !== 400);
             if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
           }
         })
         .catch(function () {
-          if (status) { status.textContent = 'Nepodarilo sa odoslať. Skúste to prosím neskôr, alebo nám zavolajte.'; status.classList.add('err'); }
+          if (udalost === 'dopyt_odoslany') ukazChybu(status, 'Správu sa nepodarilo odoslať.', true);
+          else ukazChybu(status, 'Nepodarilo sa odoslať. Skúste to prosím neskôr.');
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
         });
     });
@@ -131,6 +143,6 @@
         sprava: f.elements.sprava.value,
         web: f.elements.web.value
       };
-    }, '/api/kontakt', '<p class="form-success">Ďakujeme, vaša správa je u nás. Ozveme sa vám čo najskôr. Ak je to súrne, volajte NON STOP linku 0903 596 364.</p>', 'dopyt_odoslany', overKontakt);
+    }, '/api/kontakt', '<p class="form-success">Ďakujeme, vaša správa je u nás. Ozveme sa vám čo najskôr. Ak je to súrne, volajte NON STOP linku ' + TEL + '.</p>', 'dopyt_odoslany', overKontakt);
   }
 })();

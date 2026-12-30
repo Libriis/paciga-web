@@ -209,9 +209,25 @@ export function denLabel(iso: string, dnes: string): string {
   return DNI[new Date(den + 'T00:00:00Z').getUTCDay()];
 }
 
-/** Rozlúčka má kompletné údaje a je dnes alebo v budúcnosti. */
+/**
+ * Rozlúčka sa už skončila: od začiatku prešli dve hodiny slovenského času
+ * (kritika 30. 12. 2026). Predtým sa porovnával len deň, takže ranný obrad
+ * bol medzi najbližšími až do polnoci. Nečitateľný čas = rozhoduje deň.
+ */
+export function rozluckaSkoncila(p: Parte, teraz: Date = new Date()): boolean {
+  if (!p.rozlucka_datum) return false;
+  const den = p.rozlucka_datum.slice(0, 10);
+  const cas = /^(\d{1,2})[:.](\d{2})/.exec(p.rozlucka_cas ?? '');
+  const zaciatok = cas
+    ? new Date(`${den}T${cas[1].padStart(2, '0')}:${cas[2]}:00${posunBratislava(den)}`).getTime()
+    : NaN;
+  if (Number.isNaN(zaciatok)) return den < teraz.toLocaleDateString('sv-SE', { timeZone: 'Europe/Bratislava' });
+  return teraz.getTime() > zaciatok + 2 * 3600_000;
+}
+
+/** Rozlúčka má kompletné údaje a ešte sa neskončila. */
 export function maNadchadzajucuRozlucku(p: Parte, dnes: string): boolean {
-  return !!(p.rozlucka_datum && p.rozlucka_cas && p.rozlucka_miesto && p.rozlucka_datum.slice(0, 10) >= dnes);
+  return !!(p.rozlucka_datum && p.rozlucka_cas && p.rozlucka_miesto && p.rozlucka_datum.slice(0, 10) >= dnes) && !rozluckaSkoncila(p);
 }
 
 /** „AK" z „Anna Kičáková" */

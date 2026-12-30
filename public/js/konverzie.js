@@ -42,7 +42,7 @@
   window.pgUdalost = udalost;
 
   /* Kde na stránke návštevník klikol: id, inak prvá trieda odkazu.
-     Triedy sú stabilné (nav-cta, callpill, footer-phone, branch-tel, ...). */
+     Triedy sú stabilné (nav-cta, nav-volat, footer-phone, branch-tel, ...). */
   function miesto(el) {
     if (el.id) return el.id;
     var t = el.getAttribute('class') || '';

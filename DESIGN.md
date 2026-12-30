@@ -126,11 +126,10 @@ components:
     textColor: "{colors.accent-soft}"
     rounded: "{rounded.circle}"
     size: "84px"
-  callpill:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+  nav-volat:
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "13px 20px"
+    padding: "0 15px"
 ---
 
 # Design System: Paciga

@@ -499,39 +499,6 @@ main:focus, .form-success:focus { outline: none; }
 }
 .nav-cta:hover { background: var(--gold-dim); border-color: var(--gold); }
 
-/* Trvalé click-to-call do 1200 px: objaví sa po odscrollovaní z úvodu,
-   lebo telefón je tam inak schovaný v menu. */
-.callpill {
-  position: fixed;
-  right: clamp(16px, 2.5vw, 32px);
-  /* safe-area: na iPhone s gesture barom pill inak sedí v jej pásme */
-  /* --cookie-h: výška cookie lišty s medzerou, kým je otvorená (Base.astro) */
-  bottom: calc(clamp(16px, 3vh, 28px) + env(safe-area-inset-bottom) + var(--cookie-h, 0px));
-  z-index: 90;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--gold);
-  color: var(--on-accent);
-  font-size: 13.5px;
-  font-weight: 680;
-  letter-spacing: 0.02em;
-  padding: 13px 20px;
-  border-radius: 999px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  /* visibility: hidden navyše k opacity 0 (22. 8. 2026). Samotná opacity
-     prvok skryje len očiam, klávesnica naň Tabom ďalej skočí a focus
-     zmizne na neviditeľnom mieste. visibility ho vyradí aj z poradia
-     Tabu. Prechod na visibility je odložený o dĺžku fade, aby sa pill
-     najprv stlmil a až potom zmizol; pri zobrazení naopak naskočí hneď. */
-  visibility: hidden;
-  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
-}
-.callpill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--on-accent); animation: pulse 2.2s ease-in-out infinite; }
-.callpill.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 /* Vodorovné odsadenie je 10, nie 8: prúžky majú 24 px, takže 8 dávalo
    tlačidlu 40 px šírky a to je pod 44 px minimom pre dotyk. Merané 22. 8. 2026. */
 .nav-burger { display: none; flex-direction: column; gap: 5px; padding: 12px 10px; margin-left: auto; }
@@ -1191,7 +1158,7 @@ picture { display: contents; }
     opacity: 0;
     pointer-events: none;
     scroll-padding-bottom: 130px; /* fokus nesmie skončiť pod NON STOP tlačidlom */
-    /* Zavretý drawer musí zmiznúť aj klávesnici, nielen očiam (ako .callpill). */
+    /* Zavretý drawer musí zmiznúť aj klávesnici, nielen očiam (opacity ho skryje len očiam). */
     visibility: hidden;
     transition: opacity 0.35s ease, visibility 0s linear 0.35s;
     z-index: 90;
@@ -2204,6 +2171,11 @@ a.first-card:hover { border-color: rgb(var(--fg-rgb) / 0.4); transform: translat
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 a.first-card:hover .fc-go { opacity: 1; transform: none; }
+/* Audit 4. 12. 2026: „Pozrieť →“ sa ukázal až pri hoveri, karty „Súvisí
+   s tým“ (len nadpis) boli v pokoji a na dotyku prázdne. Teraz je výzva
+   vidieť stále, hover ju len zosilní. */
+.fc-go { opacity: 0.62; transform: none; }
+a.first-card:hover .fc-go { opacity: 1; }
 .first-card.has-photo { position: relative; overflow: hidden; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }/* Fotka už nie je CSS pozadie, ale <img> z astro:assets — inak by mobil
    sťahoval desktopovú veľkosť bez srcset. Vypĺňa rovnakú plochu. */
 .first-card.has-photo::after {
@@ -3072,7 +3044,6 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
     min-height: 44px;
   }
   .nav-links .nav-cta { font-size: 14.5px; }
-  .callpill { font-size: 14px; }
 
   /* ---- ovládacie prvky ---- */
   .nav-burger { padding: 14px 10px; }
@@ -3876,3 +3847,85 @@ html[style*="--cookie-h"] .callbar-inner { flex-direction: row-reverse; justify-
   .ct-left .ct-call { margin-top: 6px; }
   .cp-main { min-height: 52px; margin-top: 6px; padding-block: 6px; }
 }
+
+/* ============================================================
+   KRITIKA (30. 12. 2026): číslo v hlavičke, hľadanie, parte
+   ============================================================ */
+.nav-volat { display: none; }
+@media (max-width: 1200px) {
+  .nav-inner { gap: 14px; }
+  .nav-volat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 15px;
+    border: 1px solid rgb(var(--fg-rgb) / 0.4);
+    border-radius: 999px;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 680;
+    white-space: nowrap;
+  }
+  .nav-volat svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-volat:active { background: var(--gold-dim); }
+  .nav-burger { margin-left: 0; }
+  /* otvorené menu má vlastné číslo na spodku */
+  #site-nav.nav-open .nav-volat { visibility: hidden; }
+  #site-nav.nav-open .nav-burger { margin-left: 0; }
+}
+@media (max-width: 359px) {
+  .nav-inner { gap: 8px; }
+  .nav-volat { padding: 0 12px; font-size: 14px; }
+  .nav-volat svg { display: none; }
+}
+
+/* číslo v bežnom texte, na ktoré sa dá ťuknúť (src/lib/telefon.ts) */
+.tel-text { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; padding: 13px 6px; margin: -13px -6px; }
+.tel-text:hover { color: var(--fg-strong); }
+.form-status .tel-text, .form-success .tel-text { font-weight: 680; }
+
+/* Opustili nás: počas hľadania idú výsledky hneď pod pole */
+.parte-hlada .pomoc-karta,
+.parte-hlada .rozlucky { display: none; }
+.parte-hlada main > section.news-hero { min-height: 0; padding-bottom: 28px !important; }
+.parte-hlada main > section.memoriam { padding-top: 28px !important; }
+.parte-chyba { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 28px; color: var(--text); font-size: 17px; line-height: 1.6; }
+.parte-chyba[hidden] { display: none; }
+#parte-znova { min-height: 44px; }
+
+/* cieľ skoku dostane fokus len kvôli poradiu, rám okolo celej časti netreba */
+section[tabindex="-1"]:focus, div[tabindex="-1"]:focus, article[tabindex="-1"]:focus, aside[tabindex="-1"]:focus { outline: none; }
+
+/* parte: kedy a kde hneď pod menom, na počítači je karta rozlúčky vidieť aj tak */
+.parte-kedy { display: none; }
+@media (max-width: 900px) {
+  .parte-content h1 { margin-bottom: 18px; }
+  .parte-kedy { display: block; margin-bottom: 28px; padding: 6px 0; font-size: 17.5px; line-height: 1.55; color: var(--text); }
+  .parte-kedy b { font-weight: 680; }
+  .parte-kedy span { display: block; color: var(--muted); }
+}
+.parte-napis { margin: -16px 0 40px; }
+#rozlucka, #kondolencia { scroll-margin-top: 126px; }
+.parte-verse { margin-top: 44px; }
+.kond-viac > summary { display: inline-flex; align-items: center; min-height: 44px; list-style: none; cursor: pointer; }
+.kond-viac > summary::-webkit-details-marker { display: none; }
+.kond-viac[open] > summary { margin-bottom: 24px; }
+.kond-viac .menej, .kond-viac[open] .viac { display: none; }
+.kond-viac[open] .menej { display: inline; }
+
+/* Informácie: štyri situácie nie sú poradie, preto bez čísel */
+.step.situacia { grid-template-columns: minmax(0, 74ch) 1fr; }
+@media (max-width: 900px) { .step.situacia { grid-template-columns: minmax(0, 1fr); } }
+
+/* Kontakt: skok na adresu a hodiny pobočky */
+.ct-pobocky { margin-top: 26px; }
+.ct-pobocky p { font-size: 16px; color: var(--muted); }
+.ct-pobocky div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ct-pobocky a { display: inline-flex; align-items: center; min-height: 44px; }
+.branch-card[id] { scroll-margin-top: 104px; }
+@media (max-width: 900px) and (max-height: 640px) { .ct-left .ct-pobocky { order: 4; } }
+
+/* záverečná výzva na stránke pobočky */
+.sluzba-uvod.na-stred { margin: 18px auto 34px; }

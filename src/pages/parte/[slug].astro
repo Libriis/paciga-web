@@ -4,7 +4,7 @@ import Foto from '../../components/Foto.astro';
 import Zdielanie from '../../components/Zdielanie.astro';
 import { obecZMiesta } from '../../lib/obce';
 import { drobcekyLd } from '../../data/firma';
-import { getParteBySlug, getKondolencie, maMenovca, fmtBezNul, inicialky, fmtDlhy, fmtKratky, svieckyText, mapUrl, icsDataUrl, dnesnyDatum, posunBratislava } from '../../lib/parte';
+import { getParteBySlug, getKondolencie, maMenovca, fmtBezNul, inicialky, fmtDlhy, fmtKratky, svieckyText, mapUrl, icsDataUrl, rozluckaSkoncila } from '../../lib/parte';
 
 export const prerender = false;
 
@@ -24,6 +24,9 @@ try {
 if (!p) return Astro.rewrite('/parte-nenajdene');
 
 const [kondolencie, menovec] = await Promise.all([getKondolencie(p.id), maMenovca(p)]);
+/* Prvé tri kondolencie, ostatné na klik. Formulár tak nejde s každou nižšie. */
+const prveKond = kondolencie.length > 4 ? kondolencie.slice(0, 3) : kondolencie;
+const dalsieKond = kondolencie.slice(prveKond.length);
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=3600');
 
 const zena = p.pohlavie === 'zena';
@@ -32,10 +35,9 @@ const narodenie = zena ? 'Narodila sa' : 'Narodil sa';
 const rozluckaS = zena ? 's našou drahou zosnulou' : 's naším drahým zosnulým';
 const vekText = p.vek === 1 ? '1 rok' : p.vek && p.vek <= 4 ? `${p.vek} roky` : `${p.vek} rokov`;
 
-// rozlúčka po svojom dni prechádza do minulého času a stráca akčné odkazy
-const dnes = dnesnyDatum();
+// rozlúčka po skončení prechádza do minulého času a stráca akčné odkazy
 const rozluckaKompletna = !!(p.rozlucka_datum && p.rozlucka_cas && p.rozlucka_miesto);
-const rozluckaPrebehla = rozluckaKompletna && p.rozlucka_datum!.slice(0, 10) < dnes;
+const rozluckaPrebehla = rozluckaKompletna && rozluckaSkoncila(p);
 
 const rozluckaVeta = rozluckaKompletna
   ? rozluckaPrebehla
@@ -108,20 +110,20 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
   <section class="parte-content">
     <div class="eyebrow" data-reveal>Smútočné oznámenie</div>
     <h1 data-reveal>{p.meno}</h1>
+    {/* Kvôli času a miestu príde na parte najviac ľudí (kritika 30. 12. 2026) */}
+    {rozluckaKompletna && !rozluckaPrebehla && (
+      <a class="parte-kedy" href="#rozlucka"><b>Rozlúčka {fmtDlhy(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}</b><span>{p.rozlucka_miesto}</span></a>
+    )}
 
     <div class="parte-rows" data-reveal>
       {p.datum_narodenia && <div class="parte-row"><span class="label">{narodenie}</span><span class="value">{fmtDlhy(p.datum_narodenia)}</span></div>}
       <div class="parte-row"><span class="label">{zena ? 'Zomrela' : 'Zomrel'}</span><span class="value">&#8224; {fmtDlhy(p.datum_umrtia)}</span></div>
       {p.vek && <div class="parte-row"><span class="label">Vo veku</span><span class="value">{vekText}</span></div>}
     </div>
-
-    <div class="parte-verse" data-reveal>
-      <p>„{p.odkaz_rodine ?? 'Rodine a blízkym vyjadrujeme úprimnú sústrasť. Je nám cťou sprevádzať vás poslednou rozlúčkou.'}“</p>
-      <div class="parte-verse-author">Pohrebná služba Paciga</div>
-    </div>
+    <p class="parte-napis" data-reveal><a class="parte-pill" href="#kondolencia">Napísať kondolenciu</a></p>
 
     {rozluckaKompletna && !rozluckaPrebehla && (
-      <section class="parte-card" data-reveal>
+      <section class="parte-card" id="rozlucka" data-reveal>
         <div class="parte-card-label">Posledná rozlúčka {rozluckaS}</div>
         <div class="parte-when">{fmtDlhy(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}</div>
         {/* Obe miesta vedľa seba (1. 9. 2026, vzor efferd/grid-feature-cards):
@@ -171,6 +173,11 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
       </section>
     )}
 
+    <div class="parte-verse" data-reveal>
+      <p>„{p.odkaz_rodine ?? 'Rodine a blízkym vyjadrujeme úprimnú sústrasť. Je nám cťou sprevádzať vás poslednou rozlúčkou.'}“</p>
+      <div class="parte-verse-author">Pohrebná služba Paciga</div>
+    </div>
+
     {/* Mobil: zdieľanie až za menom, dátumami a rozlúčkou (audit 4. 12. 2026).
         Na počítači ostáva na fotke vľavo, tu je skryté. */}
     <div class="zd-mobil">
@@ -180,16 +187,27 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
     {kondolencie.length > 0 && (
       <div class="parte-kond-list">
         <h2 data-reveal>Kondolencie</h2>
-        {kondolencie.map((k) => (
+        {prveKond.map((k) => (
           <blockquote class="kond-item" data-reveal>
             <p>„{k.odkaz}“</p>
             <footer>{k.meno}<span class="kond-date"> · {fmtKratky(k.created_at)}</span></footer>
           </blockquote>
         ))}
+        {dalsieKond.length > 0 && (
+          <details class="kond-viac">
+            <summary class="parte-pill"><span class="viac">Zobraziť všetky kondolencie ({kondolencie.length})</span><span class="menej">Zobraziť menej</span></summary>
+            {dalsieKond.map((k) => (
+              <blockquote class="kond-item">
+                <p>„{k.odkaz}“</p>
+                <footer>{k.meno}<span class="kond-date"> · {fmtKratky(k.created_at)}</span></footer>
+              </blockquote>
+            ))}
+          </details>
+        )}
       </div>
     )}
 
-    <section class="parte-card" data-reveal>
+    <section class="parte-card" id="kondolencia" data-reveal>
       <form id="kondolencia-form" class="kond-form" data-slug={p.slug}>
         <div class="parte-card-label">Napísať kondolenciu</div>
         <p class="kond-form-note">Odkaz s úctou odovzdáme rodine. Pri parte ho zverejníme po schválení.</p>

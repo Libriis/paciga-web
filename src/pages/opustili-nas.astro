@@ -109,6 +109,12 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
   <section class="memoriam" style="padding-top: clamp(48px, 7vh, 76px);">
     <div class="container">
 
+      {/* Keď sa staršie parte nenačítajú, nesmie to vyzerať ako „nenašli sme“. */}
+      <div class="parte-chyba" id="parte-chyba" role="alert" hidden>
+        <span>Staršie oznámenia sa nepodarilo načítať, hľadanie preto nie je úplné.</span>
+        <button type="button" class="btn-line sm" id="parte-znova">Skúsiť znova</button>
+      </div>
+
       <div id="parte-list">
       {viditelne.map((skupina) => (
         <Fragment>
@@ -130,7 +136,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
 
       <p class="parte-empty" id="parte-empty" hidden>
         Podľa zadaného mena sme v zverejnených oznámeniach nič nenašli. Skúste zadať len priezvisko.
-        <strong>Starší archív oznámení</strong> vám radi poskytneme na ktorejkoľvek pobočke alebo na čísle 0903&nbsp;596&nbsp;364.
+        <strong>Starší archív oznámení</strong> vám radi poskytneme na ktorejkoľvek pobočke alebo na čísle <a class="tel-text" href="tel:0903596364">0903&nbsp;596&nbsp;364</a>.
       </p>
 
       <p class="memorial-note" data-reveal>Smútočné oznámenia zverejňujeme so súhlasom pozostalých. Podrobnosti o rozlúčkach a starší archív oznámení vám radi poskytneme na ktorejkoľvek pobočke.</p>

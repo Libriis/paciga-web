@@ -2,6 +2,8 @@
 // Akordeón častých otázok. Natívne <details>, funguje aj bez JS.
 // Zároveň vypíše FAQPage JSON-LD, aby otázky mohli vstúpiť
 // do odpovedí vyhľadávačov a AI asistentov.
+import { telOdkazy } from '../lib/telefon';
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -17,9 +19,6 @@ interface Props {
 }
 
 const { items, eyebrow, heading = 'Časté otázky', note, open = 0 } = Astro.props;
-
-/* Telefónne číslo sa na mobile nesmie zalomiť v polovici. */
-const tel = (t: string) => t.replace(/(\d{4}) (\d{3}) (\d{3})/g, '$1\u00a0$2\u00a0$3');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,12 +44,12 @@ const jsonLd = {
           <span class="faq-q">{it.q}</span>
           <span class="faq-mark" aria-hidden="true"></span>
         </summary>
-        <div class="faq-a"><p>{tel(it.a)}</p></div>
+        <div class="faq-a"><p set:html={telOdkazy(it.a)} /></div>
       </details>
     ))}
   </div>
 
-  {note && <p class="faq-note" data-reveal>{tel(note)}</p>}
+  {note && <p class="faq-note" data-reveal set:html={telOdkazy(note)} />}
 </div>
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

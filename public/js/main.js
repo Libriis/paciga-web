@@ -230,64 +230,6 @@
     }).observe(sentinel);
   }
 
-  /* ---------- plávajúce NON STOP číslo (beží aj bez GSAP a bez pohybu) ----------
-     Číslo je v lište len od 1201 px. Pod tým je za burgerom, preto pill
-     naskočí po 500 px scrollu. Hranica je tá istá ako drawer v styles.css. */
-  (function () {
-    var callPill = document.getElementById('callpill');
-    if (!callPill || !('IntersectionObserver' in window)) return;
-    var mqDrawer = window.matchMedia('(max-width: 1200px)');
-    var poHero = false;
-    /* Je na obrazovke telefón, ktorý si vie užívateľ ťuknúť priamo?
-       Pill je fixný vpravo dole a na mobile prekrýval koniec stránky: v pätičke
-       riadok s IČO, na službách a v informáciách presne vlastnú CTA s číslom.
-       Keď je na obrazovke skutočný tel: odkaz, pill je zbytočný a len zavadzia.
-       Sledujeme každý tel: odkaz mimo lišty a mimo samotného pillu — nové sekcie
-       tak netreba nikde dopisovať. Číslo 112 sa neráta, to nie je Paciga. */
-    var telVisible = 0;
-    function syncCallPill() {
-      callPill.classList.toggle('on', mqDrawer.matches && poHero && telVisible === 0);
-    }
-    /* Odkaz schovaný za hlavičkou alebo za lištou o súkromí sa neráta: nedá
-       sa naň ťuknúť. Okraje sa prepočítajú, keď sa lišta otvorí či zavrie. */
-    var telIo = null, okraje = '';
-    function telZmena(entries) {
-      entries.forEach(function (en) {
-        var was = en.target.dataset.telSeen === '1';
-        if (en.isIntersecting && !was) { telVisible++; en.target.dataset.telSeen = '1'; }
-        else if (!en.isIntersecting && was) { telVisible--; delete en.target.dataset.telSeen; }
-      });
-      syncCallPill();
-    }
-    function sledujTel() {
-      var lista = parseFloat(document.documentElement.style.getPropertyValue('--cookie-h')) || 0;
-      var nove = '-' + (nav ? nav.offsetHeight : 0) + 'px 0px -' + Math.ceil(lista) + 'px 0px';
-      if (nove === okraje) return;
-      okraje = nove;
-      if (telIo) telIo.disconnect();
-      telIo = new IntersectionObserver(telZmena, { threshold: 0.4, rootMargin: okraje });
-      document.querySelectorAll('a[href^="tel:"]:not([href="tel:112"])').forEach(function (a) {
-        if (a === callPill || (nav && nav.contains(a)) || a.closest('.callbar')) return;
-        telIo.observe(a);
-      });
-    }
-    sledujTel();
-    /* Spodný pás s číslom lišta nikdy nezakryje (zdvihne sa alebo ide vedľa),
-       preto sa sleduje bez okrajov. Inak by na tablete boli čísla dve. */
-    var pasIo = new IntersectionObserver(telZmena, { threshold: 0.4 });
-    document.querySelectorAll('.callbar a[href^="tel:"]').forEach(function (a) { pasIo.observe(a); });
-    new MutationObserver(sledujTel).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
-    window.addEventListener('resize', sledujTel);
-    var znacka = document.createElement('div');
-    znacka.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:500px;pointer-events:none;';
-    document.body.prepend(znacka);
-    new IntersectionObserver(function (entries) {
-      poHero = !entries[entries.length - 1].isIntersecting;
-      syncCallPill();
-    }).observe(znacka);
-    if (mqDrawer.addEventListener) mqDrawer.addEventListener('change', syncCallPill);
-  })();
-
   if (!hasGsap || reduced) {
     if (nav) navSolidFallback();
     // show everything, count nothing
@@ -386,9 +328,21 @@
       if (!target) return;
       e.preventDefault();
       closeMenu();
-      /* -90 = výška lišty (82) s rezervou; rovnaká hodnota ako scroll-margin-top
-         v CSS, aby skok cez JS a natívny skok cez hash skončili rovnako */
-      lenis.scrollTo(target, { offset: -90, duration: 1.5 });
+      /* -90 = výška lišty (82) s rezervou. Karta, ktorá sa ešte neodkryla,
+         stojí o kúsok nižšie, preto sa jej posun odráta. Obsah cestou môže
+         zmeniť výšku (animácie sa dopripravia pri prvom posune), preto sa
+         miesto po dobehnutí raz skontroluje a dorovná. */
+      var chod = function (trvanie, potom) {
+        var posun = Number(gsap.getProperty(target, 'y')) || 0;
+        lenis.scrollTo(target, { offset: -90 - posun, duration: trvanie, onComplete: potom });
+      };
+      chod(1.5, function () {
+        /* aj klávesnica a čítačka pokračujú od cieľa, nie od odkazu */
+        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        var posun = Number(gsap.getProperty(target, 'y')) || 0;
+        if (Math.abs(target.getBoundingClientRect().top - posun - 90) > 8) chod(0.5);
+      });
     });
   });
 

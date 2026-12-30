@@ -30,7 +30,7 @@ const otazky: FaqItem[] = [
   },
   {
     q: 'Kto vypláca príspevok na pohreb a čo k nemu treba?',
-    a: 'Príspevok na pohreb vo výške 200 eur vypláca Úrad práce, sociálnych vecí a rodiny na základe tlačiva Žiadosť o príspevok na pohreb. K žiadosti treba fotokópiu úmrtného listu, faktúru od pohrebnej služby a potvrdenie od pohrebnej služby. Žiadosť vyplníme a vybavíme za vás vrátane príloh. Vy nemusíte robiť nič. Od 1. januára 2027 je príspevok 250 eur (zákon č. 149/2026 Z. z.).',
+    a: 'Príspevok na pohreb je od 1. januára 2027 vo výške 250 eur (zákon č. 149/2026 Z. z.), do 31. decembra 2026 platí suma 200 eur. Ak bolo úmrtie ešte v roku 2026, výšku vám potvrdí úrad práce. Vypláca ho Úrad práce, sociálnych vecí a rodiny na základe tlačiva Žiadosť o príspevok na pohreb. K žiadosti treba fotokópiu úmrtného listu, faktúru od pohrebnej služby a potvrdenie od pohrebnej služby. Žiadosť vyplníme a vybavíme za vás vrátane príloh. Vy nemusíte robiť nič.',
   },
   {
     q: 'Do kedy musí byť pohreb?',
@@ -47,11 +47,11 @@ const otazky: FaqItem[] = [
 ];
 
 /* Dátum poslednej vecnej zmeny textu. Stránka nesie údaje, ktoré mení
-   zákon (príspevok na pohreb 200 eur), a vyhľadávač aj AI asistent podľa
+   zákon (príspevok na pohreb, od 1. 1. 2027 250 eur), a vyhľadávač aj AI asistent podľa
    dátumu posudzujú, či je informácia ešte platná. Preto je viditeľný pod
    nadpisom a zároveň v schema ako dateModified. Prepíš ho pri zmene faktov,
-   pri zmene vzhľadu nie. Posledné fakty: stretnutie s klientom 3. 8. 2026. */
-const AKTUALIZOVANE = { iso: '2026-11-10', text: '10. novembra 2026' };
+   pri zmene vzhľadu nie. Posledné fakty: výška príspevku podľa slov-lex, 30. 12. 2026. */
+const AKTUALIZOVANE = { iso: '2026-12-30', text: '30. decembra 2026' };
 
 const title = "Informácie pre pozostalých | Paciga, pohrebné a kamenárske služby";
 const description = "Čo robiť pri úmrtí blízkeho doma, v nemocnici, za nejasných okolností alebo v zahraničí. Aké dokumenty pripraviť a ako požiadať o príspevok na pohreb. NON STOP 0903 596 364.";
@@ -113,11 +113,10 @@ const strankaLd = {
         <div class="gold-line" data-line aria-hidden="true"></div>
       </div>
 
-      <div class="step" id="doma" data-reveal>
-        <div class="step-num" aria-hidden="true">01</div>
+      <div class="step situacia" id="doma" data-reveal>
         <div class="step-body">
           <h3>Úmrtie doma</h3>
-          <p>Ihneď volajte tiesňovú linku 112. Operátor vyšle lekára na prehliadku. Lekár zistí príčinu, okolnosti a čas úmrtia, vypíše Potvrdenie o prehliadke mŕtveho tela a rozhodne, či je potrebná pitva.</p>
+          <p>Ihneď volajte tiesňovú linku&#32;<a class="tel-text" href="tel:112">112</a>. Operátor vyšle lekára na prehliadku. Lekár zistí príčinu, okolnosti a čas úmrtia, vypíše Potvrdenie o prehliadke mŕtveho tela a rozhodne, či je potrebná pitva.</p>
           <ul>
             <li>Ak lekár nariadi pitvu, prevoz na súdnolekárske pracovisko v Martine zabezpečíme my.</li>
             <li>Ak pitva nariadená nie je, zavolajte nám. Zosnulého s úctou prevezieme do chladiaceho zariadenia, pozri&#32;<a class="gold-link" href="/pohrebne-sluzby/prevoz-zosnulych">prevoz zosnulých NON STOP</a>.</li>
@@ -127,8 +126,7 @@ const strankaLd = {
         <IkonaKroku typ="dom" />
       </div>
 
-      <div class="step" id="nemocnica" data-reveal>
-        <div class="step-num" aria-hidden="true">02</div>
+      <div class="step situacia" id="nemocnica" data-reveal>
         <div class="step-body">
           <h3>Úmrtie v nemocnici</h3>
           <p>Poverený zamestnanec nemocnice vás bude kontaktovať a oznámi vám, či lekár nariadil pitvu. Prevoz na pitvu vykoná pohrebná služba zazmluvnená nemocnicou. Ďalšie služby si u nej objednávať nemusíte.</p>
@@ -141,11 +139,10 @@ const strankaLd = {
         <IkonaKroku typ="nemocnica" />
       </div>
 
-      <div class="step" id="okolnosti" data-reveal>
-        <div class="step-num" aria-hidden="true">03</div>
+      <div class="step situacia" id="okolnosti" data-reveal>
         <div class="step-body">
           <h3>Úmrtie za nejasných okolností</h3>
-          <p>Volajte 112. Ak lekár nariadi súdnu pitvu, zosnulého treba previezť na pracovisko súdneho lekárstva v Martine. Na tieto prevozy máme uzatvorenú zmluvu s Úradom pre dohľad nad zdravotnou starostlivosťou, prevoz teda zabezpečíme my.</p>
+          <p>Volajte&#32;<a class="tel-text" href="tel:112">112</a>. Ak lekár nariadi súdnu pitvu, zosnulého treba previezť na pracovisko súdneho lekárstva v Martine. Na tieto prevozy máme uzatvorenú zmluvu s Úradom pre dohľad nad zdravotnou starostlivosťou, prevoz teda zabezpečíme my.</p>
           <ul>
             <li>Ani v tomto prípade nie ste povinní objednať si pohreb u služby, ktorá prevoz vykonala.</li>
             <li>Nenechajte sa ovplyvniť vo chvíli, keď ste najzraniteľnejší. Rozhodnite sa slobodne.</li>
@@ -155,8 +152,7 @@ const strankaLd = {
         <IkonaKroku typ="otaznik" />
       </div>
 
-      <div class="step" id="zahranicie" data-reveal>
-        <div class="step-num" aria-hidden="true">04</div>
+      <div class="step situacia" id="zahranicie" data-reveal>
         <div class="step-body">
           <h3>Úmrtie v zahraničí</h3>
           <p>Príbuzných na Slovensku informuje veľvyslanectvo Slovenskej republiky v danej krajine. <a class="gold-link" href="/pohrebne-sluzby/medzinarodny-prevoz">Prepravu zosnulého zo zahraničia</a>&#32;zabezpečíme vrátane vybavenia všetkých potrebných dokumentov.</p>
@@ -203,15 +199,15 @@ const strankaLd = {
       <div class="step" data-reveal>
         <div class="step-num" aria-hidden="true">€</div>
         <div class="step-body">
-          <h3>Štátna sociálna dávka 200 eur</h3>
-          <p>Príspevok na pohreb vo výške 200 eur vypláca Úrad práce, sociálnych vecí a rodiny na základe tlačiva Žiadosť o príspevok na pohreb. K žiadosti treba:</p>
+          <h3>250 eur od 1. januára 2027</h3>
+          <p>Do 31. decembra 2026 platí suma 200 eur. Príspevok vypláca Úrad práce, sociálnych vecí a rodiny na základe tlačiva Žiadosť o príspevok na pohreb. K žiadosti treba:</p>
           <ul>
             <li>Fotokópiu úmrtného listu.</li>
             <li>Faktúru od pohrebnej služby.</li>
             <li>Potvrdenie od pohrebnej služby.</li>
           </ul>
           <p class="step-note">Žiadosť vyplníme a vybavíme za vás vrátane všetkých príloh. Vy nemusíte robiť nič.</p>
-          <p class="step-note">Od 1. januára 2027 je príspevok 250 eur (zákon č.&nbsp;149/2026 Z.&nbsp;z.).</p>
+          <p class="step-note">Novú sumu určil zákon č.&nbsp;149/2026 Z.&nbsp;z. Ak bolo úmrtie ešte v roku 2026, výšku vám potvrdí úrad práce.</p>
         </div>
       </div>
     </div>

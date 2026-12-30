@@ -9,6 +9,7 @@
 */
 import { getClanok } from '../../lib/clanky';
 import Base from '../../layouts/Base.astro';
+import { telOdkazy } from '../../lib/telefon';
 import { Image } from 'astro:assets';
 import { SIRKY_HERO, KVALITA_POZADIE } from '../../lib/images';
 import Faq from '../../components/Faq.astro';
@@ -213,8 +214,8 @@ const sluzbaLd = {
               <div class="svcgrid">
                 {blok.polozky.map((p) => (
                   <article class="first-card" data-reveal>
-                    <h3>{p.h}</h3>
-                    <p>{p.p}</p>
+                    <h3 set:html={telOdkazy(p.h)} />
+                    <p set:html={telOdkazy(p.p)} />
                   </article>
                 ))}
               </div>
@@ -228,8 +229,8 @@ const sluzbaLd = {
                 {blok.polozky.map((p, n) => (
                   <div class="kam-step" data-reveal>
                     <span class="kam-step-n" aria-hidden="true">{n + 1}</span>
-                    <h3>{p.h}</h3>
-                    <p>{p.p}</p>
+                    <h3 set:html={telOdkazy(p.h)} />
+                    <p set:html={telOdkazy(p.p)} />
                   </div>
                 ))}
               </div>

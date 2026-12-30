@@ -6,7 +6,7 @@ Web paciga.sk posiela do `window.dataLayer` tieto udalosti. Kód: `public/js/kon
 
 | event (Custom Event trigger) | Kedy | Parametre v dataLayer |
 | --- | --- | --- |
-| `telefon_klik` | klik na odkaz `tel:` kdekoľvek na webe | `cislo` (napr. 0903596364), `miesto` (id alebo trieda odkazu: nav-cta, callpill, footer-phone, btn-gold, branch-tel, step-tel, cp-num, callbar-tel, phone-primary...), `stranka` |
+| `telefon_klik` | klik na odkaz `tel:` kdekoľvek na webe | `cislo` (napr. 0903596364), `miesto` (id alebo trieda odkazu: nav-cta, nav-volat (číslo v hlavičke na mobile, od 30. 12. 2026 namiesto callpill), footer-phone, btn-gold, branch-tel, step-tel, cp-num, callbar-tel, phone-primary...), `stranka` |
 | `email_klik` | klik na odkaz `mailto:` | `miesto`, `stranka` |
 | `formular_zacaty` | prvý fokus do poľa formulára (raz za formulár a načítanie stránky) | `formular` (dopyt alebo kondolencia), `slug` (len pri kondolencii), `stranka` |
 | `dopyt_odoslany` | kontaktný formulár na /kontakt prešiel serverom (odpoveď 2xx) | `stranka` |
