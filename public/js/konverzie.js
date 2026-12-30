@@ -95,6 +95,9 @@
       return;
     }
 
+    /* Tiesňová linka nie je kontakt na Paciga, neráta sa ako konverzia. */
+    if (href === 'tel:112') return;
+
     if (href.indexOf('tel:') === 0) {
       meta('Contact');
       udalost('telefon_klik', {

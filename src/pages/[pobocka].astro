@@ -62,9 +62,7 @@ const telText = (t: string) => t.replace('+421', '0').replace(/(\d{4})(\d{3})(\d
 const otazky: FaqItem[] = [
   {
     q: `Kedy sa dá na pobočku v ${p.mestoV} prísť?`,
-    a: p.nonstop
-      ? 'Nepretržite. Spišská Belá je hlavná pobočka firmy a ako jediná pobočka je dostupná v ktorúkoľvek hodinu, aj cez víkendy a sviatky.'
-      : `Osobne v pondelok až piatok od 8:00 do ${p.zatvara}. Prevoz zosnulého ale zabezpečíme aj mimo týchto hodín, na to slúži NON STOP linka ${telText(p.telefon)}.`,
+    a: `Osobne v pondelok až piatok od 8:00 do ${p.zatvara}. Prevoz zosnulého ale zabezpečíme aj mimo týchto hodín, na to slúži NON STOP linka ${telText(p.telefon)}.`,
   },
   {
     q: 'Čo mám priniesť na prvé stretnutie?',
@@ -206,7 +204,7 @@ const drobceky = {
         <article class="branch-card" data-reveal>
           <div class="branch-body">
             <h3>Otváracie hodiny</h3>
-            <p class="branch-addr">{p.nonstop ? 'Nepretržite, 24 hodín denne' : `Pondelok až piatok 8:00 až ${p.zatvara}`}</p>
+            <p class="branch-addr">Pondelok až piatok 8:00 až {p.zatvara}</p>
             <p class="branch-mail"><a href={`mailto:${p.email}`}>{p.email}</a></p>
           </div>
         </article>

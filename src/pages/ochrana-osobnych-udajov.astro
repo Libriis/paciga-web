@@ -47,7 +47,7 @@ const description =
   'Ako Pohrebné a kamenárske služby Paciga spracúvajú osobné údaje z webu. ' +
   'Meracie cookies len s vaším súhlasom.';
 
-const sidlo = POBOCKY.find((p) => p.nonstop) ?? POBOCKY[0];
+const sidlo = POBOCKY.find((p) => p.slug === 'spisska-bela') ?? POBOCKY[0];
 ---
 <Base title={title} description={description} ogTitle="Ochrana osobných údajov" ogDescription={description}>
   <section class="pravna">

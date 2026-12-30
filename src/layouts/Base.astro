@@ -205,7 +205,7 @@ const SLUZBY_MEGA = [
       ) : (
         <a href={item.href} class:list={['nav-link', { 'is-active': item.key === active }]}>{item.label}</a>
       ))}
-      <a href="tel:0903596364" class="nav-cta"><span class="dot"></span>NON STOP · 0903 596 364</a>
+      <div class="nav-cta-obal"><a href="tel:0903596364" class="nav-cta"><span class="dot"></span>NON STOP · 0903 596 364</a></div>
     </nav>
   </div>
 </header>
@@ -239,6 +239,7 @@ const SLUZBY_MEGA = [
         <div class="footer-title">Kontakt</div>
         <div class="footer-col">
           <a href="tel:0903596364" class="footer-phone">0903 596 364</a>
+          <span class="footer-dim">Ak je obsadené:</span>
           <a href="tel:0948110109" class="footer-phone">0948 110 109</a>
           <a href="mailto:paciga@paciga.sk" class="footer-mail">paciga@paciga.sk</a>
           <span class="footer-dim">NON STOP prevoz zosnulých · 24/7</span>
@@ -285,16 +286,15 @@ const SLUZBY_MEGA = [
 
 </main>
 
-{/* Cookie lišta. Karta vľavo dole, aby sa nebila s callpill vpravo.
+{/* Cookie lišta. Karta vpravo dole, aby nezakrývala NON STOP tlačidlo v úvode.
     Meracie nástroje (Google Tag Manager, Meta Pixel) sa smú spustiť až po súhlase,
     logika je v skripte cookie súhlasu nižšie. Obe tlačidlá majú rovnakú
     veľkosť: odmietnutie nesmie byť opticky potlačené. */}
 <div id="cookie-lista" role="dialog" aria-modal="false" aria-labelledby="cookie-nadpis" hidden>
   <h2 id="cookie-nadpis">Súkromie na tomto webe</h2>
   <p>
-    Radi by sme merali návštevnosť a účinnosť našich reklám na Google,
-    Facebooku a Instagrame. Meracie nástroje sa zapnú až po vašom súhlase a voľbu môžete kedykoľvek
-    zmeniť v pätičke. Viac v <a href="/ochrana-osobnych-udajov">ochrane osobných údajov</a>.
+    S vaším súhlasom budeme merať návštevnosť a účinnosť reklám na Google,
+    Facebooku a Instagrame. Voľbu kedykoľvek zmeníte v pätičke. Viac v <a href="/ochrana-osobnych-udajov">ochrane osobných údajov</a>.
   </p>
   <div class="cookie-akcie">
     <button type="button" id="cookie-nie">Odmietnuť</button>
@@ -340,6 +340,17 @@ const SLUZBY_MEGA = [
     ad_personalization: 'denied',
     analytics_storage: 'denied'
   });
+
+  /* Výška otvorenej lišty ide do --cookie-h: o ňu sa zdvihne plávajúce
+     číslo a na mobile posunie obsah úvodu (styles.css). */
+  var koren = document.documentElement;
+  function zmeraj() {
+    if (lista.hidden) koren.style.removeProperty('--cookie-h');
+    else koren.style.setProperty('--cookie-h', (lista.offsetHeight + 12) + 'px');
+  }
+  function ukaz(ano) { lista.hidden = !ano; zmeraj(); }
+  window.addEventListener('resize', zmeraj);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(zmeraj);
 
   function volba() {
     try { return (JSON.parse(localStorage.getItem(KLUC)) || {}).volba || ''; }
@@ -506,17 +517,17 @@ const SLUZBY_MEGA = [
   }
 
   document.getElementById('cookie-ano').addEventListener('click', function () {
-    uloz('ano'); zapni(); lista.hidden = true;
+    uloz('ano'); zapni(); ukaz(false);
   });
   document.getElementById('cookie-nie').addEventListener('click', function () {
-    uloz('nie'); vypni(); lista.hidden = true;
+    uloz('nie'); vypni(); ukaz(false);
   });
   var otvorit = document.getElementById('cookies-otvorit');
-  if (otvorit) otvorit.addEventListener('click', function () { lista.hidden = false; });
+  if (otvorit) otvorit.addEventListener('click', function () { ukaz(true); });
 
   var v = volba();
   if (v === 'ano') zapni();
-  else if (v !== 'nie') lista.hidden = false;
+  else if (v !== 'nie') ukaz(true);
 })();
 </script>
 <slot name="scripts" />

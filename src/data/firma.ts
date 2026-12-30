@@ -11,7 +11,7 @@
  * vypisujú karty v components/PobockyKarty.astro. Právny názov a IČO sú
  * overené vo Finstate. Pri zmene čísla, adresy alebo hodín uprav OBE
  * miesta — karty majú okrem údajov aj vlastný text („Sídlo firmy“,
- * „NON STOP aj prevádzka“), ktorý sa z týchto dát vygenerovať nedá.
+ * „Hlavná pobočka“), ktorý sa z týchto dát vygenerovať nedá.
  *
  * Zámerne tu NIE JE aggregateRating. Hodnotenie 4,9 v data/recenzie.ts sa
  * drží ručne a počet recenzií klient zatiaľ nepotvrdil. Hviezdičky
@@ -59,8 +59,6 @@ export interface Pobocka {
   /** číslo prevádzky, ak sa líši od NON STOP linky */
   telefonPrevadzka?: string;
   email: string;
-  /** true = pobočka je dostupná nepretržite, nielen v otváracích hodinách */
-  nonstop: boolean;
   /** kedy kancelária v pondelok až piatok zatvára, HH:MM (otvára vždy 8:00) */
   zatvara: string;
   /* ---- obsah stránky pobočky ----
@@ -112,7 +110,6 @@ export const POBOCKY: Pobocka[] = [
     telefon: '+421903596364',
     telefonPrevadzka: '+421949011012',
     email: 'pacigapp@gmail.com',
-    nonstop: false,
     zatvara: '16:00',
     lead: 'Pobočka na Francisciho ulici. Pohrebné aj kamenárske služby na jednom mieste.',
     oPobocke:
@@ -170,15 +167,13 @@ export const POBOCKY: Pobocka[] = [
     mestoV: 'Spišskej Belej',
     telefon: '+421903596364',
     email: 'info.paciga@gmail.com',
-    nonstop: true,
     zatvara: '16:00',
     lead: 'Hlavná pobočka na Letnej ulici. Miesto, kde sa všetko začalo.',
     oPobocke:
       'Spišská Belá je hlavná pobočka firmy. 24. mája 2018 sme tu nadviazali na spoločnosť Archa Belá ' +
-      'a odvtedy odtiaľto riadime všetky tri pobočky. ' +
-      'Ako jediná je dostupná nepretržite, nielen v otváracích hodinách.',
+      'a odvtedy odtiaľto riadime všetky tri pobočky.',
     vybavite: [
-      { text: 'Kompletné vybavenie pohrebu, aj mimo otváracích hodín', href: '/pohrebne-sluzby/rozlucka-a-pochovanie' },
+      { text: 'Kompletné vybavenie pohrebu', href: '/pohrebne-sluzby/rozlucka-a-pochovanie' },
       { text: 'Výber rakvy a smútočných vencov', href: '/pohrebne-sluzby/rakvy' },
       { text: 'Medzinárodný prevoz zosnulých', href: '/pohrebne-sluzby/medzinarodny-prevoz' },
       { text: 'Fakturačné a administratívne veci firmy' },
@@ -186,8 +181,8 @@ export const POBOCKY: Pobocka[] = [
     fotoAlt: 'Interiér pobočky Spišská Belá: showroom s rakvami a vencami',
     title: 'Pohrebné služby Spišská Belá | Paciga',
     description:
-      'Pohrebná a kamenárska služba Paciga v Spišskej Belej, Letná 17. Hlavná pobočka od roku 2018, ' +
-      'dostupné nepretržite. NON STOP prevoz zosnulých 0903 596 364.',
+      'Pohrebná a kamenárska služba Paciga v Spišskej Belej, Letná 17. Hlavná pobočka od roku 2018. ' +
+      'NON STOP prevoz zosnulých 0903 596 364.',
   },
   {
     slug: 'liptovsky-mikulas',
@@ -199,7 +194,6 @@ export const POBOCKY: Pobocka[] = [
     telefon: '+421903596364',
     telefonPrevadzka: '+421949011051',
     email: 'pacigalm@gmail.com',
-    nonstop: false,
     zatvara: '16:30',
     lead: 'Pobočka na Ester Šimerovej Martinčekovej. Najzápadnejšia z našich troch.',
     oPobocke:
@@ -241,19 +235,9 @@ function adresa(p: Pobocka) {
 }
 
 /* Kancelária má Po až Pi od 8:00, zatvára podľa pobočky (LM 16:30,
-   ostatné 16:00, pole zatvara). Spišská Belá je dostupná nepretržite,
-   tam ide sedem dní od polnoci do polnoci. */
+   ostatné 16:00, pole zatvara). Nonstop je len telefón, nie kancelária
+   (potvrdil klient 30. 12. 2026), preto má aj Spišská Belá bežné hodiny. */
 function hodiny(p: Pobocka) {
-  if (p.nonstop) {
-    return [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [...DNI, 'Saturday', 'Sunday'],
-        opens: '00:00',
-        closes: '23:59',
-      },
-    ];
-  }
   return [
     {
       '@type': 'OpeningHoursSpecification',

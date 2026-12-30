@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
 import FotoSsr from '../components/FotoSsr.astro';
 import Partneri from '../components/Partneri.astro';
 import Text from '../components/Text.astro';
 import PobockyKarty from '../components/PobockyKarty.astro';
-import { getParteList, inicialky, fmtKratky } from '../lib/parte';
+import ParteKarta from '../components/ParteKarta.astro';
+import { getParteList, dnesnyDatum } from '../lib/parte';
 import { RECENZIE, VYBER, GOOGLE_PROFIL, GOOGLE_HODNOTENIE } from '../data/recenzie';
 /*
   Klasická homepage (od 15. 8. 2026). Nahradila pinovanú filmovú jazdu
@@ -26,8 +26,9 @@ import { RECENZIE, VYBER, GOOGLE_PROFIL, GOOGLE_HODNOTENIE } from '../data/recen
 export const prerender = false;
 
 const parteList = (await getParteList()).slice(0, 4);
+const dnes = dnesnyDatum();
 
-/* rail recenzií — nekonečná slučka (štýl 21st.dev infinite-moving-cards);
+/* recenzie v troch stĺpcoch, stoja (posun zrušený 30. 12. 2026);
    výňatky podľa pravidiel v data/recenzie.ts, nič vymyslené */
 const RECENZIE_RAIL = [
   { t: VYBER.mulikovaTim, m: RECENZIE.mulikova.meno },
@@ -40,7 +41,7 @@ const RECENZIE_RAIL = [
   { t: VYBER.gallikovaUroven, m: RECENZIE.gallikova.meno },
   { t: RECENZIE.gardosova.text, m: RECENZIE.gardosova.meno },
 ];
-/* tri stĺpce po troch recenziách; každý sa posúva iným tempom */
+/* tri stĺpce po troch recenziách; tablet ukáže dva, mobil jeden */
 const REV_COLS = [RECENZIE_RAIL.slice(0, 3), RECENZIE_RAIL.slice(3, 6), RECENZIE_RAIL.slice(6, 9)];
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
 
@@ -115,12 +116,13 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       <ol class="list-none grid grid-cols-1 gap-[30px] min-[861px]:grid-cols-3 min-[861px]:gap-[clamp(28px,3vw,48px)] mt-[clamp(40px,6vh,64px)] min-[861px]:mt-0">
         <li class="border-t border-solid border-line min-[861px]:border-t-0 min-[861px]:pt-0 pt-[22px]" data-reveal>
           <span class="text-[13px] font-[650] tracking-[0.14em] text-gold">01</span>
-          <h3 class="mt-[14px] text-[21px]">Pri úmrtí doma volajte 112</h3>
-          <p class="mt-[10px] text-soft text-[17.4px] leading-[1.65]">Príde lekár a vykoná prehliadku. V nemocnici ju zariadi nemocnica. Potom zavolajte nám, kedykoľvek, aj o tretej ráno.</p>
+          <h3 class="mt-[14px] text-[21px]">Pri úmrtí doma volajte <a class="inline-block py-[11px] -my-[11px] px-[6px] -mx-[6px] underline underline-offset-4" href="tel:112">112</a></h3>
+          <p class="mt-[10px] text-soft text-[17.4px] leading-[1.65]">Príde lekár a vykoná prehliadku. V nemocnici ju zariadi nemocnica.</p>
+          <p class="mt-[14px] text-[17.4px] leading-[1.65]">Potom zavolajte nám, kedykoľvek, aj o tretej ráno:</p>
           {/* inline-flex a min-h-[44px], nie inline-block: veľké písmo dalo
               odkazu len 35 px výšky a NON STOP číslo je najdôležitejší klik
               na celom webe. Merané 22. 8. 2026. */}
-          <a class="inline-flex items-center min-h-[44px] mt-[14px] text-[clamp(22px,2.2vw,28px)] font-[680] text-gold [font-variation-settings:var(--wide)] transition-colors duration-300 hover:text-soft" href="tel:0903596364">0903 596 364</a>
+          <a class="inline-flex items-center min-h-[44px] mt-[4px] text-[clamp(22px,2.2vw,28px)] font-[680] text-gold [font-variation-settings:var(--wide)] transition-colors duration-300 hover:text-soft" href="tel:0903596364">0903 596 364</a>
         </li>
         <li class="border-t border-solid border-line min-[861px]:border-t-0 min-[861px]:pt-0 pt-[22px]" data-reveal>
           <span class="text-[13px] font-[650] tracking-[0.14em] text-gold">02</span>
@@ -161,7 +163,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       </div>
 
       <div class="svc-grid">
-        <a class="svc-card" href="/pohrebne-sluzby#rakvy" data-reveal>
+        <a class="svc-card" href="/pohrebne-sluzby#skupina-obrad" data-reveal>
           <h3 class="svc-card-title">Obrad<br>a preprava</h3>
           <div class="svc-card-media">
             <FotoSsr
@@ -180,7 +182,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
           </span>
         </a>
 
-        <a class="svc-card" href="/pohrebne-sluzby#kvetinarstvo" data-reveal>
+        <a class="svc-card" href="/pohrebne-sluzby#skupina-podpora" data-reveal>
           <h3 class="svc-card-title">Starostlivosť<br>o pozostalých</h3>
           <div class="svc-card-media">
             <FotoSsr
@@ -287,8 +289,8 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
   </section>
 
   <!-- ============ RECENZIE (21st.dev sshahaider/testimonials-columns-1) ============
-       Tri stĺpce sa nekonečne posúvajú nahor, každý iným tempom (15/19/17 s
-       ako v predlohe). Namiesto profilovej fotky ide logo Google, lebo
+       Tri stĺpce, ktoré stoja: posun sa na dotyku nedal zastaviť a rušil
+       pri čítaní (30. 12. 2026). Namiesto profilovej fotky ide logo Google, lebo
        recenzie sú odtiaľ. Hodnotenie po kartách nepridávam, dáta ho
        neobsahujú a recenzie sa nevymýšľajú. -->
   <section class="reviews" id="recenzie">
@@ -321,8 +323,8 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
         {REV_COLS.map((col) => (
           <div class="rev-col">
             <div>
-              {[0, 1].map((dup) => col.map((r) => (
-                <article class="revcol-card" aria-hidden={dup === 1 ? 'true' : undefined}>
+              {col.map((r) => (
+                <article class="revcol-card">
                   <p>„{r.t}“</p>
                   <footer>
                     <svg class="rev-g" aria-hidden="true"><use href="#g-logo" /></svg>
@@ -332,7 +334,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
                     </span>
                   </footer>
                 </article>
-              )))}
+              ))}
             </div>
           </div>
         ))}
@@ -341,6 +343,20 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       <p class="reviews-more" data-reveal>
         <a class="btn-line" href={GOOGLE_PROFIL} target="_blank" rel="noopener">Všetky recenzie na Google →</a>
       </p>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERI — logo cloud s vlnou ============
+       Vzor 21st.dev logo-clouds, ale bez Reactu (22. 8. 2026): ostrov ťahal
+       na homepage 116 kB JS kvôli dekoratívnej vlne. Teraz je to CSS.
+       Pred výzvou NON STOP, nie na konci stránky (30. 12. 2026). -->
+  <section class="partners">
+    <div class="container">
+      <Partneri
+        partners={PARTNERI}
+        title="Naši partneri"
+        subtitle="Overené značky, s ktorými spolupracujeme."
+      />
     </div>
   </section>
 
@@ -357,7 +373,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       <div class="nonstop-right" data-reveal>
         <span class="micro-label">NON STOP LINKA</span>
         <a href="tel:0903596364" class="phone-primary">0903 596 364</a>
-        <a href="tel:0948110109" class="phone-secondary">0948 110 109</a>
+        <span class="phone-alt">Ak je obsadené: <a href="tel:0948110109" class="phone-secondary">0948 110 109</a></span>
       </div>
     </div>
   </section>
@@ -378,16 +394,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       </div>
       <div class="memoriam-grid">
         {parteList.map((p) => (
-          <div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-reveal data-slug={p.slug}>
-            <a class="memoriam-link" href={`/parte/${p.slug}`}>
-              <div class="memoriam-photo" aria-hidden="true">{p.foto_url
-                ? <Foto src={p.foto_url} widths={[220, 440]} sizes="(max-width: 560px) 92vw, 260px" />
-                : <span>{inicialky(p.meno)}</span>}</div>
-              <h3>{p.meno}</h3>
-              <div class="memoriam-date">† {fmtKratky(p.datum_umrtia)}</div>
-            </a>
-            <div class="memoriam-candle" aria-hidden="true"><span class="spark"></span><span class="spark"></span><span class="spark"></span><i class="flame"></i></div><div class="memoriam-links"><button type="button" class="gold-link candle-btn">Zapáliť sviečku<span class="candle-count">{p.sviecky > 0 ? ` · ${p.sviecky}` : ''}</span></button><a href={`/parte/${p.slug}`} class="soft-link">Kondolencia</a></div>
-          </div>
+          <ParteKarta p={p} dnes={dnes} reveal odkaz="Kondolencia" />
         ))}
       </div>
       <a href="/opustili-nas" class="btn-line svc-all" data-reveal>Všetky spomienky →</a>
@@ -400,19 +407,7 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
       <h2 data-textreveal>Sme pri vás, keď to najviac potrebujete</h2>
       <p data-textreveal>Zavolajte kedykoľvek. Poradíme vám a všetko ostatné vybavíme.</p>
       <a href="tel:0903596364" class="btn-gold btn-lg" data-reveal>NON STOP · 0903 596 364</a>
-    </div>
-  </section>
-
-  <!-- ============ PARTNERI — logo cloud s vlnou ============
-       Vzor 21st.dev logo-clouds, ale bez Reactu (22. 8. 2026): ostrov ťahal
-       na homepage 116 kB JS kvôli dekoratívnej vlne. Teraz je to CSS. -->
-  <section class="partners">
-    <div class="container">
-      <Partneri
-        partners={PARTNERI}
-        title="Naši partneri"
-        subtitle="Overené značky, s ktorými spolupracujeme."
-      />
+      <p class="cta-pisat" data-reveal><a href="/kontakt#napiste">Radšej nám napíšte</a></p>
     </div>
   </section>
 

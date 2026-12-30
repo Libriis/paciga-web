@@ -11,6 +11,9 @@
 .phero-sviecky { margin-top: 14px; min-height: 20px; }
 .phero-count { font-size: 13.5px; color: var(--dim); letter-spacing: 0.08em; }
 .phero.lit .phero-count { color: var(--gold-soft); }
+.phero .phero-count.je-chyba { color: var(--text); font-size: 14px; letter-spacing: 0; }
+#phero-light[aria-busy='true'] { cursor: progress; }
+#phero-light[aria-busy='true'] .phero-label { opacity: 0.7; }
 
 /* ---- fotka zosnulého ---- */
 .memoriam-photo { overflow: hidden; }
