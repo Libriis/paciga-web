@@ -316,6 +316,26 @@ const ogDescription = "Nikdy nezabudnem. Šperky s odtlačkom prsta vášho blí
   @media (max-width: 900px) { a.sh-ci { min-height: 44px; } }
   .sh-ci svg { width: 18px; height: 18px; flex: none; }
   a.sh-ci:hover { color: var(--text); }
+  /* telefón naležato: text hneď pod nízkou hlavičkou */
+  @media (max-width: 1200px) and (max-height: 500px) and (orientation: landscape) {
+    .sh-left { padding-top: 84px; gap: 24px; }
+    .sh-title { margin-top: 10px; font-size: clamp(30px, 4.6vw, 40px); }
+    .sh-line { margin: 12px 0; }
+    .sh-lead { max-width: none; line-height: 1.5; }
+    .sh-cta { margin-top: 12px; }
+  }
+  /* malý telefón naležato: odkaz na konfigurátor ostane nad lištou */
+  @media (max-width: 760px) and (max-height: 400px) and (orientation: landscape) {
+    .sh-left { padding-top: 70px; }
+    .sh-title { margin-top: 0; font-size: 27px; }
+    .sh-line { display: none; }
+    .sh-lead { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+    .sh-cta { margin-top: 4px; }
+  }
+  /* rovnaká ľavá hrana ako logo (.container má v tomto pásme 768 px) */
+  @media (min-width: 768px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+    .sh-left { padding-left: calc((100vw - 768px) / 2); }
+  }
   /* Mobil: fotka je široká (934x658) a panel bol vysoký a úzky, cover
      odsekával krajné kúsky. Preto panel drží pomer fotky a ukáže ju celú. */
   .sh-photo {

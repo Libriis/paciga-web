@@ -248,18 +248,32 @@
     function syncCallPill() {
       callPill.classList.toggle('on', mqDrawer.matches && poHero && telVisible === 0);
     }
-    var telIo = new IntersectionObserver(function (entries) {
+    /* Odkaz schovaný za hlavičkou alebo za lištou o súkromí sa neráta: nedá
+       sa naň ťuknúť. Okraje sa prepočítajú, keď sa lišta otvorí či zavrie. */
+    var telIo = null, okraje = '';
+    function telZmena(entries) {
       entries.forEach(function (en) {
         var was = en.target.dataset.telSeen === '1';
         if (en.isIntersecting && !was) { telVisible++; en.target.dataset.telSeen = '1'; }
         else if (!en.isIntersecting && was) { telVisible--; delete en.target.dataset.telSeen; }
       });
       syncCallPill();
-    }, { threshold: 0.4 });
-    document.querySelectorAll('a[href^="tel:"]:not([href="tel:112"])').forEach(function (a) {
-      if (a === callPill || (nav && nav.contains(a))) return;
-      telIo.observe(a);
-    });
+    }
+    function sledujTel() {
+      var lista = parseFloat(document.documentElement.style.getPropertyValue('--cookie-h')) || 0;
+      var nove = '-' + (nav ? nav.offsetHeight : 0) + 'px 0px -' + Math.ceil(lista) + 'px 0px';
+      if (nove === okraje) return;
+      okraje = nove;
+      if (telIo) telIo.disconnect();
+      telIo = new IntersectionObserver(telZmena, { threshold: 0.4, rootMargin: okraje });
+      document.querySelectorAll('a[href^="tel:"]:not([href="tel:112"])').forEach(function (a) {
+        if (a === callPill || (nav && nav.contains(a))) return;
+        telIo.observe(a);
+      });
+    }
+    sledujTel();
+    new MutationObserver(sledujTel).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', sledujTel);
     var znacka = document.createElement('div');
     znacka.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:500px;pointer-events:none;';
     document.body.prepend(znacka);
