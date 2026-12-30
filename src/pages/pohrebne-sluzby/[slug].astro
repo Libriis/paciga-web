@@ -169,7 +169,7 @@ const sluzbaLd = {
        prázdna a blok bez nadpisu pôsobil ako osirený odsek.
 
        Vľavo je kotva, vpravo text. Kotvu má z čoho postaviť každý blok:
-       keď má vlastný nadpis, ide doľava on, inak sa vezme eyebrow služby,
+       keď má vlastný nadpis, ide doľava len on, inak sa vezme eyebrow služby,
        ktorý v dátach už je. Vlastnú hlavičku svcgroup-head preto textový
        blok nekreslí, mal by ju dvakrát. Mriežkové bloky (karty, kroky,
        fakty) si ju držia ďalej, ich obsah ide cez celú šírku. */
@@ -181,7 +181,7 @@ const sluzbaLd = {
             <div class="sluzba-textblok">
               <div class="sluzba-textblok-bok">
                 <span class="sluzba-textblok-linka" data-line aria-hidden="true"></span>
-                <span class="sluzba-textblok-label" data-reveal>{blok.eyebrow ?? sluzba.eyebrow}</span>
+                {!maNadpis && <span class="sluzba-textblok-label" data-reveal>{sluzba.eyebrow}</span>}
                 {blok.nadpis && <h2 data-reveal>{blok.nadpis}</h2>}
               </div>
               <div class="sluzba-textblok-telo">
@@ -200,10 +200,9 @@ const sluzbaLd = {
     return (
       <section class={pas} id={blok.id}>
         <div class="container">
-          {(blok.eyebrow || blok.nadpis) && (
+          {blok.nadpis && (
             <div class="svcgroup-head">
-              {blok.eyebrow && <div class="eyebrow" data-reveal>{blok.eyebrow}</div>}
-              {blok.nadpis && <h2 data-reveal>{blok.nadpis}</h2>}
+              <h2 data-reveal>{blok.nadpis}</h2>
               <div class="gold-line" data-line aria-hidden="true"></div>
             </div>
           )}
@@ -267,7 +266,6 @@ const sluzbaLd = {
       <div class="container">
         <Faq
           items={sluzba.faq}
-          eyebrow="Časté otázky"
           heading="Na čo sa nás pýtate"
           note="Nenašli ste svoju otázku? Zavolajte na 0903 596 364. Zdvihneme aj v noci."
         />
@@ -297,8 +295,7 @@ const sluzbaLd = {
     <section class="suvisiace">
       <div class="container">
         <div class="svcgroup-head">
-          <div class="eyebrow" data-reveal>Súvisí s tým</div>
-          <h2 data-reveal>Býva to v jednom balíku.</h2>
+          <h2 data-reveal>Čo s tým zvyčajne súvisí</h2>
           <div class="gold-line" data-line aria-hidden="true"></div>
         </div>
         <div class="svcgrid">

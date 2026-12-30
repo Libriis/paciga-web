@@ -11,14 +11,13 @@ export interface FaqItem {
 
 interface Props {
   items: FaqItem[];
-  eyebrow?: string;
   heading?: string;
   note?: string;
   /** index položky otvorenej pri načítaní, -1 = všetky zatvorené */
   open?: number;
 }
 
-const { items, eyebrow, heading = 'Časté otázky', note, open = 0 } = Astro.props;
+const { items, heading = 'Časté otázky', note, open = 0 } = Astro.props;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -32,7 +31,6 @@ const jsonLd = {
 ---
 <div class="faq">
   <div class="section-head">
-    {eyebrow && <div class="eyebrow" data-reveal>{eyebrow}</div>}
     <h2 data-reveal>{heading}</h2>
     <div class="gold-line" data-line aria-hidden="true"></div>
   </div>

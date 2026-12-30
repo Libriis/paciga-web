@@ -456,11 +456,10 @@ main:focus, .form-success:focus { outline: none; }
 }
 .nav-inner { display: flex; align-items: center; gap: 28px; padding: 18px 0; }
 .nav-logo img { height: clamp(46px, 3.6vw, 56px); width: auto; }
-/* Lišta má vlastnú, širšiu mieru než zvyšok obsahu: deväť odkazov a NON STOP
-   CTA sa do 1240 px nezmestia a menu sa láme na druhý riadok. Rozostup 18 px
-   drží rezervu aj pri 1280 px. */
-.nav-inner { width: min(1400px, calc(100% - 40px)); }
-.nav-links { display: flex; align-items: center; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+/* Lišta stojí na rovnakých hranách ako obsah (kritika 30. 12. 2026). Deväť
+   odkazov a NON STOP CTA sa do 1240 px zmestia s rozostupom 14 px. */
+.nav-inner { width: min(1240px, calc(100% - 48px)); }
+.nav-links { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
 /* Pásmo medzi burgerom (900 px) a 1365 px je na lištu tesné už bez prepínača:
    pri 1200 px a menej sa menu lámalo aj predtým. Tu rozostupy pritiahneme,
    čím sa zmestí aj 1280 aj 1200. */
@@ -3538,7 +3537,7 @@ html.nav-locked #cookie-lista { visibility: hidden; }
 #cookie-lista p a:hover { color: var(--fg-strong); }
 .cookie-akcie { display: flex; gap: 10px; margin-top: 14px; }
 /* Obe tlačidlá rovnako veľké a rovnako viditeľné: opticky potlačené
-   odmietnutie by robilo súhlas neslobodným. Líšia sa len výplňou. */
+   odmietnutie by robilo súhlas neslobodným. Od 30. 12. 2026 sú rovnaké. */
 .cookie-akcie button {
   flex: 1 1 0;
   min-height: 44px;
@@ -3551,10 +3550,8 @@ html.nav-locked #cookie-lista { visibility: hidden; }
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-#cookie-ano { background: var(--gold); color: var(--on-accent); border: 1px solid var(--gold); }
-#cookie-ano:hover { background: var(--fg-strong); border-color: var(--fg-strong); }
-#cookie-nie { background: transparent; color: var(--text); border: 1px solid rgb(var(--fg-rgb) / 0.35); }
-#cookie-nie:hover { color: var(--fg-strong); border-color: var(--fg-strong); }
+#cookie-ano, #cookie-nie { background: transparent; color: var(--text); border: 1px solid rgb(var(--fg-rgb) / 0.45); }
+#cookie-ano:hover, #cookie-nie:hover { color: var(--fg-strong); border-color: var(--fg-strong); }
 
 /* Mobil (SEO audit 4. 12. 2026, krok 1): plná karta mala 256 px (32 %
    obrazovky 375 × 812) a pri prvej návšteve zakrývala zlaté tlačidlo
@@ -3926,6 +3923,22 @@ section[tabindex="-1"]:focus, div[tabindex="-1"]:focus, article[tabindex="-1"]:f
 .ct-pobocky a { display: inline-flex; align-items: center; min-height: 44px; }
 .branch-card[id] { scroll-margin-top: 104px; }
 @media (max-width: 900px) and (max-height: 640px) { .ct-left .ct-pobocky { order: 4; } }
+
+/* Drobnosti z kritiky (30. 12. 2026) */
+/* odpoveď v otázkach najviac asi 78 znakov na riadok */
+.faq-a p { max-width: 680px; }
+/* dátum na fotke musí byť čitateľný aj na svetlom mieste */
+.news-hero.has-photo .clanok-meta { color: rgb(var(--fg-rgb) / 0.9); text-shadow: 0 0 10px rgb(var(--scrim-rgb) / 0.9), 0 1px 3px rgb(var(--scrim-rgb) / 0.8); }
+.branch-akcie { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.branch-viac { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+/* parte na telefóne a tablete: logo, späť aj text na jednej hrane (24 px) */
+@media (max-width: 900px) {
+  .branch-akcie { margin-top: 18px; }
+  .branch-akcie .btn-line { margin-top: 0; }
+  body:has(#parte-main) .nav-inner, #parte-main .site-footer .container { max-width: none; }
+  .parte-content { padding-inline: 24px; }
+  .parte-back { left: 24px; margin-left: 0; }
+}
 
 /* záverečná výzva na stránke pobočky */
 .sluzba-uvod.na-stred { margin: 18px auto 34px; }

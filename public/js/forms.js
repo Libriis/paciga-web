@@ -11,7 +11,7 @@
     (window.dataLayer = window.dataLayer || []).push(z);
   }
 
-  /* Kontrola v prehliadači pred odoslaním (kontakt, 23. 11. 2026).
+  /* Kontrola v prehliadači pred odoslaním (kontakt 23. 11., kondolencia 30. 12. 2026).
      Chyba sa ukáže pri poli, pole dostane aria-invalid a fokus ide na
      prvé zlé pole. Server kontroluje to isté, toto je len skorší signál. */
   function chyba(form, pole, id, text) {
@@ -25,18 +25,36 @@
     return text ? polia[0] : null;
   }
 
-  function overKontakt(f) {
-    var el = f.elements, prve = null, x;
+  /* Telefón a e-mail sú jedna skupina: stačí jedno z nich, ale vyplnené musí
+     dávať zmysel. Vráti text chyby a polia, ktorých sa týka. */
+  function chybaSpojenia(el) {
     var tel = el.telefon.value.trim(), mail = el.email.value.trim();
+    if (!tel && !mail) return { text: 'Zadajte prosím telefón alebo e-mail, aby sme sa vám vedeli ozvať.', polia: [el.telefon, el.email] };
+    if (tel && tel.replace(/\D/g, '').length < 9) return { text: 'Skontrolujte prosím telefón, má mať aspoň 9 číslic.', polia: el.telefon };
+    if (mail && el.email.validity && el.email.validity.typeMismatch) return { text: 'Skontrolujte prosím e-mail, napríklad meno@gmail.com.', polia: el.email };
+    return null;
+  }
+
+  function overKondolenciu(f) {
+    var el = f.elements, prve = null, x;
     x = chyba(f, el.meno, 'err-meno', el.meno.value.trim() ? '' : 'Zadajte prosím svoje meno.');
     prve = prve || x;
-    /* telefón a e-mail sú jedna skupina: stačí jedno z nich */
+    x = chyba(f, el.odkaz, 'err-odkaz', el.odkaz.value.trim() ? '' : 'Napíšte prosím rodine pár slov.');
+    prve = prve || x;
+    x = chyba(f, el.suhlas, 'err-suhlas', el.suhlas.checked ? '' : 'Bez súhlasu kondolenciu nemôžeme zverejniť. Zaškrtnite ho prosím.');
+    prve = prve || x;
+    if (prve) prve.focus();
+    return !prve;
+  }
+
+  function overKontakt(f) {
+    var el = f.elements, prve = null, x;
+    x = chyba(f, el.meno, 'err-meno', el.meno.value.trim() ? '' : 'Zadajte prosím svoje meno.');
+    prve = prve || x;
     chyba(f, [el.telefon, el.email], 'err-kontakt', '');
-    if (!tel && !mail) {
-      x = chyba(f, [el.telefon, el.email], 'err-kontakt', 'Zadajte prosím telefón alebo e-mail, aby sme sa vám vedeli ozvať.');
-      prve = prve || x;
-    } else if (mail && el.email.validity && el.email.validity.typeMismatch) {
-      x = chyba(f, el.email, 'err-kontakt', 'Skontrolujte prosím e-mail, napríklad meno@gmail.com.');
+    var spojenie = chybaSpojenia(el);
+    if (spojenie) {
+      x = chyba(f, spojenie.polia, 'err-kontakt', spojenie.text);
       prve = prve || x;
     }
     x = chyba(f, el.sprava, 'err-sprava', el.sprava.value.trim() ? '' : 'Napíšte nám prosím pár slov.');
@@ -64,13 +82,19 @@
     if (over) {
       form.addEventListener('input', function (e) {
         var t = e.target;
-        if (!t || t.getAttribute('aria-invalid') !== 'true') return;
-        var spolu = (t.name === 'telefon' || t.name === 'email');
-        var id = spolu ? 'err-kontakt' : 'err-' + t.name;
-        var ok = spolu
-          ? (form.elements.telefon.value.trim() || form.elements.email.value.trim()) && !(form.elements.email.validity && form.elements.email.validity.typeMismatch)
-          : (t.type === 'checkbox' ? t.checked : t.value.trim());
-        if (ok) chyba(form, spolu ? [form.elements.telefon, form.elements.email] : t, id, '');
+        if (!t) return;
+        /* Telefón a e-mail majú spoločnú hlášku: vždy ju prepočítame, aby
+           nehovorila o poli, ktoré je už opravené alebo prázdne. */
+        if (t.name === 'telefon' || t.name === 'email') {
+          var hlaska = document.getElementById('err-kontakt');
+          if (!hlaska || !hlaska.textContent) return;
+          var zle = chybaSpojenia(form.elements);
+          chyba(form, [form.elements.telefon, form.elements.email], 'err-kontakt', '');
+          if (zle) chyba(form, zle.polia, 'err-kontakt', zle.text);
+          return;
+        }
+        if (t.getAttribute('aria-invalid') !== 'true') return;
+        if (t.type === 'checkbox' ? t.checked : t.value.trim()) chyba(form, t, 'err-' + t.name, '');
       });
       form.addEventListener('change', function (e) {
         var t = e.target;
@@ -80,6 +104,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (status) { status.textContent = ''; status.classList.remove('err'); }
       if (over && !over(form)) return;
       /* Meta Lead len pri dopyte a len so súhlasom (pgMeta z Base.astro).
          Server pošle Lead do CAPI, prehliadač ten istý id cez fbq(). */
@@ -90,7 +115,6 @@
         if (m) payload.meta = m; else metaId = null;
       }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Odosielam…'; }
-      if (status) { status.textContent = ''; status.classList.remove('err'); }
 
       fetch(url, {
         method: 'POST',
@@ -130,7 +154,7 @@
         odkaz: f.elements.odkaz.value,
         web: f.elements.web.value
       };
-    }, '/api/kondolencia', '<p class="form-success">Ďakujeme za vašu kondolenciu. S úctou ju odovzdáme rodine a po schválení ju zverejníme pri parte.</p>', 'kondolencia_odoslana');
+    }, '/api/kondolencia', '<p class="form-success">Ďakujeme za vašu kondolenciu. S úctou ju odovzdáme rodine a po schválení ju zverejníme pri parte.</p>', 'kondolencia_odoslana', overKondolenciu);
   }
 
   var kontakt = document.getElementById('kontakt-form');

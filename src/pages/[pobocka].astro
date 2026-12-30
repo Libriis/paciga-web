@@ -137,7 +137,6 @@ const drobceky = {
       <div class="sluzba-textblok">
         <div class="sluzba-textblok-bok">
           <span class="sluzba-textblok-linka" data-line aria-hidden="true"></span>
-          <span class="sluzba-textblok-label" data-reveal>Pobočka {p.mesto}</span>
         </div>
         <div class="sluzba-textblok-telo">
           <p class="je-lead" data-reveal>{p.oPobocke}</p>
@@ -153,7 +152,6 @@ const drobceky = {
     <section class="sluzba-blok">
       <div class="container">
         <div class="svcgroup-head">
-          <div class="eyebrow" data-reveal>Prvé kroky</div>
           <h2 data-reveal>Úmrtie v {p.mestoV}: čo urobiť ako prvé</h2>
           <div class="gold-line" data-line aria-hidden="true"></div>
         </div>
@@ -177,8 +175,7 @@ const drobceky = {
   <section class="sluzba-blok is-alt" id="kontakt">
     <div class="container">
       <div class="svcgroup-head">
-        <div class="eyebrow" data-reveal>Kde nás nájdete</div>
-        <h2 data-reveal>{p.ulica}</h2>
+        <h2 data-reveal>Kde nás nájdete</h2>
         <div class="gold-line" data-line aria-hidden="true"></div>
       </div>
 
@@ -217,7 +214,6 @@ const drobceky = {
   <section class="sluzba-blok">
     <div class="container">
       <div class="svcgroup-head">
-        <div class="eyebrow" data-reveal>Na tejto pobočke</div>
         <h2 data-reveal>Čo tu vybavíte</h2>
         <div class="gold-line" data-line aria-hidden="true"></div>
       </div>
@@ -250,7 +246,6 @@ const drobceky = {
     <section class="sluzba-blok is-alt">
       <div class="container">
         <div class="svcgroup-head">
-          <div class="eyebrow" data-reveal>{p.mesto} a okolie</div>
           <h2 data-reveal>Pohreby a rozlúčky v {p.mestoV} a okolí</h2>
           <div class="gold-line" data-line aria-hidden="true"></div>
         </div>
@@ -269,7 +264,6 @@ const drobceky = {
   <section class="sluzba-blok">
     <div class="container">
       <div class="svcgroup-head">
-        <div class="eyebrow" data-reveal>Parte</div>
         <h2 data-reveal>Parte {MESTO_Z[p.slug]} a okolia</h2>
         <div class="gold-line" data-line aria-hidden="true"></div>
       </div>
@@ -283,7 +277,6 @@ const drobceky = {
   <section class="sluzba-blok is-alt">
     <div class="container">
       <div class="svcgroup-head">
-        <div class="eyebrow" data-reveal>Ďalšie pobočky</div>
         {/* mestoV drží len tvar „Poprade“, predložka sa dopĺňa tu. Všetky tri
             mestá berú „v“, takže netreba vetviť. */}
         <h2 data-reveal>Sme aj {ostatne.map((x) => 'v ' + x.mestoV).join(' a ')}</h2>
@@ -305,7 +298,7 @@ const drobceky = {
       ľavom okraji okna bez odsadenia. Zistené na snímke 22. 8. 2026. */}
   <section class="faq-section">
     <div class="container">
-      <Faq items={otazky} eyebrow="Časté otázky" heading={`Na čo sa pýtajú v ${p.mestoV}`} />
+      <Faq items={otazky} heading={`Na čo sa pýtajú v ${p.mestoV}`} />
     </div>
   </section>
 

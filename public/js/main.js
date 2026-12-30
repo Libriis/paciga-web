@@ -9,7 +9,7 @@
 
   /* ---------- nekonečné animácie len v okne ----------
      Audit 22. 8. 2026: homepage má 22 prvkov s animation-iteration-count
-     infinite (orby, iskry a plameň sviečok, vlna log partnerov, shimmer
+     infinite (orby, iskry a plameň sviečok, shimmer
      čísla). Bežali aj keď boli ďaleko mimo okna, a na telefóne to znamená
      prekresľovanie a batériu za nič. Trieda .anim-off ich pozastaví
      (animation-play-state: paused v styles.css) a IO ju sníma podľa toho,
@@ -17,7 +17,7 @@
      a vždy v okne, tých sa to netýka. */
   if ('IntersectionObserver' in window) {
     var animEls = [];
-    document.querySelectorAll('.orb, .spark, .flame, .pcloud-item, .phone-primary, .kron-dot').forEach(function (el) { animEls.push(el); });
+    document.querySelectorAll('.orb, .spark, .flame, .phone-primary, .kron-dot').forEach(function (el) { animEls.push(el); });
     if (animEls.length) {
       var aio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });

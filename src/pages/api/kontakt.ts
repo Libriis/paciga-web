@@ -36,6 +36,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!meno || meno.length > 120) return json({ error: 'Zadajte prosím svoje meno.' }, 400);
   if (!sprava || sprava.length > 4000) return json({ error: 'Napíšte prosím správu (max. 4000 znakov).' }, 400);
   if (!telefon && !email) return json({ error: 'Zadajte prosím telefón alebo e-mail, aby sme sa vám vedeli ozvať.' }, 400);
+  if (telefon && telefon.replace(/\D/g, '').length < 9) return json({ error: 'Skontrolujte prosím telefón, má mať aspoň 9 číslic.' }, 400);
   if (telefon.length > 40 || email.length > 200) return json({ error: 'Neplatný kontakt.' }, 400);
 
   let ulozene = false;

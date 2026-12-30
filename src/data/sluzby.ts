@@ -23,13 +23,13 @@ import type { FaqItem } from '../components/Faq.astro';
 */
 export type Blok =
   /** nadpis a odseky bežného textu */
-  | { typ: 'text'; id?: string; nadpis?: string; eyebrow?: string; odseky: string[] }
+  | { typ: 'text'; id?: string; nadpis?: string; odseky: string[] }
   /** mriežka kariet, každá s nadpisom a vetou */
-  | { typ: 'karty'; id?: string; nadpis: string; eyebrow?: string; uvod?: string; polozky: { h: string; p: string }[] }
+  | { typ: 'karty'; id?: string; nadpis: string; uvod?: string; polozky: { h: string; p: string }[] }
   /** číslovaný postup */
-  | { typ: 'kroky'; id?: string; nadpis: string; eyebrow?: string; uvod?: string; polozky: { h: string; p: string }[] }
+  | { typ: 'kroky'; id?: string; nadpis: string; uvod?: string; polozky: { h: string; p: string }[] }
   /** dvojstĺpcový zoznam faktov (kľúč a hodnota) */
-  | { typ: 'fakty'; id?: string; nadpis: string; eyebrow?: string; uvod?: string; polozky: { k: string; v: string }[] }
+  | { typ: 'fakty'; id?: string; nadpis: string; uvod?: string; polozky: { k: string; v: string }[] }
   /** citát cez celú šírku */
   | { typ: 'citat'; id?: string; text: string; zdroj?: string };
 
@@ -100,7 +100,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'karty',
         id: 'vyber',
         nadpis: 'Podľa čoho sa rozhodovať',
-        eyebrow: 'Výber',
         uvod: 'Štyri veci, ktoré rozhodujú častejšie než cena.',
         polozky: [
           { h: 'Spôsob pochovania', p: 'Pri kremácii sa rakva spopolní spolu so zosnulým. Pri pochovaní do zeme ide do hrobu. Ovplyvňuje to výber materiálu aj kovania.' },
@@ -167,7 +166,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'karty',
         id: 'zabezpecime',
         nadpis: 'Čo pri obrade zabezpečíme',
-        eyebrow: 'Rozsah',
         polozky: [
           { h: 'Hrobové miesto', p: 'Výkop, obloženie a úprava okolia. Po obrade miesto odovzdáme upravené.' },
           { h: 'Dom smútku alebo kostol', p: 'Dohodneme termín so správcom cintorína aj s farským úradom.' },
@@ -181,7 +179,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'kroky',
         id: 'priebeh',
         nadpis: 'Ako prebieha deň obradu',
-        eyebrow: 'Priebeh',
         polozky: [
           { h: 'Príprava', p: 'Prídeme na miesto skôr. Postavíme stan, pripravíme katafalk a výzdobu.' },
           { h: 'Rozlúčka', p: 'Obrad v dome smútku alebo v kostole. Rečník alebo kňaz podľa dohody.' },
@@ -239,7 +236,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 's-obradom',
         nadpis: 'Kremácia s obradom',
-        eyebrow: 'S obradom',
         odseky: [
           'Obrad prebehne v kostole alebo v dome smútku, rovnako ako pri klasickom pohrebe. Rodina sa rozlúči pri rakve, potom prevezieme zosnulého na spopolnenie.',
           'Popol vám odovzdáme v urne, ktorú si vyberiete. Uložiť sa dá do urnového miesta, do existujúceho hrobu, alebo si ju rodina ponechá.',
@@ -249,7 +245,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'bez-obradu',
         nadpis: 'Kremácia bez obradu',
-        eyebrow: 'Bez obradu',
         odseky: [
           'Bez obradu prebehne všetko ticho a bez zbytočných formalít. Volí sa čoraz častejšie, najmä keď si to zosnulý sám želal alebo keď je rodina rozptýlená po svete.',
           'Nie je to menej dôstojná rozlúčka. Je len iná. Spomienkové stretnutie si môžete urobiť neskôr, vo svojom čase a bez tlaku termínov.',
@@ -258,7 +253,6 @@ export const SLUZBY: Sluzba[] = [
       {
         typ: 'karty',
         nadpis: 'Čo pri kremácii zariadime',
-        eyebrow: 'Rozsah',
         polozky: [
           { h: 'Prevoz do krematória', p: 'Zabezpečíme celý prevoz aj potrebné doklady. Najbližšie krematóriá sú mimo regiónu, cestu riešime my.' },
           { h: 'Výber rakvy a urny', p: 'Ukážeme vám prevedenia určené na spopolnenie aj ponuku urien.' },
@@ -323,7 +317,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'fakty',
         id: 'zive-alebo-umele',
         nadpis: 'Živé alebo umelé kvety',
-        eyebrow: 'Rozhodovanie',
         uvod: 'Obe majú svoje miesto. Rozhoduje ročné obdobie a to, ako dlho má výzdoba na hrobe vydržať.',
         polozky: [
           { k: 'Živé kvety', v: 'Vôňa a farba, ktorú nič nenahradí. Viažeme ich na deň obradu z toho, čo je práve v sezóne. Cena preto závisí od dostupnosti, povieme vám ju pri objednávke.' },
@@ -389,7 +382,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'kroky',
         id: 'priebeh',
         nadpis: 'Ako to prebieha',
-        eyebrow: 'Priebeh',
         polozky: [
           { h: 'Dohodneme sa', p: 'Pri preberaní zosnulého sa vás spýtame, či oblečenie prinesiete, alebo ho máme zabezpečiť my.' },
           { h: 'Prinesiete alebo vyberieme', p: 'Šaty môžete priniesť na ktorúkoľvek pobočku. Ak nemáte, ukážeme vám, čo vieme zabezpečiť.' },
@@ -401,7 +393,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'fakty',
         id: 'co-priniest',
         nadpis: 'Čo priniesť, ak máte vlastné',
-        eyebrow: 'Čo priniesť',
         uvod: 'Nič z toho nie je povinné. Je to len zoznam, na ktorý sa v tých dňoch ťažko spomína.',
         polozky: [
           { k: 'Vrchné oblečenie', v: 'Oblek, košeľa a kravata, alebo šaty a sveter. Pokojne to, čo nosil najradšej, nie nutne to najslávnostnejšie.' },
@@ -467,7 +458,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'fakty',
         id: 'obsah',
         nadpis: 'Čo na karte býva',
-        eyebrow: 'Obsah',
         polozky: [
           { k: 'Fotografia', v: 'Stačí bežná fotka z telefónu alebo z albumu. Ak je poškodená alebo tmavá, upravíme ju.' },
           { k: 'Meno a dátumy', v: 'Meno, dátum narodenia a dátum úmrtia. Prípadne miesto, odkiaľ pochádzal.' },
@@ -479,7 +469,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'kroky',
         id: 'priebeh',
         nadpis: 'Ako to prebieha',
-        eyebrow: 'Priebeh',
         polozky: [
           { h: 'Prinesiete podklady', p: 'Fotku a údaje. Stačí ich poslať e-mailom alebo ukázať v telefóne na pobočke.' },
           { h: 'Pripravíme náhľad', p: 'Ukážeme vám, ako bude karta vyzerať. Text aj rozloženie ešte meníme.' },
@@ -542,7 +531,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'kroky',
         id: 'co-robit',
         nadpis: 'Čo robiť, keď niekto zomrie doma',
-        eyebrow: 'Čo robiť teraz',
         uvod: 'Štyri kroky. Nič viac od vás v tej chvíli nikto nechce.',
         polozky: [
           { h: 'Pri úmrtí doma volajte 112', p: 'Príde lekár a vykoná prehliadku mŕtveho tela. Bez nej sa zosnulý previezť nesmie.' },
@@ -554,7 +542,6 @@ export const SLUZBY: Sluzba[] = [
       {
         typ: 'karty',
         nadpis: 'Odkiaľ zosnulých prevážame',
-        eyebrow: 'Rozsah',
         polozky: [
           { h: 'Z bytov a domov', p: 'Po prehliadke lekárom. Prídeme diskrétne, bez zbytočného ruchu na chodbe.' },
           { h: 'Z nemocníc', p: 'Prevezmeme zosnulého priamo od zdravotníckeho zariadenia a vybavíme papiere.' },
@@ -566,7 +553,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'priebeh',
         nadpis: 'Ako to prebieha u nás',
-        eyebrow: 'Priebeh',
         odseky: [
           'Vozidlá máme pripravené na všetkých troch pobočkách, takže do väčšiny obcí v regióne sa dostaneme rýchlo. Prevoz robíme v zakrytých vozidlách, nie v dodávke s nápisom cez celý bok.',
           'Dodržiavame hygienické aj legislatívne predpisy, ale to je najmenej dôležitá časť. Dôležitejšie je, ako sa pri tom správame k rodine, ktorá stojí vedľa.',
@@ -622,7 +608,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'ocenenie',
         nadpis: 'Prečo na vozidle záleží',
-        eyebrow: 'Ocenenie',
         odseky: [
           'Pri poslednej rozlúčke rozhodujú detaily, ktoré si nikto nevšimne, keď sú v poriadku. Čisté vozidlo, ktoré naštartuje, dorazí načas a vyzerá dôstojne, je jedným z nich.',
           'Ocenenie z roku 2024 nás potešilo. Viac však znamená, že si rodiny všimnú, ako limuzína vyzerá, a povedia nám to. To je spätná väzba, ktorá sa počíta.',
@@ -675,7 +660,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'funguje',
         nadpis: 'Ako to funguje',
-        eyebrow: 'Princíp',
         odseky: [
           'Chladiaca kazeta sa uloží pod zosnulého a napojí sa na prístroj. Ten cez ňu ženie chladiacu kvapalinu a udrží telo na teplote okolo -8 °C.',
           'Zosnulý tak môže ostať doma alebo v zariadení až do dňa pohrebu. Rodina za ním nemusí chodiť do chladiaceho boxu a rozlúčiť sa môže postupne, ako komu vyhovuje.',
@@ -685,7 +669,6 @@ export const SLUZBY: Sluzba[] = [
       {
         typ: 'karty',
         nadpis: 'Kde sa používa',
-        eyebrow: 'Použitie',
         polozky: [
           { h: 'V domácnosti', p: 'Rodina sa rozlúči doma, v prostredí, ktoré zosnulý poznal. Bez cesty do chladiaceho zariadenia.' },
           { h: 'V zariadeniach pre seniorov', p: 'Rýchle zachladenie na mieste, kým prebehne prehliadka lekárom.' },
@@ -696,7 +679,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'fakty',
         id: 'technicke-udaje',
         nadpis: 'Technické údaje',
-        eyebrow: 'Parametre',
         uvod: 'Údaje výrobcu. Podrobnú špecifikáciu pošleme na vyžiadanie.',
         polozky: [
           { k: 'Chladiaca kazeta MT 10', v: 'Rozmer 360 × 660 × 18 mm, chladiaca plocha 1,2 m². Napojenie ventilom MT 15 na prístroj MT 100.' },
@@ -709,7 +691,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'karty',
         id: 'prenajom',
         nadpis: 'Prenájom aj predaj',
-        eyebrow: 'Prenájom',
         polozky: [
           { h: 'Prenájom pre rodiny', p: 'Ak vybavujete pohreb u nás, chladenie zapožičiame a obsluhu zabezpečíme my.' },
           { h: 'Predaj pohrebným službám', p: 'Zariadenie predávame aj iným pohrebným službám. Zaškolíme obsluhu.' },
@@ -773,7 +754,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'karty',
         id: 'vybavime',
         nadpis: 'Čo vybavíme',
-        eyebrow: 'Rozsah',
         polozky: [
           { h: 'Doklady a povolenia', p: 'Potvrdenia, povolenia na prevoz a úradné preklady potrebné na prekročenie hraníc.' },
           { h: 'Komunikáciu s úradmi', p: 'Jednáme so zahraničnými úradmi, nemocnicami aj miestnou pohrebnou službou.' },
@@ -843,7 +823,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'fakty',
         id: 'rozsah',
         nadpis: 'Čo sa dá dohodnúť vopred',
-        eyebrow: 'Rozsah',
         polozky: [
           { k: 'Typ rozlúčky', v: 'Pochovanie do zeme alebo kremácia. S obradom alebo bez. Cirkevný alebo civilný.' },
           { k: 'Rakva a urna', v: 'Konkrétne prevedenie, ktoré si vyberiete v showroome.' },
@@ -857,7 +836,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'kroky',
         id: 'priebeh',
         nadpis: 'Ako to prebieha',
-        eyebrow: 'Priebeh',
         polozky: [
           { h: 'Stretneme sa', p: 'Na pobočke alebo u vás doma. Nikam sa neponáhľame a k ničomu vás netlačíme.' },
           { h: 'Prejdeme možnosti', p: 'Vysvetlíme, čo sa dá a čo to obnáša. Otázky sú vítané, aj tie nepríjemné.' },
@@ -915,7 +893,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'otazky',
         nadpis: 'Na čo sa ľudia pýtajú najčastejšie',
-        eyebrow: 'Otázky',
         odseky: [
           'Prečo ma to bolí ešte aj po pár týždňoch? Prečo sa mi stále chce plakať? Prečo sa neviem sústrediť na prácu, ktorú robím dvadsať rokov?',
           'Ako mám podržať rodinu, keď sám stojím na vode? A čo mám povedať deťom, aby som im neublížil?',
@@ -926,7 +903,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'karty',
         id: 'stretnutie',
         nadpis: 'Ako stretnutie vyzerá',
-        eyebrow: 'Stretnutie',
         polozky: [
           { h: 'Pomenujeme, čo cítite', p: 'Prvý krok býva najťažší. Pomenovať emóciu znamená prestať sa jej báť.' },
           { h: 'Usporiadame myšlienky', p: 'Tie, čo sa vracajú stále dokola, aj tie, ktoré si nechcete priznať.' },
@@ -938,7 +914,6 @@ export const SLUZBY: Sluzba[] = [
         typ: 'text',
         id: 'deti',
         nadpis: 'Keď je v rodine dieťa',
-        eyebrow: 'Deti',
         odseky: [
           'Deti smútia inak než dospelí. Striedajú plač a hru v priebehu hodiny a rodičov to desí, hoci je to normálne.',
           'Poradíme vám, ako o smrti hovoriť podľa veku dieťaťa, čo mu povedať a čomu sa vyhnúť. A či ho vziať na pohreb, alebo nie.',

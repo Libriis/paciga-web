@@ -152,7 +152,7 @@
 .field-hint { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 .field-err { margin: -12px 0 20px; font-size: 15px; line-height: 1.5; color: #e8a0a0; }
 .field-err:empty { display: none; }
-.contact-form [aria-invalid="true"] { border-color: #e8a0a0; }
+.contact-form [aria-invalid="true"], .kond-form [aria-invalid="true"] { border-color: #e8a0a0; }
 
 .form-status { margin-top: 18px; font-size: 18px; color: var(--muted); min-height: 20px; }
 .form-status.err { color: #e8a0a0; }
