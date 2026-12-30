@@ -65,7 +65,7 @@ export default defineConfig({
       // /parte-nenajdene vracia 410 (cieľ Astro.rewrite pre zmazané parte),
       // Search Console ho v mape hlásil ako Nenájdené (16. 11. 2026).
       filter: (stranka) =>
-        !/\/(admin|api)\/|\/lab-|\/parte-nenajdene\/?$/.test(stranka),
+        !/\/(admin|api)\/|\/lab-|\/parte-(nenajdene|dalsie)\/?$/.test(stranka),
       // Parte a články z databázy sa vykresľujú až na požiadanie, preto ich
       // táto integrácia nevidí. Dodáva ich src/pages/sitemap-obsah.xml.ts.
       customSitemaps: ['https://www.paciga.sk/sitemap-obsah.xml'],

@@ -14,7 +14,7 @@ const obec = obecZMiesta(p.rozlucka_miesto);
 <div class={`memoriam-card${p.sviecky > 0 ? " warm" : ""}${p.sviecky >= 10 ? " heat3" : p.sviecky >= 3 ? " heat2" : ""}`} data-reveal={reveal ? '' : undefined} data-slug={p.slug} data-meno={p.meno}>
   <a class="memoriam-link" href={`/parte/${p.slug}`}>
     <div class="memoriam-photo" aria-hidden="true">{p.foto_url
-      ? <Foto src={p.foto_url} widths={[220, 440]} sizes="(max-width: 560px) 92vw, 260px" />
+      ? <Foto src={p.foto_url} widths={[110, 220, 330]} sizes="84px" />
       : <span>{inicialky(p.meno)}</span>}</div>
     <h3>{p.meno}</h3>
     <div class="memoriam-date">† {fmtKratky(p.datum_umrtia)}{obec && ` · ${obec.obec}`}</div>

@@ -149,6 +149,7 @@ const SLUZBY_MEGA = [
 <slot name="head" />
 </head>
 <body>
+<a class="skok" href={`#${mainId ?? 'hlavny-obsah'}`}>Preskočiť na obsah</a>
 
 <!-- svetlo: jedna fixná vrstva pod obsahom, spojitá cez celý dokument -->
 <div class="pagelight" aria-hidden="true"></div>
@@ -215,7 +216,7 @@ const SLUZBY_MEGA = [
   <span class="dot" aria-hidden="true"></span>NON STOP · 0903 596 364
 </a>
 
-<main id={mainId}>
+<main id={mainId ?? 'hlavny-obsah'} tabindex="-1">
 
 <slot />
 

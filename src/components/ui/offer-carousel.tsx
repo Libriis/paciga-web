@@ -44,12 +44,12 @@ const OfferCard = React.forwardRef<HTMLAnchorElement, OfferCardProps>(({ karta }
       ref={ref}
       id={karta.id}
       href={karta.href}
-      className="group/karta relative flex h-[470px] w-[330px] max-md:w-[min(330px,76vw)] flex-none snap-start scroll-mt-[90px] flex-col overflow-hidden rounded-[2px] border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-white/35 hover:shadow-[0_26px_60px_rgba(0,0,0,0.55)]"
+      className="group/karta relative flex min-h-[470px] w-[330px] max-md:w-[min(330px,76vw)] flex-none snap-start scroll-mt-[90px] flex-col overflow-hidden rounded-[2px] border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-white/35 hover:shadow-[0_26px_60px_rgba(0,0,0,0.55)]"
       whileHover={reduce ? undefined : { y: -8 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
       {karta.foto ? (
-        <span className="relative h-[48%] flex-none overflow-hidden bg-muted">
+        <span className="relative h-[225px] flex-none overflow-hidden bg-muted">
           <img
             src={karta.foto}
             alt={karta.fotoAlt ?? ""}
@@ -59,27 +59,27 @@ const OfferCard = React.forwardRef<HTMLAnchorElement, OfferCardProps>(({ karta }
           />
         </span>
       ) : (
-        <span className="flex h-[48%] flex-none items-center justify-center border-b border-dashed border-white/15 bg-muted">
-          <i className="text-[10px] font-normal uppercase not-italic tracking-[0.16em] text-white/25">
+        <span className="flex h-[225px] flex-none items-center justify-center border-b border-dashed border-white/15 bg-muted">
+          <i className="text-[12px] font-normal uppercase not-italic tracking-[0.16em] text-muted-foreground">
             foto pripravujeme
           </i>
         </span>
       )}
 
       <span className="flex min-h-0 flex-1 flex-col gap-2 p-5">
-        <span className="flex items-center gap-2.5 text-[10.5px] max-[1200px]:text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="flex items-center gap-2.5 text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
           <span aria-hidden="true" className="h-px w-4 bg-white/25" />
           {karta.tag}
         </span>
         <span className="text-[22px] font-semibold leading-[1.15] tracking-[-0.015em] text-card-foreground">
           {karta.nazov}
         </span>
-        <span className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{karta.popis}</span>
+        <span className="text-sm leading-relaxed text-muted-foreground">{karta.popis}</span>
 
         <span className="mt-auto flex items-center justify-between border-t border-border pt-3.5">
           <span className="flex items-baseline gap-2.5">
-            <span className="text-xs tracking-[0.08em] text-white/35 tabular-nums">{karta.cislo}</span>
-            <span className="text-[10.5px] max-[1200px]:text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{karta.fakt}</span>
+            <span className="text-xs tracking-[0.08em] text-muted-foreground tabular-nums">{karta.cislo}</span>
+            <span className="text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{karta.fakt}</span>
           </span>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover/karta:-rotate-45 group-hover/karta:border-primary group-hover/karta:bg-primary group-hover/karta:text-primary-foreground">
             <ArrowRight className="h-4 w-4" />

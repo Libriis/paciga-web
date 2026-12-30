@@ -91,7 +91,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
             <a class="roz-row" href={`/parte/${p.slug}`} data-reveal>
               {/* fotka zosnulého (od 30. 8. 2026), bez fotky iniciály ako na kartách */}
               <span class="roz-foto" aria-hidden="true">{p.foto_url
-                ? <Foto src={p.foto_url} widths={[220]} sizes="52px" />
+                ? <Foto src={p.foto_url} widths={[110, 220]} sizes="56px" />
                 : <span>{inicialky(p.meno)}</span>}</span>
               <span class="roz-den">{denLabel(p.rozlucka_datum!, dnes)}</span>
               <span class="roz-kedy">{fmtDenMesiac(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}</span>
@@ -112,7 +112,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
       <div id="parte-list">
       {viditelne.map((skupina) => (
         <Fragment>
-          <div class="memoriam-month" data-reveal>{skupina.label}</div>
+          <h2 class="memoriam-month" data-reveal>{skupina.label}</h2>
           <div class="memoriam-grid" data-mesiac={skupina.kluc}>
             {skupina.items.map((p) => <ParteKarta p={p} dnes={dnes} />)}
           </div>

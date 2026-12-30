@@ -29,7 +29,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex');
   )}
   {nove.map((skupina) => (
     <Fragment>
-      <div class="memoriam-month">{skupina.label}</div>
+      <h2 class="memoriam-month">{skupina.label}</h2>
       <div class="memoriam-grid" data-mesiac={skupina.kluc}>
         {skupina.items.map((p) => <ParteKarta p={p} dnes={dnes} />)}
       </div>

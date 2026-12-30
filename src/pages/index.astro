@@ -309,13 +309,13 @@ const ogDescription = "Dôstojná rozlúčka za každých okolností. NON STOP p
         <span class="rev-badge">Recenzie</span>
         <h2 data-textreveal>Slová rodín, ktoré sme sprevádzali.</h2>
         <p data-reveal>Všetky pochádzajú z nášho profilu na Google.</p>
-        <a class="rev-rating" data-reveal href={GOOGLE_PROFIL} target="_blank" rel="noopener" aria-label={`Hodnotenie ${GOOGLE_HODNOTENIE.toFixed(1).replace('.', ',')} z 5 na Google`}>
+        <a class="rev-rating" data-reveal href={GOOGLE_PROFIL} target="_blank" rel="noopener">
           <span class="rev-stars" style={`--fill:${(GOOGLE_HODNOTENIE / 5) * 100}%`} aria-hidden="true">
             <span class="rev-stars-bg">★★★★★</span>
             <span class="rev-stars-fg">★★★★★</span>
           </span>
-          <b>{GOOGLE_HODNOTENIE.toFixed(1).replace('.', ',')}</b>
-          <i>na Google</i>
+          <b><span class="len-citacka">Hodnotenie </span>{GOOGLE_HODNOTENIE.toFixed(1).replace('.', ',')}</b>{' '}
+          <i>na Google<span class="len-citacka">, z 5 hviezdičiek</span></i>
         </a>
       </div>
 

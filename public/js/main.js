@@ -310,6 +310,64 @@
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('js');
 
+  /* ---------- príprava animácií po kúskoch (audit 30. 12. 2026) ----------
+     Všetky scroll animácie sa predtým pripravili v jednom kuse a slabší
+     telefón na ten čas zamrzol. Prvky v prvej obrazovke sa pripravia hneď,
+     aby neblikli. Ostatné idú do radu po dávkach do 12 ms. Poradie v rade je
+     poradie v kóde, lebo na ňom závisia pinované sekcie nižšie.
+     Keď stránka začína nižšie (kotva, návrat späť) alebo človek začne
+     posúvať skôr, zvyšok radu sa dobehne naraz. */
+  var rad = [], naraz = !!location.hash || window.pageYOffset > 0, radBezi = false;
+  function neskor(fn) { if (naraz) fn(); else rad.push(fn); }
+  function poKusoch(selektor, fn) {
+    var prvky = gsap.utils.toArray(selektor), h = window.innerHeight;
+    var vidno = prvky.map(function (el) { return el.getBoundingClientRect().top < h; });
+    prvky.forEach(function (el, i) { if (vidno[i]) fn(el); else neskor(function () { fn(el); }); });
+  }
+  /* Karty v #parte-list majú content-visibility: auto, takže ich výška je len
+     odhad, kým sa nevykreslia. Pozície ScrollTriggera pod nimi potom vyšli až
+     za koniec stránky a text aj tlačidlo s číslom ostali neviditeľné. Prvky
+     v zozname a pod ním preto stráži IntersectionObserver. */
+  var parteList = document.getElementById('parte-list');
+  function podZoznamom(el) {
+    return !!(parteList && 'IntersectionObserver' in window && (parteList.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+  }
+  function odhal(el, ciele, vars) {
+    if (!podZoznamom(el)) {
+      vars.scrollTrigger = { trigger: el, start: 'top 88%', once: true };
+      gsap.from(ciele, vars);
+      return;
+    }
+    vars.paused = true;
+    var tw = gsap.from(ciele, vars);
+    /* Cieľové hodnoty načítať hneď. Pri play() by ich tlačidlo s CSS
+       transition na transform vrátilo zle a ostalo by o 30 px nižšie. */
+    tw.render(0, true, true);
+    new IntersectionObserver(function (entries, io) {
+      if (!entries.some(function (e) { return e.isIntersecting || e.boundingClientRect.top < 0; })) return;
+      io.disconnect();
+      tw.play();
+    }, { rootMargin: '0px 0px -12% 0px' }).observe(el);
+  }
+  function radHotovy() {
+    window.removeEventListener('scroll', dobehniRad);
+    /* pred udalosťou load netreba: vtedy prepočíta pozície ScrollTrigger sám */
+    if (document.readyState === 'complete') ScrollTrigger.refresh();
+  }
+  function dobehniRad() {
+    if (!radBezi) return;
+    radBezi = false; naraz = true;
+    while (rad.length) rad.shift()();
+    radHotovy();
+  }
+  function davkaRadu() {
+    if (!radBezi) return;
+    var t0 = performance.now();
+    while (rad.length && performance.now() - t0 < 12) rad.shift()();
+    if (rad.length) setTimeout(davkaRadu, 0);
+    else { radBezi = false; radHotovy(); }
+  }
+
   /* ---------- Lenis smooth scroll ---------- */
   lenis = new Lenis({
     duration: 1.35,
@@ -321,6 +379,7 @@
 
   /* eased anchor scrolling */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (a.classList.contains('skok')) return; /* preskok na obsah musí presunúť aj fokus */
     a.addEventListener('click', function (e) {
       var id = (a.getAttribute('href') || '').slice(1);
       var target = id && document.getElementById(id);
@@ -356,6 +415,13 @@
   });
 
   /* ---------- hero: char split + load intro + scroll-out parallax ---------- */
+  /* Pre čítačku ostáva celá veta v aria-label. Bez nej čítala „D ô s t o j n á“. */
+  var heroH1 = document.getElementById('hero-title');
+  if (heroH1) {
+    heroH1.setAttribute('aria-label', Array.prototype.map.call(heroH1.querySelectorAll('.h1-tema, .line'), function (x) {
+      return x.textContent.trim();
+    }).join(' '));
+  }
   document.querySelectorAll('#hero-title .line > span').forEach(function (sp) {
     var words = sp.textContent.split(' ');
     sp.textContent = '';
@@ -363,6 +429,7 @@
       if (wi) sp.appendChild(document.createTextNode(' '));
       var wspan = document.createElement('span');
       wspan.className = 'word';
+      wspan.setAttribute('aria-hidden', 'true');
       for (var i = 0; i < w.length; i++) {
         var s = document.createElement('span');
         s.className = 'ch';
@@ -427,18 +494,17 @@
     return spans;
   }
 
-  gsap.utils.toArray('[data-textreveal]').forEach(function (el) {
+  poKusoch('[data-textreveal]', function (el) {
     var words = splitRevealWords(el);
     if (!words.length) return;
-    gsap.from(words, {
+    odhal(el, words, {
       opacity: 0,
       y: 18,
       filter: 'blur(12px)',
       duration: 0.4,
       ease: 'power2.out',
       stagger: 0.05,
-      clearProps: 'filter,transform,opacity',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      clearProps: 'filter,transform,opacity'
     });
   });
 
@@ -492,17 +558,16 @@
   }
 
   /* ---------- generic reveals ---------- */
-  gsap.utils.toArray('[data-reveal]').forEach(function (el) {
-    gsap.from(el, {
+  poKusoch('[data-reveal]', function (el) {
+    odhal(el, el, {
       opacity: 0,
       y: 30,
       duration: 1.0,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      ease: 'power3.out'
     });
   });
 
-  gsap.utils.toArray('[data-line]').forEach(function (el) {
+  poKusoch('[data-line]', function (el) {
     gsap.from(el, {
       scaleX: 0,
       duration: 1.1,
@@ -519,7 +584,7 @@
   function fmtCount(n) {
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
-  gsap.utils.toArray('[data-count]').forEach(function (el) {
+  poKusoch('[data-count]', function (el) {
     var to = parseInt(el.getAttribute('data-count'), 10) || 0;
     var obj = { v: 0 };
     var trigger = { trigger: el, start: 'top 95%', once: true };
@@ -568,7 +633,7 @@
      Predloha je React s motion; tu to robí GSAP nad rozdeleným textom, bez
      hydratácie. Pri prefers-reduced-motion sa sem beh vôbec nedostane
      (skoršia vetva), takže nadpis ostane obyčajným textom. */
-  gsap.utils.toArray('[data-maskreveal]').forEach(function (el) {
+  poKusoch('[data-maskreveal]', function (el) {
     var words = el.textContent.trim().split(/\s+/);
     var targets = [];
     /* medzery medzi slovami nesie margin, nie text, takže rozdelený nadpis by
@@ -606,7 +671,7 @@
      kurzor po parte konkrétneho zosnulého je nevhodný; tie karty majú
      vlastnú rec — sviečku, ktorá sa rozhorí. */
   var glowCards = gsap.utils.toArray('.svc-card, .branch-card');
-  if (glowCards.length && window.matchMedia('(hover: hover)').matches) {
+  if (glowCards.length && window.matchMedia('(hover: hover)').matches) neskor(function () {
     var GLOW_INACTIVE = 0.55;  /* podiel polomeru karty, kde oblúk nesvieti */
     var GLOW_PROX = 64;        /* px okolo karty, kde sa už aktivuje */
     var glows = glowCards.map(function (el) {
@@ -660,7 +725,7 @@
     }, { passive: true });
     /* pri scrolle sa karty hýbu pod nehybným kurzorom — prepočítaj */
     window.addEventListener('scroll', glowSchedule, { passive: true });
-  }
+  });
 
   /* ---------- magnetické tlačidlá ---------- */
   document.querySelectorAll('.btn-gold, .nav-cta').forEach(function (btn) {
@@ -680,7 +745,7 @@
   /* ---------- desktop-only pinned scenes ---------- */
   var mm = gsap.matchMedia();
 
-  mm.add('(min-width: 901px)', function () {
+  neskor(function () { mm.add('(min-width: 901px)', function () {
 
     /* POZOR: pinované triggery vytvárame v poradí dokumentu (služby → kniha),
        inak ScrollTrigger zle započíta pin spacery predchádzajúcich sekcií. */
@@ -730,11 +795,13 @@
     });
 
     return function () {};
-  });
+  }); });
 
 
-  /* ---------- refresh after everything (fonts, video poster) settles ---------- */
-  window.addEventListener('load', function () {
-    ScrollTrigger.refresh();
-  });
+  /* ---------- spustenie radu ---------- */
+  if (rad.length) {
+    radBezi = true;
+    window.addEventListener('scroll', dobehniRad, { passive: true });
+    setTimeout(davkaRadu, 0);
+  } else radHotovy();
 })();

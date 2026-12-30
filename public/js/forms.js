@@ -92,6 +92,9 @@
         .then(function (res) {
           if (res.ok) {
             form.innerHTML = successHtml;
+            /* Formulár zmizol aj s fokusom. Fokus na poďakovanie, aby ho čítačka prečítala. */
+            var hotovo = form.querySelector('.form-success');
+            if (hotovo) { hotovo.tabIndex = -1; hotovo.focus(); }
             hlas(udalost, { slug: form.getAttribute('data-slug') });
             if (metaId) window.pgMeta.pixel('Lead', metaId);
           } else {

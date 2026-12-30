@@ -14,12 +14,16 @@
      nenasadzuje a vracia 404. Predgenerovaným stránkam hotový súbor
      neuškodí, výsledok je rovnaký WebP so srcset.
   2. astro:assets pre lokálne fotky, ktoré v mape ešte nie sú.
-  3. Obyčajný <img> pre externé URL (Supabase storage).
+  3. Fotka zo Supabase, ktorá sa načítava lenivo (karty, zoznamy):
+     zmenšené varianty z /foto/. Hlavná fotka stránky (loading="eager")
+     ostáva originál, aby nečakala na zmenšenie.
+  4. Obyčajný <img> pre ostatné externé URL.
 
   Varianty prekresli cez scripts/staticke-obrazky.mjs.
 */
 import { Image } from 'astro:assets';
 import { lokalnyObrazok, SIRKY_KARTA } from '../lib/images';
+import { maleVarianty } from '../lib/foto-male';
 import staticke from '../data/staticke-obrazky.json';
 
 interface Props {
@@ -57,6 +61,7 @@ const najvacsia = pouzitelne[pouzitelne.length - 1];
 const cesta = (w: number) => `/clanky/${hotova!.zaklad}-${w}.webp`;
 
 const lokalna = hotova ? null : lokalnyObrazok(src);
+const male = !hotova && !lokalna && src && loading === 'lazy' ? maleVarianty(src, widths) : null;
 ---
 {hotova
   ? <img
@@ -85,5 +90,5 @@ const lokalna = hotova ? null : lokalnyObrazok(src);
         {...zvysok}
       />
     : src
-      ? <img src={src} alt={alt} loading={loading} fetchpriority={fetchpriority} decoding="async" class={trieda} {...zvysok} />
+      ? <img src={male?.src ?? src} srcset={male?.srcset} sizes={male ? sizes : undefined} alt={alt} loading={loading} fetchpriority={fetchpriority} decoding="async" class={trieda} {...zvysok} />
       : null}

@@ -340,6 +340,13 @@ p, li, figcaption, dd { text-wrap: pretty; }
    aby Google videl názov služby, nie len slogan. */
 h1 > .h1-tema { display: block; line-height: 1.4; font-variation-settings: normal; max-width: none; }
 
+/* ---- pre čítačku a klávesnicu (audit 30. 12. 2026) ---- */
+.len-citacka { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skok { position: fixed; top: 12px; left: 12px; z-index: 10001; padding: 14px 20px; border-radius: 10px; background: #f5f5f5; color: #0c0d0f; font-size: 16px; font-weight: 600; transform: translateY(-200%); }
+.skok:focus { transform: none; }
+main:focus, .form-success:focus { outline: none; }
+.form-success { scroll-margin-top: 110px; }
+
 /* ---- shared atoms ---- */
 .eyebrow {
   font-size: 12px;
@@ -350,7 +357,7 @@ h1 > .h1-tema { display: block; line-height: 1.4; font-variation-settings: norma
   margin-bottom: 18px;
 }
 .micro-label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -562,7 +569,7 @@ h1 > .h1-tema { display: block; line-height: 1.4; font-variation-settings: norma
 }
 .mega-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 44px; padding: 30px 0 22px; }
 .mega-label {
-  display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted); padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line);
   transition: color 0.25s ease;
 }
@@ -571,7 +578,7 @@ h1 > .h1-tema { display: block; line-height: 1.4; font-variation-settings: norma
   display: flex; align-items: baseline; gap: 10px; padding: 6.5px 0;
   font-size: 14px; color: var(--muted); transition: color 0.25s ease, transform 0.3s ease;
 }
-.mega-link i { font-style: normal; font-size: 11px; color: rgb(var(--fg-rgb) / 0.35); font-variant-numeric: tabular-nums; }
+.mega-link i { font-style: normal; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* Číslo je v data-cislo, aby nebolo súčasťou textu odkazu („01Rakvy“). SEO, 11/2026. */
 .mega-link i::before { content: attr(data-cislo); }
 .branch-card h3 .branch-sluzba { display: block; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
@@ -806,7 +813,7 @@ picture { display: contents; }
 .stat-word {
   display: block;
   margin-top: 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -872,7 +879,7 @@ picture { display: contents; }
 .team-role {
   display: block;
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -959,7 +966,7 @@ picture { display: contents; }
 .team-pop-role {
   display: block;
   margin-top: 6px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -1869,7 +1876,7 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 /* ---- zdieľanie (variant C, 30. 7. 2026): parte aj články ----
    Ikony sú monochrómne hairline, žiadne firemné farby platforiem. */
 .zdielanie { padding: 30px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
-.zd-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-bottom: 8px; }
+.zd-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-bottom: 8px; }
 .zdielanie h2 { font-size: 22px; font-weight: 650; font-variation-settings: var(--wide); }
 .zd-sub { margin-top: 8px; color: var(--muted); font-size: 15px; max-width: 48ch; }
 .zd-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -1987,7 +1994,7 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 @keyframes pheroFlick { from { transform: scale(1); } to { transform: scale(1.14); } }
 .phero-wick { display: block; width: 1.5px; height: 7px; background: rgb(var(--fg-rgb) / 0.5); }
 .phero-body { display: block; width: 9px; height: 34px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #f5f5f5 0%, rgb(245 245 245 / 0.75) 100%); box-shadow: 0 1px 6px rgb(var(--scrim-rgb) / 0.5); }
-.phero-label { display: block; margin-top: 14px; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: color 0.3s ease; }
+.phero-label { display: block; margin-top: 14px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: color 0.3s ease; }
 .phero-candle:hover .phero-label { color: var(--text); }
 .phero.lit .phero-candle { cursor: default; }
 .phero-label .on { display: none; }
@@ -2004,7 +2011,7 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 .parte-content h1 { font-size: clamp(38px, 4.6vw, 68px); line-height: 1.08; font-weight: 640; font-variation-settings: var(--wide); letter-spacing: -0.01em; margin-bottom: 34px; }
 .parte-rows { border-top: 1px solid var(--line); margin-bottom: 44px; }
 .parte-row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.parte-row .label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.parte-row .label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 .parte-row .value { font-size: 16.5px; }
 .parte-verse { max-width: 46ch; margin-bottom: 52px; }
 .parte-verse p { font-size: 17.5px; line-height: 1.65; color: var(--muted); }
@@ -2013,13 +2020,13 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
 /* karty: rozlúčka, kondolencia */
 .parte-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 34px 30px; margin-bottom: 22px; transition: border-color 0.3s ease; }
 .parte-card:hover { border-color: rgb(var(--fg-rgb) / 0.4); }
-.parte-card-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--dim); margin-bottom: 18px; }
+.parte-card-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--dim); margin-bottom: 18px; }
 .parte-konala { color: var(--muted); font-size: 17px; margin-bottom: 6px; }
 .parte-when { font-size: clamp(22px, 2.4vw, 30px); font-weight: 640; font-variation-settings: var(--wide); line-height: 1.2; }
 .parte-card-rows { margin-top: 22px; border-top: 1px solid var(--line); }
 .parte-card-row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .parte-card-row:last-child { border-bottom: 0; }
-.parte-card-row .k { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.parte-card-row .k { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 .parte-card-row .v { font-size: 16px; }
 .parte-card-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .parte-pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; font-size: 13.5px; color: var(--muted); background: none; cursor: pointer; font-family: inherit; text-decoration: none; transition: border-color 0.3s ease, color 0.3s ease; }
@@ -2117,7 +2124,7 @@ main > section.news-hero { background-color: rgb(var(--fg-rgb) / 0.03); }
   mask-image: radial-gradient(farthest-side at top, white, transparent);
 }
 .rz-miesto > svg { width: 24px; height: 24px; color: rgb(var(--fg-rgb) / 0.75); }
-.rz-typ { display: block; margin-top: 40px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.rz-typ { display: block; margin-top: 40px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .rz-nazov { display: block; margin-top: 8px; font-size: 17.5px; line-height: 1.45; }
 .rz-mapa { position: relative; display: inline-block; margin-top: 0; padding: 11px 0; margin-bottom: -11px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s ease; }
 .rz-mapa:hover { color: var(--text); }
@@ -2208,7 +2215,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 .first-card.has-photo:hover .fc-photo { opacity: 0.5; transform: scale(1.05); }
 
 /* ---- Opustili nás: mesiace + rozlúčka na karte ---- */
-.memoriam-month { margin: 56px 0 26px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.memoriam-month { margin: 56px 0 26px; font-size: 13px; line-height: inherit; font-variation-settings: normal; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .memoriam-month:first-child { margin-top: 0; }
 .memoriam-rozlucka { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--dim); }/* ---- Aktuality: tagy a odkazy ---- */
 .news-go { display: inline-block; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--gold); transition: color 0.3s ease; }
@@ -2256,7 +2263,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 }
 .callbar.on { transform: none; }
 .callbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0; }
-.callbar-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.callbar-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .callbar-tel { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(18px, 2vw, 22px); font-weight: 680; font-variation-settings: var(--wide); color: var(--gold); transition: color 0.3s ease; }
 .callbar-tel:hover { color: var(--fg-strong); }
 @media (max-width: 560px) {
@@ -2629,7 +2636,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
   text-align: center;
   padding: 20px;
 }
-.photo-slot span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.photo-slot span { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 .photo-slot em { font-style: normal; font-size: 13.5px; line-height: 1.5; color: var(--muted); max-width: 32ch; }
 .ps-32 { aspect-ratio: 3 / 2; }
 
@@ -2917,7 +2924,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 .kam-viz-lead { color: var(--muted); font-size: clamp(15px, 1.4vw, 18px); margin-bottom: 30px; }
 .kam-fact { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
 .kam-fact:last-child { border-bottom: 1px solid var(--line); }
-.kam-fact-k { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); min-width: 104px; padding-top: 4px; font-weight: 600; }
+.kam-fact-k { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); min-width: 104px; padding-top: 4px; font-weight: 600; }
 .kam-fact-v { color: var(--muted); font-size: 15.5px; }
 .kam-fact-v strong { color: var(--text); font-weight: 640; }
 
@@ -2958,7 +2965,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 
 /* ---- vlastný nápis ---- */
 .kam-inscribe { margin-top: 32px; }
-.kam-inscribe label { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; font-weight: 600; }
+.kam-inscribe label { display: block; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; font-weight: 600; }
 .kam-inscribe input {
   width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
   color: var(--text); font-family: inherit; font-size: 16px; padding: 14px 22px;
@@ -3238,8 +3245,8 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
 }
 .katalog-chip:hover { color: var(--text); border-color: rgb(var(--fg-rgb) / 0.28); transform: translateY(-2px); }
 .katalog-chip.is-on { background: var(--fg-strong); border-color: transparent; color: var(--on-accent); }
-.katalog-pocet { font-size: 12px; opacity: 0.62; font-variant-numeric: tabular-nums; }
-.katalog-chip.is-on .katalog-pocet { opacity: 0.7; }
+.katalog-pocet { font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.katalog-chip.is-on .katalog-pocet { opacity: 0.85; }
 
 .katalog-grid { display: grid; gap: 18px; }
 .katalog-grid-rakvy { grid-template-columns: repeat(4, 1fr); }
@@ -3291,7 +3298,7 @@ a.first-card:hover .fc-go { opacity: 1; transform: none; }
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
-.katalog-cennik-hlavicka { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 650; }
+.katalog-cennik-hlavicka { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 650; }
 .katalog-cennik-riadok { font-size: 16px; color: var(--muted); }
 .katalog-cennik-cena { color: var(--text); font-weight: 640; font-variant-numeric: tabular-nums; }
 .katalog-cennik-pocet { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
