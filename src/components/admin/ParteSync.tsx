@@ -386,7 +386,7 @@ export function ParteSync() {
               return (
                 <div key={p.id} className={`bg-background p-4 ${daSaVybrat(st) ? '' : 'opacity-60'}`}>
                   <div className="flex flex-wrap items-center gap-4">
-                    <input id={policko} type="checkbox" className="size-4 shrink-0 accent-white"
+                    <input id={policko} type="checkbox" className="size-4 shrink-0 accent-white max-lg:size-5"
                       disabled={!daSaVybrat(st) || bezi}
                       checked={vybrane.has(p.id)} onChange={() => prepni(p.id)} />
                     {chceFotku(st) ? (
@@ -429,14 +429,14 @@ export function ParteSync() {
                   {/* Posúdenie fotky: zväčšená fotka a rozhodnutie. Ukáže sa po
                       kliknutí na fotku alebo po zaškrtnutí pohrebu. */}
                   {chceFotku(st) && f?.stav === 'ok' && (otvorena || vybrane.has(p.id)) && (
-                    <div className="mt-3 flex flex-wrap items-start gap-4 pl-24 text-[13px] text-muted-foreground">
+                    <div className="mt-3 flex flex-wrap items-start gap-4 pl-24 max-sm:pl-9 text-[13px] text-muted-foreground">
                       {otvorena && (
                         <img src={f.url} alt="Portrét z Moderného pohrebníctva"
                           className="max-h-80 max-w-full rounded-md border border-border object-contain" />
                       )}
                       <div>
-                        <label className="flex cursor-pointer items-start gap-2">
-                          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-white"
+                        <label className="flex cursor-pointer items-start gap-2 max-lg:min-h-11">
+                          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-white max-lg:size-5"
                             disabled={bezi}
                             checked={pouzitFotku.has(p.id)}
                             onChange={() => prepniFotku(p.id)} />
@@ -455,7 +455,7 @@ export function ParteSync() {
                     </div>
                   )}
                   {chceFotku(st) && f?.stav === 'nie' && vybrane.has(p.id) && (
-                    <p className="mt-2 pl-24 text-[13px] text-muted-foreground">{f.text} Fotku pridaj ručne.</p>
+                    <p className="mt-2 pl-24 max-sm:pl-9 text-[13px] text-muted-foreground">{f.text} Fotku pridaj ručne.</p>
                   )}
                 </div>
               );

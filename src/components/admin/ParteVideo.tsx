@@ -178,8 +178,8 @@ export function ParteVideo() {
               </Pole>
 
               <div className="md:col-span-2 border-t border-border pt-4">
-                <label className="flex cursor-pointer items-center gap-3 text-[14.5px]">
-                  <input type="checkbox" className="size-4 accent-white"
+                <label className="flex cursor-pointer items-center gap-3 text-[14.5px] max-lg:min-h-11">
+                  <input type="checkbox" className="size-4 accent-white max-lg:size-5"
                     checked={texty.poPohrebeZobraz} onChange={(e) => zmen('poPohrebeZobraz', e.target.checked)} />
                   Ukázať riadok o pohrebe
                 </label>
@@ -199,12 +199,12 @@ export function ParteVideo() {
               <div className="md:col-span-2 grid gap-4 border-t border-border pt-4 md:grid-cols-2">
                 {zdroje?.foto ? <>
                   <Pole popis={`Posun fotky: ${fotoY} %`}>
-                    <input type="range" min={0} max={100} value={fotoY} className="mt-3 w-full accent-white"
+                    <input type="range" min={0} max={100} value={fotoY} className="mt-3 w-full accent-white max-lg:mt-0 max-lg:h-11"
                       onChange={(e) => setFotoY(Number(e.target.value))} />
                     <span className="mt-1 block text-[12px] text-muted-foreground">Menej = vyššie v kruhu je hlava.</span>
                   </Pole>
                   <Pole popis={`Jas fotky: ${jas} %`}>
-                    <input type="range" min={70} max={140} value={jas} className="mt-3 w-full accent-white"
+                    <input type="range" min={70} max={140} value={jas} className="mt-3 w-full accent-white max-lg:mt-0 max-lg:h-11"
                       onChange={(e) => setJas(Number(e.target.value))} />
                     <span className="mt-1 block text-[12px] text-muted-foreground">Tmavú fotku zosvetli na 110 až 120 %.</span>
                   </Pole>

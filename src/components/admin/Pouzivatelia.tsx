@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import {
   Bunka, HlavaPanelu, HlavaStranky, Hlaska, Nacitavam, Pole, Prazdno,
-  Ramec, Stitok, Tlacidlo, Vstup,
+  Ramec, Stitok, Tlacidlo, Vstup, useKFormularu,
 } from './ui';
 import { getClient, mojProfil, SEKCIE } from '@/scripts/admin-core.js';
 
@@ -56,7 +56,11 @@ export function Pouzivatelia() {
     })().catch(() => setLudia([]));
   }, []);
 
+  const [otvorenie, setOtvorenie] = useState(0);
   const otvor = (u?: Clovek) => {
+    setOtvorenie((n) => n + 1);
+    // Ten istý človek je už otvorený: rozpísané zmeny ostávajú.
+    if (u && formular?.povodnyEmail === u.email) return;
     setHlaska('');
     setChyba(false);
     setFormular(u
@@ -120,6 +124,8 @@ export function Pouzivatelia() {
     await nacitaj();
   };
 
+  const kFormularu = useKFormularu(formular ? formular.povodnyEmail || 'novy' : null, otvorenie);
+
   const nazovSekcie = (k: string) => SEKCIE.find((s: Sekcia) => s.key === k)?.label ?? k;
 
   return (
@@ -148,6 +154,7 @@ export function Pouzivatelia() {
       </Ramec>
 
       {formular && (
+        <div ref={kFormularu} tabIndex={-1} className="scroll-mt-20 outline-none">
         <Ramec>
           <Bunka>
             <form onSubmit={uloz}>
@@ -155,7 +162,7 @@ export function Pouzivatelia() {
                 nadpis={formular.povodnyEmail ? `Úprava: ${formular.meno || formular.login}` : 'Nový používateľ'}
                 vpravo={
                   <button type="button" onClick={() => setFormular(null)} aria-label="Zavrieť"
-                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground">
+                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground max-lg:-mr-2 max-lg:-mt-2 max-lg:size-11 max-lg:shrink-0">
                     <X className="size-4" />
                   </button>
                 }
@@ -178,7 +185,7 @@ export function Pouzivatelia() {
                 </Pole>
               </div>
 
-              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.1em] max-lg:text-[12px] text-muted-foreground">
                 Čo uvidí po prihlásení
               </p>
               <div className={`mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 ${formular.hlavny ? 'pointer-events-none opacity-45' : ''}`}>
@@ -187,7 +194,7 @@ export function Pouzivatelia() {
                     className="flex cursor-pointer items-start gap-3 rounded-md border border-border p-3 transition-colors hover:border-foreground/25">
                     <input
                       type="checkbox"
-                      className="mt-0.5 size-4 shrink-0 accent-white"
+                      className="mt-0.5 size-4 shrink-0 accent-white max-lg:size-5"
                       checked={formular.hlavny || formular.sekcie.includes(s.key)}
                       onChange={() => prepniSekciu(s.key)}
                     />
@@ -199,8 +206,8 @@ export function Pouzivatelia() {
                 ))}
               </div>
 
-              <label className="mt-5 flex cursor-pointer items-center gap-3 text-[14.5px]">
-                <input type="checkbox" className="size-4 accent-white"
+              <label className="mt-5 flex cursor-pointer items-center gap-3 text-[14.5px] max-lg:min-h-11">
+                <input type="checkbox" className="size-4 accent-white max-lg:size-5"
                   checked={formular.hlavny} onChange={(e) => setFormular({ ...formular, hlavny: e.target.checked })} />
                 Hlavný správca
               </label>
@@ -216,6 +223,7 @@ export function Pouzivatelia() {
             </form>
           </Bunka>
         </Ramec>
+        </div>
       )}
 
       <Ramec>
@@ -247,7 +255,7 @@ export function Pouzivatelia() {
                           : <Stitok ton="skryte">bez prístupu</Stitok>}
                     </p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 max-sm:w-full max-sm:*:grow">
                     <Tlacidlo maly onClick={() => otvor(u)}>Upraviť</Tlacidlo>
                     {u.email !== ja?.email && (
                       <Tlacidlo maly variant="nebezpecne" onClick={() => odober(u)}>Odobrať</Tlacidlo>

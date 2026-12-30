@@ -11,6 +11,7 @@
   admin stránke číta súbor tak ako doteraz (f.foto.files[0]).
 */
 import { useEffect, useRef, useState } from 'react';
+import { Camera } from 'lucide-react';
 import staticke from '../../data/staticke-obrazky.json';
 
 type Zaznam = { zaklad: string; sirky: number[]; pomer: number };
@@ -42,6 +43,9 @@ interface Props {
   onOdstranit?: () => void;
   /** 'sirka' pre titulné fotky článkov, 'portret' pre fotku zosnulého v krúžku */
   tvar?: 'sirka' | 'portret';
+  /** Na dotykovom zariadení ukáže aj tlačidlo, ktoré otvorí rovno fotoaparát.
+      Výber zo súborov ho na niektorých telefónoch neponúka. */
+  fotoaparat?: boolean;
 }
 
 const kB = (b: number) => (b < 1024 * 1024 ? `${Math.round(b / 1024)} kB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
@@ -54,6 +58,7 @@ export default function FotoPole({
   obnovitEvent,
   onOdstranit,
   tvar = 'sirka',
+  fotoaparat = false,
 }: Props) {
   const [nahlad, setNahlad] = useState<string | null>(naNahlad(hodnota));
   const [subor, setSubor] = useState<File | null>(null);
@@ -128,6 +133,15 @@ export default function FotoPole({
     input.current.files = dt.files;
   }
 
+  function odfot() {
+    const i = input.current;
+    if (!i) return;
+    i.setAttribute('capture', 'environment');
+    i.click();
+    // Prehliadač si `capture` prečíta pri kliknutí; ďalší ťuk má ponúknuť galériu.
+    i.removeAttribute('capture');
+  }
+
   return (
     <div className={`fp fp-${tvar}`}>
       <div
@@ -168,8 +182,9 @@ export default function FotoPole({
               <circle cx="8.5" cy="8.5" r="1.5" />
               <path d="m21 15-5-5L5 21" />
             </svg>
-            <strong>Pretiahni sem fotku</strong>
-            <span>alebo klikni a vyber zo súborov</span>
+            <strong className="fp-mys">Pretiahni sem fotku</strong>
+            <span className="fp-mys">alebo klikni a vyber zo súborov</span>
+            <strong className="fp-dotyk">Vybrať fotku</strong>
             <span className="fp-popis">{popis}</span>
           </div>
         )}
@@ -204,6 +219,12 @@ export default function FotoPole({
         className="fp-input"
         onChange={(e) => prijmi(e.target.files?.[0])}
       />
+
+      {fotoaparat && (
+        <button type="button" className="fp-odfot" onClick={odfot}>
+          <Camera size={18} aria-hidden="true" /> Odfotiť
+        </button>
+      )}
 
       {tvar === 'portret' && nahlad && (
         <p className="fp-popis-pod">{subor ? `${subor.name} · ${kB(subor.size)}` : 'Uložená fotka'} · kliknutím vymeníš</p>

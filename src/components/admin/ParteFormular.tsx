@@ -166,7 +166,7 @@ export function ParteFormular() {
       <Ramec>
         <Bunka>
           <form ref={formRef} onSubmit={uloz}>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <Pole popis="Meno a priezvisko zosnulého" className="md:col-span-2">
                 <Vstup required maxLength={120} placeholder="napr. Anna Kičáková"
                   value={formular.meno}
@@ -179,7 +179,7 @@ export function ParteFormular() {
                     pohlavie: formular.id || pohlavieRucne ? formular.pohlavie : odhadniPohlavie(e.target.value),
                   })} />
               </Pole>
-              <Pole popis="Pohlavie">
+              <Pole popis="Pohlavie" skupina className="md:max-lg:col-span-2">
                 <Prepinac moznosti={[{ key: 'zena', label: 'žena' }, { key: 'muz', label: 'muž' }]}
                   hodnota={formular.pohlavie}
                   onZmena={(k) => { setPohlavieRucne(true); zmen('pohlavie', k); }} />
@@ -236,7 +236,7 @@ export function ParteFormular() {
               </Pole>
               {/* V treťom stĺpci, priamo pod miestom rozlúčky — obe miesta
                   obradu sú tak pod sebou (požiadavka klienta 31. 8. 2026). */}
-              <Pole popis="Miesto pohrebu (nepovinné)">
+              <Pole popis="Miesto pohrebu (nepovinné)" className="md:max-lg:col-span-2">
                 <Vstup maxLength={200} placeholder="napr. cintorín vo Veľkej"
                   value={formular.miesto_pohrebu} onChange={(e) => zmen('miesto_pohrebu', e.target.value)} />
                 <span className="mt-1 block text-[12px] text-muted-foreground">
@@ -245,6 +245,7 @@ export function ParteFormular() {
               </Pole>
               <PoleSamo
                 popis="Webová adresa parte"
+                className="md:max-lg:col-span-2"
                 napoveda={formular.id
                   ? 'Nemeň ju. Odkazy na už zverejnené parte by prestali fungovať.'
                   : 'Doplní sa sama z mena. Meň ju len pri dvoch rovnakých menách.'}
@@ -257,8 +258,8 @@ export function ParteFormular() {
                   value={formular.slug} onChange={(e) => zmen('slug', e.target.value)} />
               </PoleSamo>
 
-              <div className="md:col-span-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+              <div className="md:col-span-2 lg:col-span-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground max-lg:text-[12px]">
                   Fotografia zosnulého
                 </span>
                 <FotoPole
@@ -271,8 +272,8 @@ export function ParteFormular() {
               </div>
             </div>
 
-            <label className="mt-5 flex cursor-pointer items-center gap-3 text-[14.5px]">
-              <input type="checkbox" className="size-4 accent-white"
+            <label className="mt-5 flex cursor-pointer items-center gap-3 text-[14.5px] max-lg:min-h-11">
+              <input type="checkbox" className="size-4 accent-white max-lg:size-5"
                 checked={formular.published} onChange={(e) => zmen('published', e.target.checked)} />
               Zverejniť na webe
             </label>

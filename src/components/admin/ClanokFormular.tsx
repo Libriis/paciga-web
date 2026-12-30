@@ -218,7 +218,7 @@ export function ClanokFormular() {
               </Pole>
 
               <div className="md:col-span-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground max-lg:text-[12px]">
                   Titulná fotka
                 </span>
                 <FotoPole name="foto" hodnota={formular.foto_url}
@@ -234,14 +234,14 @@ export function ClanokFormular() {
             </div>
 
             <div className="mt-6">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground max-lg:text-[12px]">
                 Text článku
               </span>
               <EditorClanku name="telo" hodnota={formular.telo} />
             </div>
 
             <details className="mt-5">
-              <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+              <summary className="cursor-pointer text-[11px] max-lg:py-3.5 max-lg:text-[12px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                 Výzva na konci článku
               </summary>
               <p className="mb-3 mt-2 text-[12.5px] text-muted-foreground">

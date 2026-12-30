@@ -81,7 +81,7 @@ function KpiBunka({ titulok, hodnota, poznamka }: {
   return (
     <Bunka>
       <p className="text-[13px] text-muted-foreground">{titulok}</p>
-      <p className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
+      <p className="mt-2 text-[30px] max-sm:text-[24px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
       <p className="mt-3 min-h-4 text-[12.5px] text-muted-foreground">{poznamka || ''}</p>
     </Bunka>
   );
@@ -89,9 +89,9 @@ function KpiBunka({ titulok, hodnota, poznamka }: {
 
 function PruhovyRiadok({ popis, hodnota, podiel }: { popis: string; hodnota: string; podiel: number }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-40 shrink-0 truncate text-[13.5px]">{popis}</span>
-      <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary">
+    <div className="flex items-center gap-3 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1.5">
+      <span className="max-sm:min-w-0 max-sm:w-auto max-sm:flex-1 max-lg:whitespace-normal sm:max-lg:w-52 w-40 shrink-0 truncate text-[13.5px]">{popis}</span>
+      <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary max-sm:order-last max-sm:h-1.5 max-sm:basis-full">
         <span className="block h-full rounded-full"
           style={{ width: `${podiel}%`, background: 'rgba(245,245,245,0.75)' }} />
       </span>
@@ -193,7 +193,7 @@ export function Navstevnost() {
       ) : (
         <>
           <Ramec>
-            <Mriezka stlpce="sm:grid-cols-2 xl:grid-cols-4">
+            <Mriezka stlpce="max-sm:grid-cols-2 sm:grid-cols-2 xl:grid-cols-4">
               <KpiBunka titulok="Návštevy" hodnota={cislo(s.navstevy)}
                 poznamka={<Zmena teraz={Number(s.navstevy)} pred={Number(s.navstevy_pred)} />} />
               <KpiBunka titulok="Zobrazenia stránok" hodnota={cislo(s.zobrazenia)}
@@ -245,8 +245,8 @@ export function Navstevnost() {
                     <TableBody>
                       {data.stranky.map((r) => (
                         <TableRow key={r.cesta} className="border-border">
-                          <TableCell>
-                            <a href={r.cesta} target="_blank" rel="noopener" className="hover:underline">{r.cesta}</a>
+                          <TableCell className="max-lg:whitespace-normal max-lg:[overflow-wrap:anywhere]">
+                            <a href={r.cesta} target="_blank" rel="noopener" className="hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center">{r.cesta}</a>
                             <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-secondary">
                               <span className="block h-full rounded-full"
                                 style={{

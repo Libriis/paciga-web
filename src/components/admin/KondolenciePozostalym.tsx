@@ -167,7 +167,7 @@ export function KondolenciePozostalym() {
                       {adresy.length > 1 && (
                         <button type="button" aria-label="Odobrať adresu"
                           onClick={() => setAdresy(adresy.filter((_, j) => j !== i))}
-                          className="mt-1.5 grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground hover:text-foreground">
+                          className="mt-1.5 grid size-10 max-lg:size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:text-foreground">
                           <X className="size-4" />
                         </button>
                       )}

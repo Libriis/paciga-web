@@ -182,6 +182,8 @@ function Sidebar({
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
+          // Portál je v <body>, mimo ostrova: bez data-ui21 by menu nemalo farby a presvitalo by.
+          data-ui21
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"

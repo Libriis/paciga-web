@@ -15,7 +15,7 @@
 import { useEffect, useState } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
 import {
-  Bunka, HlavaStranky, Nacitavam, Prazdno, Ramec, Stitok, Tlacidlo, OdkazTlacidlo,
+  Bunka, HlavaStranky, Nacitavam, Prazdno, Ramec, Stitok, Tlacidlo, OdkazTlacidlo, MenuAkcii,
 } from './ui';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -43,15 +43,16 @@ function Karta({ nadpis, meta, akcie, citat, stlmene = false }: {
   nadpis: string; meta: React.ReactNode; akcie: React.ReactNode; citat: string; stlmene?: boolean;
 }) {
   return (
-    <div className={`bg-background p-5 ${stlmene ? 'opacity-60' : ''}`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    // Na telefóne sa najprv číta odkaz a až pod ním sú tlačidlá.
+    <div className={`bg-background p-5 max-sm:flex max-sm:flex-col max-sm:p-4 ${stlmene ? 'opacity-60' : ''}`}>
+      <div className="flex flex-wrap items-start justify-between gap-3 max-sm:contents">
         <div>
           <p className="text-[14.5px] font-semibold">{nadpis}</p>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">{meta}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground max-lg:gap-x-3 max-lg:text-[13.5px]">{meta}</p>
         </div>
-        <div className="flex flex-wrap gap-2">{akcie}</div>
+        <div className="flex flex-wrap gap-2 max-sm:order-last max-sm:mt-4 max-sm:*:grow">{akcie}</div>
       </div>
-      <blockquote className="mt-3 border-l-2 border-border pl-3 text-[14px] leading-relaxed text-muted-foreground">
+      <blockquote className="mt-3 border-l-2 border-border pl-3 text-[14px] leading-relaxed text-muted-foreground max-sm:text-[15px] max-sm:text-foreground/85 [overflow-wrap:anywhere]">
         {citat}
       </blockquote>
     </div>
@@ -209,7 +210,7 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
             ) : (
               <div className="grid grid-cols-1 gap-px bg-border">
                 {parte.map((p) => (
-                  <div key={p.id} className="flex flex-wrap items-center gap-4 bg-background p-4">
+                  <div key={p.id} className="flex flex-wrap items-center gap-4 bg-background p-4 max-md:gap-3">
                     {p.foto_url
                       ? <img src={p.foto_url} alt="" className="size-11 shrink-0 rounded-full border border-border object-cover" />
                       : <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-[13px] font-semibold text-muted-foreground">
@@ -228,17 +229,28 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
                     </div>
                     {mozeFacebook && (
                       <label
-                        className="flex cursor-pointer items-center gap-2 text-[13px] text-muted-foreground"
+                        className="flex cursor-pointer items-center gap-2 text-[13px] text-muted-foreground max-lg:min-h-11 max-lg:gap-3 max-lg:text-[14px] max-md:-my-2 max-md:order-last max-md:w-full"
                         title={p.fb_publikovane_at ? `Označené ${fmtDT(p.fb_publikovane_at)}` : undefined}
                       >
                         <Checkbox
+                          className="max-lg:size-5"
                           checked={!!p.fb_publikovane}
                           onCheckedChange={(v) => prepniFacebook(p, v === true)}
                         />
                         Publikované na Facebooku
                       </label>
                     )}
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex w-full gap-2 md:hidden">
+                      <OdkazTlacidlo maly className="grow" href={`${FORMULAR_PARTE}?id=${p.id}`} aria-label={`Upraviť: ${p.meno}`}>Upraviť</OdkazTlacidlo>
+                      <OdkazTlacidlo maly className="grow" href={`/parte/${p.slug}`} target="_blank" rel="noopener" aria-label={`Zobraziť: ${p.meno}`}>Zobraziť</OdkazTlacidlo>
+                      <MenuAkcii nazov={p.meno} polozky={[
+                        { label: 'Video', href: `${VIDEO_PARTE}?id=${p.id}` },
+                        { label: 'Kondolencie rodine', href: `${KONDOLENCIE_RODINE}?id=${p.id}` },
+                        { label: p.published ? 'Skryť z webu' : 'Zverejniť na webe', onVyber: () => prepniZverejnenie(p) },
+                        { label: 'Vymazať', nebezpecne: true, onVyber: () => vymazParte(p) },
+                      ]} />
+                    </div>
+                    <div className="flex flex-wrap gap-2 max-md:hidden">
                       <OdkazTlacidlo maly href={`/parte/${p.slug}`} target="_blank" rel="noopener">Zobraziť</OdkazTlacidlo>
                       <OdkazTlacidlo maly href={`${FORMULAR_PARTE}?id=${p.id}`}>Upraviť</OdkazTlacidlo>
                       <OdkazTlacidlo maly href={`${VIDEO_PARTE}?id=${p.id}`}>Video</OdkazTlacidlo>
@@ -318,8 +330,8 @@ export function Web({ zobraz }: { zobraz: Sekcia }) {
                     meta={<>
                       <Stitok ton={d.precitane ? 'ticho' : 'ceka'}>{d.precitane ? 'vybavené' : 'nové'}</Stitok>
                       <span>{fmtDT(d.created_at)}</span>
-                      {d.telefon && <a href={`tel:${d.telefon}`} className="hover:text-foreground">{d.telefon}</a>}
-                      {d.email && <a href={`mailto:${d.email}`} className="hover:text-foreground">{d.email}</a>}
+                      {d.telefon && <a href={`tel:${d.telefon}`} className="hover:text-foreground max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:text-[15px] max-lg:font-semibold max-lg:text-foreground">{d.telefon}</a>}
+                      {d.email && <a href={`mailto:${d.email}`} className="hover:text-foreground max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:text-[14.5px] max-lg:text-foreground [overflow-wrap:anywhere]">{d.email}</a>}
                     </>}
                     akcie={<>
                       {mozeZakazky && (

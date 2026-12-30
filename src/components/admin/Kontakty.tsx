@@ -2,11 +2,11 @@
    Tabuľka v ráme, editačný panel nad ňou. Zoznam zákaziek pri kontakte
    odkazuje priamo na detail. */
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, X } from 'lucide-react';
+import { Plus, X, Phone } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import {
   Bunka, HlavaPanelu, HlavaStranky, Hladanie, Hlaska, Nacitavam, Pole, Prazdno,
-  Ramec, Textarea, Tlacidlo, Vstup,
+  Ramec, Textarea, Tlacidlo, Vstup, MenuAkcii, useKFormularu,
 } from './ui';
 import { getClient, stavLabel, uuid } from '@/scripts/admin-core.js';
 
@@ -92,6 +92,19 @@ export function Kontakty() {
     nacitaj();
   };
 
+  const [otvorenie, setOtvorenie] = useState(0);
+  const uprav = (k: Riadok) => {
+    setOtvorenie((n) => n + 1);
+    // Ten istý kontakt je už otvorený: rozpísané zmeny ostávajú.
+    if (formular?.id === k.id) return;
+    setFormular({
+      id: k.id, meno: k.meno || '', telefon: k.telefon || '', email: k.email || '',
+      adresa: k.adresa || '', poznamka: k.poznamka || '',
+    });
+    setHlaska('');
+  };
+  const kFormularu = useKFormularu(formular ? formular.id || 'novy' : null, otvorenie);
+
   return (
     <div className="flex flex-col gap-5">
       <HlavaStranky
@@ -105,6 +118,7 @@ export function Kontakty() {
       />
 
       {formular && (
+        <div ref={kFormularu} tabIndex={-1} className="scroll-mt-20 outline-none">
         <Ramec>
           <Bunka>
             <form onSubmit={uloz}>
@@ -112,7 +126,7 @@ export function Kontakty() {
                 nadpis={formular.id ? `Upraviť: ${formular.meno}` : 'Nový kontakt'}
                 vpravo={
                   <button type="button" onClick={() => setFormular(null)} aria-label="Zavrieť"
-                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground">
+                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground max-lg:-mr-2 max-lg:-mt-2 max-lg:size-11 max-lg:shrink-0">
                     <X className="size-4" />
                   </button>
                 }
@@ -142,6 +156,7 @@ export function Kontakty() {
             </form>
           </Bunka>
         </Ramec>
+        </div>
       )}
 
       <Hladanie hodnota={hladanie} onZmena={setHladanie} placeholder="Hľadať podľa mena, telefónu, e-mailu…" />
@@ -152,7 +167,36 @@ export function Kontakty() {
         ) : riadky.length === 0 ? (
           <Bunka><Prazdno text="Žiadne kontakty." /></Bunka>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <ul className="divide-y divide-border lg:hidden">
+            {riadky.map((k) => (
+              <li key={k.id} className={`p-4 ${k.id === oznaceny ? 'bg-secondary' : ''}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[15.5px] font-semibold leading-snug">{k.meno}</p>
+                    {k.adresa && <p className="mt-0.5 text-[13px] text-muted-foreground">{k.adresa}</p>}
+                    {k.poznamka && <p className="mt-0.5 text-[13px] text-muted-foreground">{k.poznamka}</p>}
+                  </div>
+                  <MenuAkcii nazov={k.meno} className="-mr-1 -mt-1" polozky={[
+                    { label: 'Upraviť', onVyber: () => uprav(k) },
+                    { label: 'Vymazať', nebezpecne: true, onVyber: () => vymaz(k) },
+                  ]} />
+                </div>
+                {(k.telefon || k.email) && (
+                  <div className="flex flex-wrap gap-x-5">
+                    {k.telefon && <a href={`tel:${k.telefon}`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tabular-nums"><Phone className="size-4 text-muted-foreground" />{k.telefon}</a>}
+                    {k.email && <a href={`mailto:${k.email}`} className="inline-flex min-h-11 min-w-0 items-center text-[14px] text-muted-foreground [overflow-wrap:anywhere]">{k.email}</a>}
+                  </div>
+                )}
+                {(zakazkyPodlaKontaktu[k.id] || []).map((z) => (
+                  <a key={z.id} href={`/admin/zakazka?id=${z.id}`} className="flex min-h-11 items-center text-[14px] text-muted-foreground underline decoration-border underline-offset-4">
+                    {z.cislo || 'zákazka'} · {z.zosnuly_meno || 'bez mena'} ({stavLabel(z.stav)})
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <div className="overflow-x-auto max-lg:hidden">
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
@@ -190,10 +234,7 @@ export function Kontakty() {
                     </TableCell>
                     <TableCell>
                       <span className="flex justify-end gap-2">
-                        <Tlacidlo maly onClick={() => { setFormular({
-                          id: k.id, meno: k.meno || '', telefon: k.telefon || '', email: k.email || '',
-                          adresa: k.adresa || '', poznamka: k.poznamka || '',
-                        }); setHlaska(''); }}>Upraviť</Tlacidlo>
+                        <Tlacidlo maly onClick={() => uprav(k)}>Upraviť</Tlacidlo>
                         <Tlacidlo maly variant="nebezpecne" onClick={() => vymaz(k)}>Vymazať</Tlacidlo>
                       </span>
                     </TableCell>
@@ -202,6 +243,7 @@ export function Kontakty() {
               </TableBody>
             </Table>
           </div>
+          </>
         )}
       </Ramec>
     </div>

@@ -42,7 +42,7 @@ const polozka = {
 };
 
 const TRIEDA_VSTUPU =
-  'mt-1.5 block h-11 w-full rounded-md border border-border bg-background px-3 text-[15px] text-foreground outline-none [color-scheme:dark] placeholder:text-muted-foreground/70 focus:border-foreground/30 disabled:opacity-60';
+  'mt-1.5 block h-11 w-full rounded-md border border-border bg-background px-3 text-[15px] max-lg:text-[16px] text-foreground outline-none [color-scheme:dark] placeholder:text-muted-foreground/70 focus:border-foreground/30 disabled:opacity-60';
 
 export function Prihlasenie({ fotoSrc, fotoAlt }: Props) {
   const [meno, setMeno] = useState('');
@@ -82,7 +82,7 @@ export function Prihlasenie({ fotoSrc, fotoAlt }: Props) {
       {/* Ľavý panel: formulár */}
       <div className="flex w-full flex-col justify-center px-6 py-14 sm:px-10 md:w-1/2 lg:px-16">
         <motion.div variants={obal} initial="hidden" animate="visible" className="mx-auto flex w-full max-w-md flex-col gap-6">
-          <motion.a variants={polozka} href="/" className="flex w-fit items-center gap-2.5">
+          <motion.a variants={polozka} href="/" className="flex w-fit items-center gap-2.5 max-lg:min-h-11">
             <span className="grid size-8 place-items-center rounded-[6px] bg-primary text-[14px] font-bold text-primary-foreground">P</span>
             <span className="text-[16px] font-semibold tracking-tight">Paciga</span>
           </motion.a>

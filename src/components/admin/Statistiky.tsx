@@ -28,9 +28,9 @@ function PruhovyRiadok({ popis, hodnota, podiel, farba = 'rgba(245,245,245,0.75)
   popis: React.ReactNode; hodnota: string; podiel: number; farba?: string;
 }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-36 shrink-0 truncate text-[13.5px]">{popis}</span>
-      <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary">
+    <div className="flex items-center gap-3 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1.5">
+      <span className="max-sm:min-w-0 max-sm:w-auto max-sm:flex-1 max-lg:whitespace-normal sm:max-lg:w-52 w-36 shrink-0 truncate text-[13.5px]">{popis}</span>
+      <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary max-sm:order-last max-sm:h-1.5 max-sm:basis-full">
         <span className="block h-full rounded-full" style={{ width: `${podiel}%`, background: farba }} />
       </span>
       <span className="w-20 shrink-0 text-right text-[12.5px] tabular-nums text-muted-foreground">{hodnota}</span>
@@ -42,7 +42,7 @@ function KpiBunka({ titulok, hodnota, poznamka }: { titulok: string; hodnota: st
   return (
     <Bunka>
       <p className="text-[13px] text-muted-foreground">{titulok}</p>
-      <p className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
+      <p className="mt-2 text-[30px] max-sm:text-[24px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
       <p className="mt-3 min-h-4 text-[12.5px] text-muted-foreground">{poznamka || ''}</p>
     </Bunka>
   );
@@ -199,7 +199,7 @@ export function Statistiky() {
       </div>
 
       <Ramec>
-        <Mriezka stlpce="sm:grid-cols-2 xl:grid-cols-4">
+        <Mriezka stlpce="max-sm:grid-cols-2 sm:grid-cols-2 xl:grid-cols-4">
           <KpiBunka titulok="Pohrebov za obdobie" hodnota={String(data.vybrane.length)}
             poznamka={data.vybrane.length ? `Ø ${(data.vybrane.length / Math.max(1, mesiace.length)).toFixed(1)} mesačne` : ''} />
           <KpiBunka titulok="Tržby za obdobie" hodnota={fmtEUR(data.trzby)}
@@ -255,7 +255,35 @@ export function Statistiky() {
         <Mriezka stlpce="lg:grid-cols-2" horna>
           <Bunka>
             <HlavaPanelu nadpis="Porovnanie pobočiek" popis="Za zvolené obdobie, bez ohľadu na filter pobočky." />
-            <div className="overflow-x-auto">
+            <ul className="flex flex-col gap-5 sm:hidden">
+              {data.porovnanie.map((r) => (
+                <li key={r.pob}>
+                  <p className="flex items-center gap-2 text-[14.5px] font-semibold">
+                    <span className="size-2 rounded-full" style={{ background: POBOCKY_FARBY[r.pob] }} />
+                    {r.pob}
+                  </p>
+                  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-secondary">
+                    <span className="block h-full rounded-full"
+                      style={{ width: `${Math.round((r.pocet / maxPocet) * 100)}%`, background: POBOCKY_FARBY[r.pob] }} />
+                  </span>
+                  <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[13.5px]">
+                    {[
+                      ['Pohreby', String(r.pocet)],
+                      ['Tržby', fmtEUR(r.trzby)],
+                      ['Kremácie', r.kremPct === null ? '—' : r.kremPct + ' %'],
+                      ['Ø zákazka', r.priemer ? fmtEUR(r.priemer) : '—'],
+                      ['Ø dní', r.dni ?? '—'],
+                    ].map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-2">
+                        <dt className="text-muted-foreground">{k}</dt>
+                        <dd className="tabular-nums">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="overflow-x-auto max-sm:hidden">
               <Table>
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
@@ -340,7 +368,7 @@ export function Statistiky() {
       </Ramec>
 
       <Ramec>
-        <Mriezka stlpce="sm:grid-cols-2 xl:grid-cols-4">
+        <Mriezka stlpce="max-sm:grid-cols-2 sm:grid-cols-2 xl:grid-cols-4">
           <KpiBunka titulok="Zapálených sviečok spolu" hodnota={String(sviecky)} />
           <KpiBunka titulok="Zverejnených kondolencií" hodnota={String(kondolencie.filter((k) => k.schvalene).length)} />
           <KpiBunka titulok="Dopytov z formulára" hodnota={String(dopyty.length)} />
@@ -357,7 +385,7 @@ export function Statistiky() {
                 {topParte.map((x) => (
                   <PruhovyRiadok
                     key={x.id}
-                    popis={<a href={`/parte/${x.slug}`} target="_blank" rel="noopener" className="hover:underline">{x.meno}</a>}
+                    popis={<a href={`/parte/${x.slug}`} target="_blank" rel="noopener" className="hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">{x.meno}</a>}
                     hodnota={String(x.sviecky || 0)}
                     podiel={Math.round(((x.sviecky || 0) / maxSviecok) * 100)}
                   />

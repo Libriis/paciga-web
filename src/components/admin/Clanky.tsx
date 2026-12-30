@@ -138,7 +138,7 @@ export function Clanky() {
                       <span>{blokov} {blokov === 1 ? 'blok' : blokov < 5 ? 'bloky' : 'blokov'}</span>
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:grow">
                     <OdkazTlacidlo maly href={`/aktuality/${c.slug}`} target="_blank" rel="noopener">Zobraziť</OdkazTlacidlo>
                     <OdkazTlacidlo maly href={`${FORMULAR}?id=${c.id}`}>Upraviť</OdkazTlacidlo>
                     <Tlacidlo maly variant="nebezpecne" onClick={() => zmaz(c)}>Zmazať</Tlacidlo>

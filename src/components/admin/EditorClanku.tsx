@@ -122,7 +122,7 @@ export default function EditorClanku({ name, hodnota = '', riadky = 18 }: Props)
           <div className="ed-nahlad-hlava">Takto to uvidí čitateľ</div>
           <div className="ed-nahlad-telo">
             {bloky.length === 0 ? (
-              <p className="ed-prazdno">Zatiaľ prázdne. Začni písať vľavo.</p>
+              <p className="ed-prazdno">Zatiaľ prázdne. Začni písať<span className="max-[900px]:hidden"> vľavo</span>.</p>
             ) : (
               bloky.map((b, i) =>
                 b.typ === 'h' ? <h3 key={i}>{b.text}</h3>

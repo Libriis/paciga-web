@@ -157,24 +157,24 @@ export function Zakazky() {
                 popis="Číslo zákazky sa doplní samo. Zvyšok sa dá dopísať v detaile."
                 vpravo={
                   <button type="button" onClick={() => setOtvorenyFormular(false)} aria-label="Zavrieť"
-                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground">
+                    className="grid size-8 place-items-center rounded-md text-muted-foreground hover:text-foreground max-lg:-mr-2 max-lg:-mt-2 max-lg:size-11 max-lg:shrink-0">
                     <X className="size-4" />
                   </button>
                 }
               />
 
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <Pole popis="Meno a priezvisko zosnulého" className="md:col-span-2">
                   <Vstup required maxLength={120} placeholder="napr. Ján Novák"
                     value={formular.zosnuly_meno} onChange={(e) => zmen('zosnuly_meno', e.target.value)} />
                 </Pole>
-                <div className="flex flex-wrap items-end gap-4">
-                  <Pole popis="Pohlavie">
+                <div className="flex flex-wrap items-end gap-4 md:max-lg:col-span-2">
+                  <Pole popis="Pohlavie" skupina>
                     <Prepinac
                       moznosti={[{ key: 'zena', label: 'žena' }, { key: 'muz', label: 'muž' }]}
                       hodnota={formular.zosnuly_pohlavie} onZmena={(k) => zmen('zosnuly_pohlavie', k)} />
                   </Pole>
-                  <Pole popis="Typ">
+                  <Pole popis="Typ" skupina>
                     <Prepinac
                       moznosti={TYPY_POHREBU.map((t: { key: string; label: string }) => ({ key: t.key, label: t.label.toLowerCase() }))}
                       hodnota={formular.typ} onZmena={(k) => zmen('typ', k)} />
@@ -215,7 +215,7 @@ export function Zakazky() {
                     ))}
                   </Vyber>
                 </Pole>
-                <Pole popis="Vzťah k zosnulému">
+                <Pole popis="Vzťah k zosnulému" className="md:max-lg:col-span-2">
                   <Vstup maxLength={60} placeholder="napr. dcéra" value={formular.vztah} onChange={(e) => zmen('vztah', e.target.value)} />
                 </Pole>
 
@@ -227,11 +227,11 @@ export function Zakazky() {
                     <Pole popis="Telefón nového kontaktu">
                       <Vstup type="tel" maxLength={40} value={formular.kontakt_telefon} onChange={(e) => zmen('kontakt_telefon', e.target.value)} />
                     </Pole>
-                    <div className="hidden md:block" />
+                    <div className="hidden lg:block" />
                   </>
                 )}
 
-                <Pole popis="Poznámka" className="md:col-span-3">
+                <Pole popis="Poznámka" className="md:col-span-2 lg:col-span-3">
                   <Textarea rows={2} maxLength={2000} value={formular.poznamka} onChange={(e) => zmen('poznamka', e.target.value)} />
                 </Pole>
               </div>
@@ -265,7 +265,40 @@ export function Zakazky() {
         ) : riadky.length === 0 ? (
           <Bunka><Prazdno text="Žiadne zákazky v tomto pohľade." /></Bunka>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* Na telefóne a tablete by z tabuľky ostalo vidieť len meno.
+              Karta je celá jeden odkaz a nesie aj termín, stav a kroky. */}
+          <ul className="divide-y divide-border lg:hidden">
+            {riadky.slice(0, 60).map((z) => {
+              const uk = ukony[z.id] || [];
+              const termin = najblizsiTermin(z);
+              return (
+                <li key={z.id}>
+                  <a href={`/admin/zakazka?id=${z.id}`} className="block p-4 transition-colors active:bg-secondary">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="min-w-0 text-[15.5px] font-semibold leading-snug">{z.zosnuly_meno || 'Bez mena'}</span>
+                      <StavZnacka stav={z.stav} label={stavLabel(z.stav)} />
+                    </span>
+                    <span className="mt-0.5 block text-[13px] text-muted-foreground">
+                      {[z.cislo, z.datum_umrtia ? `† ${fmtD(z.datum_umrtia)}` : null, typLabel(z.typ), z.pobocka, kontaktyPodlaId[z.objednavatel_id]?.meno]
+                        .filter(Boolean).join(' · ')}
+                    </span>
+                    {termin && (
+                      <span className="mt-2 block text-[14px]">
+                        <span className="text-muted-foreground">{termin[1]}</span>{' '}
+                        <span className="font-medium">{fmtTermin(termin[0])}</span>
+                      </span>
+                    )}
+                    <span className="mt-2 flex items-center justify-between gap-4">
+                      <span className="w-40"><Postup hotovo={uk.filter((u) => u.hotovo).length} celkom={uk.length} /></span>
+                      {z.suma ? <span className="text-[14px] tabular-nums">{fmtEUR(z.suma)}</span> : null}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="overflow-x-auto max-lg:hidden">
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
@@ -313,6 +346,7 @@ export function Zakazky() {
               </TableBody>
             </Table>
           </div>
+          </>
         )}
       </Ramec>
 

@@ -15,6 +15,7 @@ import {
 import {
   getClient, fmtD, fmtEUR, STAVY, AKTIVNE_STAVY, POBOCKY, POBOCKY_FARBY, MESIACE_KRATKE,
 } from '@/scripts/admin-core.js';
+import { Chipy } from './ui';
 
 type Zakazka = Record<string, any>;
 
@@ -35,7 +36,7 @@ const minulyMesiac = mesiacKlic(new Date(dnes.getFullYear(), dnes.getMonth() - 1
 /* ---------- malé stavebné diely mriežky ---------- */
 
 function Bunka({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`bg-background p-5 ${className}`}>{children}</div>;
+  return <div className={`bg-background p-5 max-sm:p-4 ${className}`}>{children}</div>;
 }
 
 function Kpi({ titulok, hodnota, delta, popisDelty }: {
@@ -45,8 +46,8 @@ function Kpi({ titulok, hodnota, delta, popisDelty }: {
   return (
     <Bunka>
       <p className="text-[13px] text-muted-foreground">{titulok}</p>
-      <p className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
-      <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+      <p className="mt-2 text-[30px] max-sm:text-[24px] font-semibold leading-none tracking-tight tabular-nums">{hodnota}</p>
+      <p className="mt-3 flex items-center gap-1.5 text-[12.5px] max-sm:flex-wrap text-muted-foreground">
         {delta == null ? (
           <span>{popisDelty}</span>
         ) : (
@@ -203,32 +204,24 @@ export function Dashboard() {
           <h1 className="text-xl font-semibold leading-tight tracking-tight">{pozdrav}</h1>
           <p className="mt-1 text-[14px] text-muted-foreground">Prehľad prevádzky k dnešnému dňu.</p>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {[null, ...POBOCKY].map((p) => (
-            <button
-              key={p ?? 'vsetky'}
-              type="button"
-              onClick={() => vyberPobocku(p as string | null)}
-              className={`h-8 rounded-md border px-3 text-[13px] transition-colors ${
-                pobocka === p
-                  ? 'border-transparent bg-primary font-semibold text-primary-foreground'
-                  : 'border-border text-muted-foreground hover:text-foreground'}`}
-            >
-              {p ?? 'Všetky pobočky'}
-            </button>
-          ))}
-        </div>
+        <Chipy
+          className="max-md:min-w-0 max-md:basis-[calc(100%+2rem)] sm:max-md:basis-[calc(100%+3rem)]"
+          polozky={[{ key: '', label: 'Všetky pobočky' }, ...POBOCKY.map((p: string) => ({ key: p, label: p }))]}
+          vybrany={pobocka ?? ''}
+          onVyber={(k) => vyberPobocku(k || null)}
+        />
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border">
-        <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 xl:grid-cols-4">
+      {/* Na telefóne idú grafy až na koniec: v teréne treba najprv termíny. */}
+      <div className="overflow-hidden rounded-lg border border-border max-lg:flex max-lg:flex-col">
+        <div className="grid grid-cols-2 gap-px bg-border xl:grid-cols-4">
           <Kpi titulok="Aktívne zákazky" hodnota={String(data.aktivne)} popisDelty="v riešení práve teraz" />
           <Kpi titulok="Udalosti dnes a zajtra" hodnota={String(data.dvaDni)} popisDelty="termíny z aktívnych zákaziek" />
           <Kpi titulok="Pohreby tento mesiac" hodnota={String(data.pohrebyMesiac)} delta={data.pohrebyDelta} popisDelty="oproti minulému mesiacu" />
           <Kpi titulok="Tržby tento mesiac" hodnota={fmtEUR(data.trzby)} delta={data.trzbyDelta} popisDelty="oproti minulému mesiacu" />
         </div>
 
-        <div className="grid grid-cols-1 gap-px border-t border-border bg-border lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-px border-t border-border bg-border max-lg:order-last lg:grid-cols-2">
           <Bunka>
             <HlavaPanelu
               nadpis="Pohreby po mesiacoch"
@@ -236,7 +229,7 @@ export function Dashboard() {
               odznak={data.trendMesiacov != null ? <Odznak hodnota={data.trendMesiacov} /> : undefined}
             />
             <ChartContainer config={konfigStlpce} className="h-[240px] w-full">
-              <BarChart data={data.mesiace} margin={{ top: 6, right: 6, left: -18, bottom: 0 }}>
+              <BarChart data={data.mesiace} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
                 <defs>
                   <linearGradient id="pacigaStlpec" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="rgba(245,245,245,0.78)" />
@@ -292,7 +285,23 @@ export function Dashboard() {
                 {zakazky === null ? 'Načítavam…' : 'Najbližších 7 dní bez naplánovaných udalostí.'}
               </p>
             ) : (
-              <Table>
+              <>
+              <ul className="-mb-2 divide-y divide-border lg:hidden">
+                {data.udalosti.filter((u) => u.t.slice(0, 10) <= doTyzdnaStr).slice(0, 8).map((u, i) => (
+                  <li key={`${u.z.id}-${u.typ}-${i}`}>
+                    <a href={`/admin/zakazka?id=${u.z.id}`} className="block py-3 active:bg-secondary">
+                      <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span className="text-[15px] font-medium">{u.z.zosnuly_meno || u.z.cislo || 'zákazka'}</span>
+                        <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums">{kedy(u.t)}</span>
+                      </span>
+                      <span className="mt-0.5 block text-[13px] text-muted-foreground">
+                        {[TYP_LABEL[u.typ], u.z.pobocka].filter(Boolean).join(' · ')}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="max-lg:hidden"><Table>
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="h-9 px-0 text-[12px] font-semibold uppercase tracking-wide">Zosnulý</TableHead>
@@ -314,7 +323,8 @@ export function Dashboard() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+              </Table></div>
+              </>
             )}
           </Bunka>
 
@@ -328,18 +338,18 @@ export function Dashboard() {
               </div>
             ) : (
               <div className="flex flex-col gap-2">
-                <a href="/admin/dopyty" className="flex items-center justify-between rounded-md border border-border px-3 py-2.5 transition-colors hover:border-foreground/25">
+                <a href="/admin/dopyty" className="flex items-center justify-between rounded-md border border-border px-3 py-2.5 max-lg:min-h-11 transition-colors hover:border-foreground/25">
                   <span className="flex items-center gap-2 text-[14px]"><Mail className="size-4 text-muted-foreground" /> Nevybavené dopyty</span>
                   <b className="tabular-nums">{data.nevybaveneDopyty.length}</b>
                 </a>
-                <a href="/admin/kondolencie" className="flex items-center justify-between rounded-md border border-border px-3 py-2.5 transition-colors hover:border-foreground/25">
+                <a href="/admin/kondolencie" className="flex items-center justify-between rounded-md border border-border px-3 py-2.5 max-lg:min-h-11 transition-colors hover:border-foreground/25">
                   <span className="flex items-center gap-2 text-[14px]"><MessageSquare className="size-4 text-muted-foreground" /> Kondolencie</span>
                   <b className="tabular-nums">{data.naSchvalenie.length}</b>
                 </a>
               </div>
             )}
             <div className="mt-4 border-t border-border pt-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Zákazky podľa stavu</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] max-lg:text-[12px] text-muted-foreground">Zákazky podľa stavu</p>
               <div className="mt-2 flex flex-col gap-1">
                 {STAVY.map((s: { key: string; label: string }) => (
                   <div key={s.key} className="flex items-center justify-between text-[13.5px]">
@@ -358,9 +368,9 @@ export function Dashboard() {
                 <Inbox className="size-4" /> Zatiaľ nič nové.
               </div>
             ) : (
-              <ul className="-mx-5 divide-y divide-border border-y border-border">
+              <ul className="-mx-5 divide-y max-sm:-mx-4 divide-border border-y border-border">
                 {data.aktivita.map((a, i) => (
-                  <li key={i} className="flex items-start gap-3 px-5 py-3">
+                  <li key={i} className="flex items-start gap-3 px-5 py-3 max-sm:px-4">
                     {a.typ === 'dopyt'
                       ? <Mail className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                       : <MessageSquare className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}

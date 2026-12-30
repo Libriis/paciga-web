@@ -152,7 +152,7 @@ export function ParteTlac() {
                     <p className="text-[14px] text-muted-foreground">† {fmtD(r.datum_umrtia)}, {r.pobocka}</p>
                     <p className="text-[14px] text-muted-foreground">{tlac(r)}, uložené {fmtDT(r.updated_at ?? r.created_at)}</p>
                   </div>
-                  <div className="flex flex-wrap gap-2">{akcie(r)}</div>
+                  <div className="flex flex-wrap gap-2 max-sm:*:grow">{akcie(r)}</div>
                 </li>
               ))}
             </ul>

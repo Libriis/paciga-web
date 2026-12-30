@@ -129,13 +129,13 @@ export function Vitals() {
       ) : (
         <>
           <Ramec>
-            <Mriezka stlpce="sm:grid-cols-2 xl:grid-cols-5">
+            <Mriezka stlpce="max-sm:grid-cols-2 sm:grid-cols-2 xl:grid-cols-5">
               {METRIKY.map((m) => {
                 const hodnoty = riadky.filter((r) => r.metrika === m.key).map((r) => r.hodnota);
                 const p75 = percentil(hodnoty, 0.75);
                 const h = hodnotenie(m, p75);
                 return (
-                  <Bunka key={m.key}>
+                  <Bunka key={m.key} className="max-lg:last:col-span-2">
                     <p className="text-[13px] text-muted-foreground">
                       {m.key} <span className="text-muted-foreground/70">p75</span>
                     </p>
@@ -169,8 +169,8 @@ export function Vitals() {
                     <TableBody>
                       {cesty.map((c) => (
                         <TableRow key={c.cesta} className="border-border">
-                          <TableCell>
-                            <a href={c.cesta} target="_blank" rel="noopener" className="hover:underline">{c.cesta}</a>
+                          <TableCell className="max-lg:sticky max-lg:left-0 max-lg:min-w-36 max-lg:whitespace-normal max-lg:bg-background max-lg:[overflow-wrap:anywhere]">
+                            <a href={c.cesta} target="_blank" rel="noopener" className="hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center">{c.cesta}</a>
                           </TableCell>
                           <TableCell className="text-right tabular-nums text-muted-foreground">{c.vzoriek}</TableCell>
                           {METRIKY.map((m) => (

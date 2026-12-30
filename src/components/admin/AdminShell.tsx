@@ -91,7 +91,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
       // Odznaky v menu: nevybavené dopyty a kondolencie čakajúce na schválenie.
       const sb = getClient();
       const [d, k] = await Promise.all([
-        sb.from('dopyty').select('id', { count: 'exact', head: true }).eq('vybavene', false),
+        sb.from('dopyty').select('id', { count: 'exact', head: true }).eq('precitane', false),
         sb.from('kondolencie').select('id', { count: 'exact', head: true }).eq('schvalene', false),
       ]);
       if (zivy) setCakajuce({ dopyty: d.count ?? 0, kondolencie: k.count ?? 0 });
@@ -116,7 +116,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
       <SidebarProvider>
         <Sidebar collapsible="icon" className="border-r border-sidebar-border">
           <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-4">
-            <a href="/admin" className="flex items-center gap-2.5 overflow-hidden">
+            <a href="/admin" className="flex items-center gap-2.5 overflow-hidden max-lg:h-11">
               <span className="grid size-7 shrink-0 place-items-center rounded-[5px] bg-primary text-[13px] font-bold text-primary-foreground">P</span>
               <span className="truncate text-[15px] font-semibold tracking-tight group-data-[collapsible=icon]:hidden">Paciga</span>
             </a>
@@ -133,7 +133,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
                 <SidebarGroupContent>
                   <a
                     href="/admin/zakazky?nova=1"
-                    className="flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-3 text-[13.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                    className="flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-3 max-lg:h-11 text-[13.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                   >
                     <Plus className="size-4 shrink-0" />
                     <span className="group-data-[collapsible=icon]:hidden">Nová zákazka</span>
@@ -154,20 +154,20 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
               if (!viditelne.length) return null;
               return (
                 <SidebarGroup key={skupina.nadpis} className="py-2">
-                  <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                  <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground max-lg:text-[12px]">
                     {skupina.nadpis}
                   </SidebarGroupLabel>
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {viditelne.map((p) => (
                         <SidebarMenuItem key={p.key}>
-                          <SidebarMenuButton asChild isActive={p.key === sekcia} tooltip={p.label}>
+                          <SidebarMenuButton asChild isActive={p.key === sekcia} tooltip={p.label} className="max-lg:h-11 max-lg:text-[15px]">
                             <a href={p.href}>
                               <p.ikona className="size-4" />
                               <span>{p.label}</span>
                             </a>
                           </SidebarMenuButton>
-                          {odznak(p.key) > 0 && <SidebarMenuBadge>{odznak(p.key)}</SidebarMenuBadge>}
+                          {odznak(p.key) > 0 && <SidebarMenuBadge className="max-lg:top-3!">{odznak(p.key)}</SidebarMenuBadge>}
                         </SidebarMenuItem>
                       ))}
                     </SidebarMenu>
@@ -178,19 +178,19 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
           </SidebarContent>
 
           <SidebarFooter className="gap-0 border-t border-sidebar-border p-0">
-            <div className="px-4 py-3 group-data-[collapsible=icon]:hidden">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Non stop linka</p>
-              <a href="tel:+421918620620" className="mt-1 flex items-center gap-2 text-[14px] font-semibold">
+            <div className="px-4 py-3 group-data-[collapsible=icon]:hidden max-lg:pb-1 max-lg:[@media(max-height:500px)]:hidden">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] max-lg:text-[12px] max-lg:tracking-[0.06em] text-muted-foreground">Non stop linka</p>
+              <a href="tel:+421918620620" className="mt-1 flex items-center gap-2 text-[14px] font-semibold max-lg:mt-0 max-lg:min-h-11 max-lg:text-[15px]">
                 <Phone className="size-3.5" /> 0918 620 620
               </a>
             </div>
             <Separator className="bg-sidebar-border" />
-            <div className="flex flex-col gap-0.5 p-2">
+            <div className="flex flex-col gap-0.5 p-2 max-lg:[@media(max-height:500px)]:flex-row group-data-[collapsible=icon]:flex-col!">
               <a
                 href="/"
                 target="_blank"
                 rel="noopener"
-                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors max-lg:min-h-11 max-lg:text-[14.5px] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <ExternalLink className="size-4 shrink-0" />
                 <span className="group-data-[collapsible=icon]:hidden">Zobraziť web</span>
@@ -198,7 +198,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
               <button
                 type="button"
                 onClick={odhlasit}
-                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors max-lg:min-h-11 max-lg:text-[14.5px] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <LogOut className="size-4 shrink-0" />
                 <span className="group-data-[collapsible=icon]:hidden">Odhlásiť</span>
@@ -210,7 +210,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
 
         <SidebarInset className="min-w-0 bg-background">
           <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-4">
-            <SidebarTrigger className="-ml-1 size-11 sm:size-7" />
+            <SidebarTrigger className="-ml-1 size-11 lg:size-7" />
             <Separator orientation="vertical" className="mr-1 h-4 bg-border" />
             <Breadcrumb>
               <BreadcrumbList>
@@ -228,7 +228,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
               <a
                 href={ODKAZY.dopyty}
                 aria-label="Čakajúce položky z webu"
-                className="relative grid size-11 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:text-foreground sm:size-8"
+                className="relative grid size-11 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:text-foreground lg:size-8"
               >
                 <Bell className="size-4" />
                 {cakajuce.dopyty + cakajuce.kondolencie > 0 && (
@@ -240,7 +240,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button type="button" aria-label="Účet">
-                    <Avatar className="size-11 border border-border sm:size-8">
+                    <Avatar className="size-11 border border-border lg:size-8">
                       <AvatarFallback className="bg-secondary text-[12px] font-semibold">{inicialy}</AvatarFallback>
                     </Avatar>
                   </button>
@@ -251,7 +251,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
                     <span className="block truncate text-xs text-muted-foreground">{profil?.email || ''}</span>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onSelect={odhlasit}>
+                  <DropdownMenuItem onSelect={odhlasit} className="max-lg:min-h-11">
                     <LogOut className="size-4" /> Odhlásiť
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -260,7 +260,7 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
           </header>
 
           {DEMO && (
-            <div className="border-b border-border bg-secondary px-6 py-2.5 text-[13px] text-muted-foreground">
+            <div className="border-b border-border bg-secondary px-6 py-2.5 max-sm:px-4 text-[13px] text-muted-foreground">
               <strong className="font-semibold text-foreground">DEMO režim.</strong>{' '}
               Supabase nie je pripojené. Zmeny sa ukladajú len v tomto prehliadači.
             </div>

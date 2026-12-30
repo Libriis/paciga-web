@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import FotoPole from './FotoPole';
 import {
   Bunka, HlavaPanelu, Hlaska, Mriezka, Nacitavam, Pole, Prepinac, Ramec,
-  Textarea, Tlacidlo, OdkazTlacidlo, Vstup, Vyber,
+  Textarea, Tlacidlo, OdkazTlacidlo, Vstup, Vyber, TRIEDA_ZASKRTNUTIA,
 } from './ui';
 import {
   getClient, fmtD, fmtDT, STAVY, POBOCKY, ZDROJE, TYPY_POHREBU,
@@ -46,7 +46,7 @@ function PanelFormular({ nadpis, popis, onUloz, children, tlacidlo = 'Uložiť' 
         <HlavaPanelu nadpis={nadpis} popis={popis} />
         <div className="grid gap-4 sm:grid-cols-2">{children}</div>
         <div className="mt-5">
-          <Tlacidlo type="submit" maly variant="plne" cakaj={uklada}>{tlacidlo}</Tlacidlo>
+          <Tlacidlo type="submit" maly variant="plne" cakaj={uklada} className="max-sm:w-full">{tlacidlo}</Tlacidlo>
         </div>
         <Hlaska text={hlaska} chyba={chyba} />
       </form>
@@ -251,7 +251,7 @@ export function Zakazka() {
 
   return (
     <div className="flex flex-col gap-5">
-      <a href="/admin/zakazky" className="flex w-fit items-center gap-1.5 text-[13.5px] text-muted-foreground hover:text-foreground">
+      <a href="/admin/zakazky" className="flex w-fit items-center gap-1.5 text-[13.5px] text-muted-foreground hover:text-foreground max-lg:-my-3 max-lg:min-h-11 max-lg:pr-3 max-lg:text-[14.5px]">
         <ArrowLeft className="size-4" /> Všetky zákazky
       </a>
 
@@ -263,7 +263,7 @@ export function Zakazka() {
               `založená ${fmtDT(z.created_at)}`].filter(Boolean).join(' · ')}
           </p>
         </div>
-        <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
+        <label className="flex items-center gap-2 text-[13px] text-muted-foreground max-sm:w-full">
           Stav
           <select
             value={z.stav}
@@ -272,7 +272,7 @@ export function Zakazka() {
               setZ({ ...z, stav });
               await getClient().from('zakazky').update({ stav }).eq('id', z.id);
             }}
-            className="h-9 rounded-md border border-border bg-background px-3 text-[13.5px] font-semibold text-foreground outline-none [color-scheme:dark] focus:border-foreground/30"
+            className="h-9 rounded-md border border-border bg-background px-3 text-[13.5px] max-lg:h-11 max-lg:text-[16px] max-sm:grow font-semibold text-foreground outline-none [color-scheme:dark] focus:border-foreground/30"
           >
             {STAVY.map((s: { key: string; label: string }) => <option key={s.key} value={s.key}>{s.label}</option>)}
           </select>
@@ -289,8 +289,8 @@ export function Zakazka() {
           <ul className="mt-4 divide-y divide-border">
             {ukony.map((u) => (
               <li key={u.id}>
-                <label className="flex cursor-pointer items-center gap-3 py-2.5 text-[14.5px]">
-                  <input type="checkbox" className="size-4 shrink-0 accent-white"
+                <label className="flex cursor-pointer items-center gap-3 py-2.5 text-[14.5px] max-lg:min-h-12 max-lg:text-[15px]">
+                  <input type="checkbox" className={TRIEDA_ZASKRTNUTIA}
                     checked={!!u.hotovo} onChange={() => prepniUkon(u)} />
                   <span className={u.hotovo ? 'text-muted-foreground line-through' : ''}>{u.nazov}</span>
                 </label>
@@ -316,7 +316,7 @@ export function Zakazka() {
               <Vstup required maxLength={120} value={zosnuly.zosnuly_meno}
                 onChange={(e) => setZosnuly({ ...zosnuly, zosnuly_meno: e.target.value })} />
             </Pole>
-            <Pole popis="Pohlavie" className="sm:col-span-2">
+            <Pole popis="Pohlavie" skupina className="sm:col-span-2">
               <Prepinac moznosti={[{ key: 'zena', label: 'žena' }, { key: 'muz', label: 'muž' }]}
                 hodnota={zosnuly.zosnuly_pohlavie}
                 onZmena={(k) => setZosnuly({ ...zosnuly, zosnuly_pohlavie: k })} />
@@ -352,10 +352,10 @@ export function Zakazka() {
               </Vyber>
             </Pole>
             {kontakt && (
-              <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground sm:col-span-2">
-                {kontakt.telefon && <a href={`tel:${kontakt.telefon}`} className="hover:text-foreground">{kontakt.telefon}</a>}
+              <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground max-lg:gap-x-5 max-lg:gap-y-0 max-lg:text-[14.5px] sm:col-span-2">
+                {kontakt.telefon && <a href={`tel:${kontakt.telefon}`} className="hover:text-foreground max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:font-semibold max-lg:text-foreground">{kontakt.telefon}</a>}
                 {kontakt.email && <span>{kontakt.email}</span>}
-                <a href={`/admin/kontakty?id=${kontakt.id}`} className="hover:text-foreground">detail kontaktu →</a>
+                <a href={`/admin/kontakty?id=${kontakt.id}`} className="hover:text-foreground max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">detail kontaktu →</a>
               </p>
             )}
             <Pole popis="Vzťah k zosnulému" className="sm:col-span-2">
@@ -374,7 +374,7 @@ export function Zakazka() {
               suma: parametre.suma ? Number(parametre.suma) : null,
             })}
           >
-            <Pole popis="Typ pohrebu" className="sm:col-span-2">
+            <Pole popis="Typ pohrebu" skupina className="sm:col-span-2">
               <Prepinac moznosti={TYPY_POHREBU.map((t: { key: string; label: string }) => ({ key: t.key, label: t.label.toLowerCase() }))}
                 hodnota={parametre.typ} onZmena={(k) => setParametre({ ...parametre, typ: k })} />
             </Pole>
@@ -431,21 +431,19 @@ export function Zakazka() {
         <Bunka>
           <HlavaPanelu nadpis="Dokumenty"
             popis="Odfoť alebo naskenuj doklady — uložia sa do súkromného úložiska k zákazke." />
-          <form ref={dokFormRef} onSubmit={nahrajDokument}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Pole popis="Typ dokladu">
-                <Vyber value={dokTyp} onChange={(e) => setDokTyp(e.target.value)}>
-                  {DOKUMENT_TYPY.map(([key, label]: [string, string]) => (
-                    <option key={key} value={key}>{label}</option>
-                  ))}
-                </Vyber>
-              </Pole>
-              <div className="flex items-end">
-                <Tlacidlo type="submit" variant="plne">Nahrať dokument</Tlacidlo>
-              </div>
+          <form ref={dokFormRef} onSubmit={nahrajDokument} className="grid gap-4 sm:grid-cols-2">
+            <Pole popis="Typ dokladu">
+              <Vyber value={dokTyp} onChange={(e) => setDokTyp(e.target.value)}>
+                {DOKUMENT_TYPY.map(([key, label]: [string, string]) => (
+                  <option key={key} value={key}>{label}</option>
+                ))}
+              </Vyber>
+            </Pole>
+            <div className="-mt-2 sm:col-span-2 sm:row-start-2">
+              <FotoPole key={dokKluc} name="subor" fotoaparat popis="Odfoť alebo naskenuj doklad. Zmenší sa sám." />
             </div>
-            <div className="mt-4">
-              <FotoPole key={dokKluc} name="subor" popis="Odfoť alebo naskenuj doklad. Zmenší sa sám." />
+            <div className="flex items-end sm:col-start-2 sm:row-start-1">
+              <Tlacidlo type="submit" variant="plne" className="max-sm:w-full">Nahrať dokument</Tlacidlo>
             </div>
           </form>
           <Hlaska text={dokStav} chyba={dokChyba} />
@@ -453,7 +451,7 @@ export function Zakazka() {
           {dokumenty.length === 0 ? (
             <p className="mt-4 text-[14px] text-muted-foreground">Zatiaľ žiadne dokumenty.</p>
           ) : (
-            <div className="mt-4 grid gap-3 sm:grid-cols-3 xl:grid-cols-5">
+            <div className="mt-4 grid gap-3 max-sm:grid-cols-2 sm:grid-cols-3 xl:grid-cols-5">
               {dokumenty.map(({ zaznam, url }) => (
                 <div key={zaznam.id} className="overflow-hidden rounded-md border border-border">
                   <a href={url} target="_blank" rel="noopener" className="block aspect-[3/4] bg-secondary">
@@ -461,7 +459,7 @@ export function Zakazka() {
                   </a>
                   <div className="p-2.5">
                     <p className="text-[12.5px] font-semibold">{dokumentTypLabel(zaznam.typ)}</p>
-                    <p className="text-[11.5px] text-muted-foreground">{fmtDT(zaznam.created_at)}</p>
+                    <p className="text-[11.5px] text-muted-foreground max-lg:text-[12px]">{fmtDT(zaznam.created_at)}</p>
                     <Tlacidlo maly variant="nebezpecne" className="mt-2 w-full"
                       onClick={() => vymazDokument(zaznam)}>Vymazať</Tlacidlo>
                   </div>
@@ -486,7 +484,7 @@ export function Zakazka() {
                   {parte.published ? 'Zverejnené na webe.' : 'Zatiaľ skryté — zverejniť ho vieš v sekcii Parte.'}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:grow">
                 <OdkazTlacidlo maly href={`/parte/${parte.slug}`} target="_blank" rel="noopener">Zobraziť parte</OdkazTlacidlo>
                 <OdkazTlacidlo maly href="/admin/parte">Upraviť v sekcii Parte</OdkazTlacidlo>
               </div>
