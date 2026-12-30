@@ -18,6 +18,9 @@ interface Props {
 
 const { items, eyebrow, heading = 'Časté otázky', note, open = 0 } = Astro.props;
 
+/* Telefónne číslo sa na mobile nesmie zalomiť v polovici. */
+const tel = (t: string) => t.replace(/(\d{4}) (\d{3}) (\d{3})/g, '$1\u00a0$2\u00a0$3');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -42,12 +45,12 @@ const jsonLd = {
           <span class="faq-q">{it.q}</span>
           <span class="faq-mark" aria-hidden="true"></span>
         </summary>
-        <div class="faq-a"><p>{it.a}</p></div>
+        <div class="faq-a"><p>{tel(it.a)}</p></div>
       </details>
     ))}
   </div>
 
-  {note && <p class="faq-note" data-reveal>{note}</p>}
+  {note && <p class="faq-note" data-reveal>{tel(note)}</p>}
 </div>
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

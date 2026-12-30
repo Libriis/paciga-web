@@ -94,7 +94,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
                 ? <Foto src={p.foto_url} widths={[220]} sizes="52px" />
                 : <span>{inicialky(p.meno)}</span>}</span>
               <span class="roz-den">{denLabel(p.rozlucka_datum!, dnes)}</span>
-              <span class="roz-kedy">{fmtDenMesiac(p.rozlucka_datum)} o {p.rozlucka_cas}</span>
+              <span class="roz-kedy">{fmtDenMesiac(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}</span>
               <span class="roz-kde">{p.rozlucka_miesto}</span>
               <span class="roz-meno">{p.meno}</span>
               <span class="roz-go" aria-hidden="true">→</span>
@@ -130,7 +130,7 @@ const description = 'Smútočné oznámenia pohrebnej služby Paciga. So spomien
 
       <p class="parte-empty" id="parte-empty" hidden>
         Podľa zadaného mena sme v zverejnených oznámeniach nič nenašli. Skúste zadať len priezvisko.
-        <strong>Starší archív oznámení</strong> vám radi poskytneme na ktorejkoľvek pobočke alebo na čísle 0903 596 364.
+        <strong>Starší archív oznámení</strong> vám radi poskytneme na ktorejkoľvek pobočke alebo na čísle 0903&nbsp;596&nbsp;364.
       </p>
 
       <p class="memorial-note" data-reveal>Smútočné oznámenia zverejňujeme so súhlasom pozostalých. Podrobnosti o rozlúčkach a starší archív oznámení vám radi poskytneme na ktorejkoľvek pobočke.</p>

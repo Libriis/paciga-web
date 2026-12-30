@@ -3640,3 +3640,117 @@ html[style*="--cookie-h"] .callbar-inner { flex-direction: row-reverse; justify-
 @media (max-width: 900px) {
   .footer-legal button { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ============================================================
+   MOBIL: rozloženie, stred a medzery (30. 12. 2026)
+   Audit všetkých 53 stránok pri 390 px. Počítač sa nemení.
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Odkaz vo vete ostáva vo vete. Výšku 44 px má len samostatný odkaz:
+     inline-flex ho vyhodil na vlastný riadok a bodka ostala sama. */
+  p .gold-link,
+  li .gold-link {
+    display: inline;
+    min-height: 0;
+    font-size: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--fg-rgb) / 0.35);
+    text-underline-offset: 4px;
+  }
+  main a[href^="tel:"] { white-space: nowrap; }
+
+  /* ---- rovnaké medzery sekcií ---- */
+  .sluzba-uvod:last-child { margin-bottom: 0; }
+  main > section.sluzba-pobocky + section.suvisiace { padding-top: 0 !important; }
+  .news-head { padding-top: 0; }
+  .kron-rail + .kron-item { padding-top: 0; }
+  .kron-item:last-of-type { padding-bottom: 0; }
+  main > section.contact-top { padding-top: 128px !important; }
+
+  /* ---- karta zosnulého: plameň má vzduch, akcie nie sú utopené ---- */
+  .memoriam-card { padding-bottom: 18px; }
+  .memoriam-candle { margin-top: 20px; }
+  .memoriam-links { margin-top: 8px; }
+
+  /* ---- parte ---- */
+  .zd-mobil { margin-bottom: 22px; }
+  .parte-when { text-wrap: wrap; }
+  .parte-back, .phero .phero-count, .pk-value, .rev-badge { font-size: 14px; }
+  .rz-mapa { font-size: 14.5px; }
+  .parte-pill { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; }
+  .katalog-pocet { font-size: 14px; }
+
+  /* ---- podčiarknutie hneď pod textom, nie pod 44 px plochou ---- */
+  .branch-tel-sm,
+  .contact-mail {
+    border-bottom: 0;
+    padding-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--fg-rgb) / 0.35);
+    text-underline-offset: 5px;
+  }
+  .branch-body .btn-line { margin-top: 18px; }
+  .branch-body > :last-child { margin-bottom: 0; }
+
+  /* Prázdna hláška formulára nezaberá miesto. Prvok ostáva v stránke,
+     aby ho čítačka vedela ohlásiť. */
+  .form-status:empty { margin-top: 0; min-height: 0; }
+
+  /* ---- text začína na tej istej hrane ako fotka a nadpis ---- */
+  .news-card-body { padding-left: 0; padding-right: 0; }
+  .faq-item > summary { padding-left: 0; padding-right: 0; }
+  .faq-a { padding-left: 0; }
+
+  .badge-pill,
+  .flotila-odznak { letter-spacing: 0.06em; }
+  .badge-pill { padding: 10px 14px; }
+
+  /* ozdobný otáznik ležal na telefóne cez text a okraj ho rezal */
+  .fs-q { display: none; }
+
+  /* ---- cesta späť namiesto omrvinky zalomenej do dvoch stĺpcov ---- */
+  .drobceky { margin-bottom: 6px; }
+  .drobceky span { display: none; }
+  .drobceky a { font-size: 14px; letter-spacing: 0.04em; text-transform: none; color: var(--text); }
+  .drobceky a::before { content: "\2190"; margin-right: 8px; }
+
+  /* ---- pätička ---- */
+  .footer-legal { gap: 0 22px; }
+}
+
+@media (max-width: 860px) {
+  /* recenzie na celú šírku textu */
+  .rev-col { flex: 1 1 auto; min-width: 0; max-width: 560px; }
+  .revcol-card { max-width: none; padding: 30px 26px; }
+
+  /* bodka na osi stojí pri roku, nie v polovici fotky */
+  .kron-dot { top: calc(clamp(30px, 4.6vh, 60px) + 20px); }
+  .kron-rail + .kron-item .kron-dot { top: 20px; }
+}
+
+@media (max-width: 800px) {
+  /* najbližšie rozlúčky: fotka vľavo, všetok text v jednom širokom stĺpci */
+  .roz-row { grid-template-columns: 56px minmax(0, 1fr) 20px; gap: 4px 16px; padding: 18px 0; align-items: start; }
+  .roz-foto { width: 56px; height: 56px; grid-column: 1; grid-row: 1 / 5; }
+  .roz-den { grid-column: 2; grid-row: 1; }
+  .roz-meno { grid-column: 2; grid-row: 2; font-size: 18px; }
+  .roz-kedy { grid-column: 2; grid-row: 3; }
+  .roz-kde { grid-column: 2; grid-row: 4; }
+  .roz-go { grid-column: 3; grid-row: 1 / 5; align-self: center; }
+}
+
+@media (max-width: 620px) {
+  .katalog-cennik-hlavicka,
+  .katalog-cennik-riadok { grid-template-columns: minmax(0, 1fr) auto 64px; }
+  .katalog-cennik-hlavicka { letter-spacing: 0.08em; }
+  .katalog-cennik-hlavicka > :last-child { text-align: right; }
+}
+
+@media (max-width: 560px) {
+  /* menu v pätičke do dvoch stĺpcov, pätička je tým kratšia */
+  .footer-grid { padding: 52px 0 36px; }
+  .footer-grid > div:last-child .footer-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+
+  /* štyri farby šperku 2 x 2, nie 3 + 1 */
+  .v3-group .v3-seg:has([data-farba]) { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; }
+}

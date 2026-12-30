@@ -123,7 +123,7 @@ const jsonld = JSON.stringify(drobcekyLd((Astro.site ?? Astro.url).href, [['Domo
     {rozluckaKompletna && !rozluckaPrebehla && (
       <section class="parte-card" data-reveal>
         <div class="parte-card-label">Posledná rozlúčka {rozluckaS}</div>
-        <div class="parte-when">{fmtDlhy(p.rozlucka_datum)} o {p.rozlucka_cas}</div>
+        <div class="parte-when">{fmtDlhy(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}</div>
         {/* Obe miesta vedľa seba (1. 9. 2026, vzor efferd/grid-feature-cards):
             zvislý itinerár bol klientovi pridlhý. */}
         <div class:list={['rz-miesta', { jedno: !p.miesto_pohrebu }]}>

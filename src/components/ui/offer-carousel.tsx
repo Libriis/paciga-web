@@ -44,7 +44,7 @@ const OfferCard = React.forwardRef<HTMLAnchorElement, OfferCardProps>(({ karta }
       ref={ref}
       id={karta.id}
       href={karta.href}
-      className="group/karta relative flex h-[470px] w-[330px] flex-none snap-start scroll-mt-[90px] flex-col overflow-hidden rounded-[2px] border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-white/35 hover:shadow-[0_26px_60px_rgba(0,0,0,0.55)]"
+      className="group/karta relative flex h-[470px] w-[330px] max-md:w-[min(330px,76vw)] flex-none snap-start scroll-mt-[90px] flex-col overflow-hidden rounded-[2px] border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-white/35 hover:shadow-[0_26px_60px_rgba(0,0,0,0.55)]"
       whileHover={reduce ? undefined : { y: -8 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
@@ -131,7 +131,7 @@ const OfferCarousel = React.forwardRef<HTMLDivElement, OfferCarouselProps>(
 
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 max-md:-mr-6 max-md:gap-4 max-md:pr-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {polozky.map((karta) => (
             <OfferCard key={karta.id} karta={karta} />

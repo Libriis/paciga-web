@@ -19,7 +19,7 @@ const obec = obecZMiesta(p.rozlucka_miesto);
     <h3>{p.meno}</h3>
     <div class="memoriam-date">† {fmtKratky(p.datum_umrtia)}{obec && ` · ${obec.obec}`}</div>
     {maNadchadzajucuRozlucku(p, dnes) && (
-      <div class="memoriam-rozlucka">Rozlúčka {fmtDenMesiac(p.rozlucka_datum)} o {p.rozlucka_cas}<br>{p.rozlucka_miesto}</div>
+      <div class="memoriam-rozlucka">Rozlúčka {fmtDenMesiac(p.rozlucka_datum)} o&nbsp;{p.rozlucka_cas}<br>{p.rozlucka_miesto}</div>
     )}
   </a>
   <div class="memoriam-candle" aria-hidden="true"><span class="spark"></span><span class="spark"></span><span class="spark"></span><i class="flame"></i></div><div class="memoriam-links"><button type="button" class="gold-link candle-btn">Zapáliť sviečku<span class="candle-count">{p.sviecky > 0 ? ` · ${p.sviecky}` : ''}</span></button><a href={`/parte/${p.slug}`} class="soft-link">{odkaz}</a></div>
