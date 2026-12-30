@@ -973,6 +973,14 @@ picture { display: contents; }
    z nadpisu, aby karta vyzerala rovnako ako predtým. */
 .branch-body h3 a { color: inherit; transition: color 0.3s ease; }
 .branch-body h3 a:hover { color: var(--gold); }
+/* Klikacia je celá karta (30. 12. 2026): odkaz z nadpisu sa cez ::after
+   roztiahne na celú kartu. Telefón, e-mail a mapa ležia nad ním, takže
+   majú stále vlastný klik. Karty bez odkazu v nadpise sa nemenia. */
+.branch-card { position: relative; }
+.branch-body h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.branch-body a:not(h3 a) { position: relative; z-index: 2; }
+.branch-body h3 a:focus-visible { outline: none; }
+.branch-body h3 a:focus-visible::after { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 20px; }
 .branch-addr { margin-top: 12px; color: var(--muted); font-size: 18.6px; }
 .branch-tel { display: inline-block; margin-top: 14px; font-size: 22px; font-weight: 660; font-variation-settings: var(--wide); color: var(--gold); transition: color 0.3s ease; }
 .branch-tel:hover { color: var(--fg-strong); }
