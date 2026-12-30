@@ -180,8 +180,8 @@ export function AdminShell({ titul, sekcia, children }: AdminShellProps) {
           <SidebarFooter className="gap-0 border-t border-sidebar-border p-0">
             <div className="px-4 py-3 group-data-[collapsible=icon]:hidden max-lg:pb-1 max-lg:[@media(max-height:500px)]:hidden">
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] max-lg:text-[12px] max-lg:tracking-[0.06em] text-muted-foreground">Non stop linka</p>
-              <a href="tel:+421918620620" className="mt-1 flex items-center gap-2 text-[14px] font-semibold max-lg:mt-0 max-lg:min-h-11 max-lg:text-[15px]">
-                <Phone className="size-3.5" /> 0918 620 620
+              <a href="tel:+421903596364" className="mt-1 flex items-center gap-2 text-[14px] font-semibold max-lg:mt-0 max-lg:min-h-11 max-lg:text-[15px]">
+                <Phone className="size-3.5" /> 0903 596 364
               </a>
             </div>
             <Separator className="bg-sidebar-border" />
